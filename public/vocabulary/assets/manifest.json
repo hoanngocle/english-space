@@ -1,0 +1,24 @@
+{
+    "reference": "library-hero.jpg",
+    "generator": "Built-in image_gen",
+    "assets": [
+        {
+            "file": "library-landscape.webp",
+            "source": "library-landscape.png",
+            "generatedSource": "exec-9872783b-ce77-4dbf-a1e2-1826d1b30757.png",
+            "prompt": "Use case: precise-object-edit. Edit target: attached vocabulary hero illustration, original wide 3:1 banner. Make a CLEAN BACKGROUND PLATE for this same exact scene: remove the entire scholar, hair/ribbons, chair, table/cloth, books, glowing golden checklist and all its rings, and brass lantern from the right half. Seamlessly reconstruct their former area as the same emerald mountain landscape with distant temples, waterfalls, teal mist and clouds. Preserve the existing left two thirds, the central temples and sunlight, original green/gold palette, painterly anime/xianxia style, top-right flowering branch, and wide 3:1 composition. Keep left half dark quiet emerald as space for separate HTML heading. No people, no furniture, no books, no screen, no text, no border, no UI. Full-bleed opaque landscape background asset, not a mockup. Only remove foreground study objects; preserve original scenic world."
+        },
+        {
+            "file": "library-scholar.webp",
+            "source": "library-scholar.png",
+            "generatedSource": "exec-0583a43d-4180-4508-9ecc-48db25082eab.png",
+            "prompt": "Use case: background-extraction. Edit target: the attached vocabulary banner illustration. Extract ONLY the young male xianxia scholar on the right, his long dark ponytail, flowing green ribbons, green-and-white gold embroidered robes, chair, wooden writing desk with books and jade embroidered cloth, luminous golden floating checklist screen and its glowing orbital strokes, and brass lantern. Preserve the exact character identity, illustration style, pose, proportions, warm lighting, green/gold palette and detailed objects. Include his entire hair/topknot, all ribbon ends, desk and bottom mist as a gently fading silhouette; reconstruct any tiny clipped parts naturally. Remove ALL background mountains, temples, sky, background clouds and flowering branch. Actual transparent alpha background surrounding this single foreground cluster, no rectangular backdrop, no white or checkerboard pixels. Wide landscape canvas tightly containing the complete foreground cluster, with a little transparent breathing room. No text, no border, no UI. This is a separate foreground web hero asset intended to overlap the top border."
+        }
+    ],
+    "processing": "WebP quality 90; original proportions and foreground alpha preserved.",
+    "semanticLayers": [
+        "Landscape is clipped to the rounded banner.",
+        "Foreground scholar and desk sit above the frame and extend beyond it.",
+        "Heading and subtitle remain DOM text."
+    ]
+}

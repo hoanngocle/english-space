@@ -1,5 +1,9 @@
 # Laravel for Rust Application
 
+## Current phase knowledge
+
+Read [Phase 01 — Cắt giao diện và tách assets](docs/phases/01-ui-and-assets.md) before building pages from design references. It records the current scope, cross-chat decisions, asset workflow, and verification requirements.
+
 This is a full-stack Laravel for Rust application with an Inertia + React + TypeScript + Tailwind frontend.
 
 ## Project Layout
@@ -22,9 +26,11 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 - Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `cargo run -- <command>` if the `laravel` CLI is not installed
 - Lint Rust: `cargo clippy --all-targets`
 - Format Rust: `cargo fmt`
-- Typecheck frontend: `npm run types:check`
-- Lint/format frontend: `npm run check` / `npm run check:fix`
-- Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
+- Use Yarn 4 (pinned in the repository); install dependencies with `yarn install --immutable`.
+- Run the development servers: `yarn dev`
+- Typecheck frontend: `yarn types:check`
+- Lint/format frontend: `yarn check` / `yarn check:fix`
+- Build frontend assets: `yarn build` (or `yarn build:ssr` for SSR)
 
 ## Conventions
 

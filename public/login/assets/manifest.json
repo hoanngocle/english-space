@@ -1,0 +1,32 @@
+{
+    "generator": "Built-in image_gen",
+    "reference": "docs/Giao diện đăng nhập English Space phong cách tiên hiệp.png",
+    "assets": [
+        {
+            "file": "landscape.png",
+            "prompt": "Use case: stylized-concept. Asset type: English Space login page BACKGROUND ONLY, landscape 16:9 1920x1080. Input image is composition and color reference only. Recreate the warm ivory rice-paper atmosphere OUTSIDE the central login panel: pale sage Chinese ink-wash mountain ranges at lower left and middle right; a small elegant jade pavilion above waterfalls on the far right, pale golden halo around pavilion; delicate thin gold auspicious cloud linework in upper left and middle right and large cream-gold clouds along lower corners. Huge quiet empty ivory central region. Very pale, airy, low contrast with luminous mist. Match reference positions and subtle colors closely. Remove the entire central card, all borders, logo, typography, form, fields, buttons, book. No text, no UI, no people, no watermark. Full-bleed opaque background.",
+            "transparent": false
+        },
+        {
+            "file": "frame.png",
+            "prompt": "Use case: stylized-concept. Asset type: single isolated ornamental login FRAME, native transparent PNG, portrait ratio about 660:784. Input image is design reference. Recreate only the central card's delicate antique gold double-line frame: ivory-gold hairline inner rule, slightly thicker muted gold outer rule, elegant stepped round corners, small symmetrical traditional gold cloud-knot medallion at top center and bottom center. Flat front view, symmetrical, full frame entirely within image with 10px safety padding, no perspective. Interior and exterior fully transparent; no paper fill, no landscape, no clouds beyond the two tiny medallions, no book, no logo, no text, no fields. Narrow elegant gold lines as in reference, not bulky or baroque. This overlays a separate cream HTML panel. Keep center completely empty transparent.",
+            "transparent": true
+        },
+        {
+            "file": "book-landscape.png",
+            "prompt": "Use case: stylized-concept. Asset type: isolated wide footer illustration for English Space login card, transparent PNG, aspect ratio 5.5:1. Input image is style and composition reference. Recreate only the artwork inside the bottom of the central login panel: faint pale sage ink-wash mountains rise along bottom left and bottom right, fading to transparent upward; a small open book with fine gold linework at exact center, softly luminous cream pages with abstract fine strokes, surrounded by a thin floating golden elliptical light ribbon. Entire art airy, very pale, restrained, elegant, almost dissolving in ivory mist. Full illustration inside image with safety margin, no hard rectangular background, upper half transparent, no frame, no UI, no words or readable text, no watermark.",
+            "transparent": true
+        },
+        {
+            "file": "button-jade.png",
+            "prompt": "Use case: stylized-concept. Asset type: one independent English Space login BUTTON BACKGROUND, transparent PNG, 1100 by 160 aspect ratio about 7:1. Input image is exact visual reference. Recreate only the green login button background from central card: long rectangular jade emerald lacquer panel, restrained rounded stepped Chinese corners, thin antique gold double-line border, tiny fine gold corner flourishes, misty satin jade highlights across center, subtle fine gold cloud and gold light ribbon in lower right. Shape is almost rectangular with softly stepped corners, not pointed, no outward side points. Fine elegant border, no big glow outside. Empty center, NO TEXT, NO ARROW, NO glyphs, NO forms. Transparent exterior. Front view flat, symmetric. Whole button fits canvas with 4px margin. High resolution crisp production UI raster. No gridlines or seams.",
+            "transparent": true,
+            "processing": "Trim generated source at x=24, y=225, w=2008, h=300; export 1100×164 PNG, preserving alpha. Nine-slice: 40px vertical, 80px horizontal."
+        },
+        {
+            "file": "cloud.png",
+            "prompt": "Use case: stylized-concept. Asset type: one isolated gold line art cloud ornament for English Space login, transparent PNG, wide aspect ratio 4:1. Use input as reference: recreate the delicate outlined golden Chinese auspicious cloud at top right inside login panel. Hairline warm amber gold outlines, softly cream-filled wispy cloud lobes, curling fine trailing lines extending right, understated and airy. Not a solid gold silhouette. No background, no frame, no text, no UI, no shadows. Actual transparent background. Entire cloud inside canvas with small safety margin.",
+            "transparent": true
+        }
+    ]
+}

@@ -13,6 +13,8 @@
 /.zed
 /bootstrap/ssr
 /node_modules
+/.yarn/*
+!/.yarn/releases/
 /public/build
 /public/hot
 /storage/framework/sessions/

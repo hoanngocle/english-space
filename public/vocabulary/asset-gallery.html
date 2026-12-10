@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Assets thư viện từ vựng — E. SPACE</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                padding: 32px;
+                color: #173d2e;
+                background: #f5f2e7;
+                font:
+                    16px/1.6 system-ui,
+                    sans-serif;
+            }
+            main {
+                max-width: 1200px;
+                margin: auto;
+            }
+            a {
+                color: #1e6547;
+                text-underline-offset: 4px;
+            }
+            h1 {
+                font:
+                    700 36px/1.2 Georgia,
+                    serif;
+            }
+            p {
+                max-width: 75ch;
+            }
+            .gallery {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 20px;
+                margin-top: 28px;
+            }
+            figure {
+                margin: 0;
+                border: 1px solid #cbbd8c;
+                border-radius: 12px;
+                overflow: hidden;
+                background: #fffdf6;
+            }
+            figure:first-child {
+                grid-column: 1 / -1;
+            }
+            img {
+                display: block;
+                width: 100%;
+                height: 250px;
+                object-fit: contain;
+                background: #e2e8df;
+            }
+            figure:first-child img {
+                height: auto;
+            }
+            figcaption {
+                padding: 14px 18px;
+            }
+            @media (max-width: 600px) {
+                body {
+                    padding: 20px;
+                }
+                h1 {
+                    font-size: 28px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <a href="/tu-vung">Mở thư viện từ vựng</a>
+            <h1>Assets thư viện từ vựng</h1>
+            <p>
+                6 asset được tạo riêng bằng imagegen theo thiết kế tham chiếu. Các quyển sách là PNG có nền trong suốt;
+                banner được tối ưu JPEG. Sidebar, phong cảnh nền, khung thẻ và icon dùng lại từ bộ component trang chủ.
+            </p>
+            <div class="gallery">
+                <figure>
+                    <img src="assets/library-hero.jpg" alt="Banner tiên cảnh với thư sinh đang học từ vựng" />
+                    <figcaption><a href="assets/library-hero.jpg">library-hero.jpg</a> · Banner</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/contracts.png" alt="Sách xanh với biểu tượng bắt tay" />
+                    <figcaption><a href="assets/contracts.png">contracts.png</a> · Hợp đồng</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/marketing.png" alt="Sách vàng với biểu đồ tăng trưởng" />
+                    <figcaption><a href="assets/marketing.png">marketing.png</a> · Tiếp thị</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/warranties.png" alt="Sách xanh ngọc với chiếc khiên" />
+                    <figcaption><a href="assets/warranties.png">warranties.png</a> · Bảo hành</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/negotiation.png" alt="Sách xanh với biểu tượng nhóm người" />
+                    <figcaption><a href="assets/negotiation.png">negotiation.png</a> · Đàm phán</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/customer-service.png" alt="Sách tím với biểu tượng tai nghe" />
+                    <figcaption>
+                        <a href="assets/customer-service.png">customer-service.png</a> · Chăm sóc khách hàng
+                    </figcaption>
+                </figure>
+            </div>
+        </main>
+    </body>
+</html>

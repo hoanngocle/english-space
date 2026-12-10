@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>English Space — Login assets</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 32px;
+                background: #f5f0e5;
+                color: #174a39;
+                font:
+                    16px/1.5 system-ui,
+                    sans-serif;
+            }
+            main {
+                max-width: 1040px;
+                margin: auto;
+            }
+            .gallery {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+                gap: 24px;
+            }
+            figure {
+                margin: 0;
+            }
+            .preview {
+                display: grid;
+                place-items: center;
+                height: 280px;
+                background: #faf7ef;
+                border: 1px solid #ddd5c2;
+                border-radius: 12px;
+            }
+            img {
+                display: block;
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: contain;
+            }
+            figcaption {
+                padding: 10px 0;
+            }
+            a {
+                color: inherit;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>Assets trang đăng nhập</h1>
+            <p>
+                5 ảnh độc lập, được tạo bằng imagegen theo thiết kế tham chiếu. <a href="/login">Xem trang login</a> ·
+                <a href="assets/manifest.json">Nguồn và prompts</a>
+            </p>
+            <div class="gallery">
+                <figure>
+                    <div class="preview"><img src="assets/landscape.png" alt="Nền núi, lầu và thác nước" /></div>
+                    <figcaption>landscape.png — Nền toàn trang</figcaption>
+                </figure>
+                <figure>
+                    <div class="preview"><img src="assets/frame.png" alt="Khung vàng trong suốt" /></div>
+                    <figcaption>frame.png — Khung chia 9 phần</figcaption>
+                </figure>
+                <figure>
+                    <div class="preview"><img src="assets/book-landscape.png" alt="Sách vàng giữa núi và mây" /></div>
+                    <figcaption>book-landscape.png — Minh họa chân form</figcaption>
+                </figure>
+                <figure>
+                    <div class="preview"><img src="assets/button-jade.png" alt="Nền nút ngọc xanh viền vàng" /></div>
+                    <figcaption>button-jade.png — Nền nút, không chứa chữ</figcaption>
+                </figure>
+                <figure>
+                    <div class="preview"><img src="assets/cloud.png" alt="Mây nét vàng nền trong suốt" /></div>
+                    <figcaption>cloud.png — Mây trang trí</figcaption>
+                </figure>
+            </div>
+        </main>
+    </body>
+</html>

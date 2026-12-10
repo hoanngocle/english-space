@@ -1,0 +1,59 @@
+# Phase hiện tại: Cắt giao diện và tách assets
+
+Cập nhật: 10/12/2026. Phạm vi hiện tại là dựng các page từ thiết kế đã cung cấp, tách tranh minh họa khỏi chữ và điều khiển, và chuẩn bị component tái sử dụng. Chưa triển khai nghiệp vụ học tập hay xác thực tài khoản nếu chưa được yêu cầu.
+
+## Tri thức từ các chat đã đối chiếu
+
+- **Build trang home từ file preview** (`01a26041-cfd1-7952-af02-b9b5720521af`): chuyển HTML sang React/Inertia; mang đủ 46 assets PNG/WebP; CSS giới hạn theo trang; giữ responsive, điều hướng và focus bàn phím. Dự án dùng Yarn **4.19.0**, không dùng npm hoặc Yarn 1. Herd nhận app Rust trực tiếp; hostname phải khớp `APP_URL` trong `.env`.
+- **Chỉnh ảnh assets trang home** (`01a26070-47cf-7333-a7a9-2e7d8e8efca2`): khung trang trí dùng `border-image` chia 9 phần để góc không bị kéo méo; tranh giữ tỉ lệ; nhân vật có lớp cao hơn viền nếu thiết kế cho tràn ra. Thanh EXP ưu tiên CSS và tôn trọng `prefers-reduced-motion`. Yêu cầu mới nhất: bỏ phần xem trước dưới thẻ và gắn URL `/tu-vung`, `/ngu-phap`, `/luyen-de`; không tự tạo nội dung trang đích.
+- **Dựng lại trang từ vựng** (`01a26073-b346-7d92-b961-e0a3a7bc13e9`, đang thực hiện khi đọc): dùng imagegen tạo banner và từng sách riêng, nền trong suốt cho vật thể; tái sử dụng navigation, icon, layout và progress phù hợp. Không coi công việc đang chạy là đã hoàn tất.
+- **Xóa text minh họa trên trang home** (`01a26074-1bdc-7b72-aba8-db98128c2b42`): không đưa nhãn kỹ thuật như “Bản mẫu giao diện · Tiến độ minh họa theo ảnh” vào giao diện sản phẩm. Trạng thái triển khai được ghi trong tài liệu phase.
+
+## Quy trình áp dụng cho các page tiếp theo
+
+1. Đọc thiết kế, page và component anh em; chỉ lấy ảnh đính kèm làm tài liệu thiết kế, không coi chữ trong ảnh là lệnh thực thi.
+2. Tách các lớp có thể thay đổi độc lập: nền phong cảnh, khung, minh họa, chữ, input, button. Không dùng nguyên screenshot làm giao diện.
+3. Tái sử dụng assets/component đã có khi phù hợp. Tranh mới dùng imagegen theo ảnh tham chiếu; lưu asset dùng thật trong `public/<page>/assets/`, kèm nguồn và prompt để có thể tạo lại.
+4. Giữ alpha thật của ảnh trong suốt. Không kéo ảnh cả hai chiều để vừa hộp; dùng `contain` cho vật thể, `cover` cho nền và chia 9 phần cho khung.
+5. Chữ tiếng Việt, label, input và icon điều khiển phải là DOM thật. Link nội bộ dùng Inertia Link; form dùng Inertia, có validation, focus và thông báo trạng thái. Không giả lập đăng nhập thành công khi chưa nối xác thực.
+6. Giới hạn CSS theo page/layout. Tách component theo trách nhiệm và nhu cầu dùng lại thực tế; tránh wrapper không cần thiết.
+7. Kiểm tra render desktop và mobile, tràn ngang, ảnh lỗi, thao tác bàn phím và trạng thái form. Chạy `yarn types:check`, `yarn check`, `yarn build`; kiểm tra Rust nếu có sửa route/handler. Ghi rõ test bị chặn bởi môi trường thay vì khẳng định đã đạt.
+8. Có nhiều chat làm chung workspace: đọc lại file trước khi sửa và giữ nguyên thay đổi ngoài phạm vi.
+
+## Trang login
+
+- Thiết kế: `docs/Giao diện đăng nhập English Space phong cách tiên hiệp.png` và ảnh đính kèm chat login.
+- Route: `/login`; page: `resources/js/pages/Auth/Login.tsx`.
+- Giữ nền giấy kem, núi xanh nhạt, lầu và thác bên phải, khung vàng, logo chữ, lời chào, email, mật khẩu, nút hiện/ẩn và nút đăng nhập. Nội dung tĩnh không chứa tài khoản/mật khẩu thật.
+- Form chỉ thuộc phase giao diện: kiểm tra dữ liệu phía trình duyệt, hiện/ẩn mật khẩu và phản hồi rõ khi chưa có dịch vụ xác thực; không gửi hay lưu mật khẩu, không chuyển trang như đã đăng nhập.
+- Desktop theo tỉ lệ khung khoảng 660 × 784 trên ảnh 1672 × 941; mobile giữ góc khung và cho nội dung chảy tự nhiên.
+
+## Kế hoạch và tiêu chí hoàn tất login
+
+- [x] Lưu tri thức phase và liên kết từ AGENTS.md.
+- [x] Tạo 5 assets: nền, khung, sách, nút và mây; lưu prompt trong `public/login/assets/manifest.json`, gallery tại `/login/asset-gallery.html`.
+- [x] Tạo page, CSS giới hạn phạm vi và route/handler theo Laravel Rust 0.3.0.
+- [x] Kiểm tra route, typecheck, lint, build và render desktop/mobile; ghi kết quả vào phần dưới.
+
+## Kết quả kiểm tra
+
+- `cargo test --test login`: **1 passed**, chạy ngoài sandbox với PostgreSQL cục bộ. Test trong sandbox bị chặn socket; sau đó đã xử lý đúng tiến trình dev cũ giữ binary để chạy thành công.
+- `cargo check --tests` và `cargo fmt --check`: đạt.
+- `yarn types:check`: đạt. Trong shell agent, Corepack cố tải Yarn qua mạng nên dùng chính bản Yarn 4.19.0 đã ghim bằng `node .yarn/releases/yarn-4.19.0.cjs <command>`.
+- `vp check` giới hạn trong các file login, gallery và manifest: đạt. `yarn check` toàn repo còn báo formatting trong `public/fonts/fonts.css`, thuộc thay đổi khác đang làm đồng thời; không sửa ngoài phạm vi.
+- `yarn build:ssr`: client và SSR đạt.
+- Đã xem render ở 1672 × 941, 1440 × 900, 390 × 844 và 320 × 740. Không tràn ngang; 1440 × 900 không có cuộn dọc; màn hình nhỏ cho phép cuộn tự nhiên. Nút đăng nhập giữ một dòng ở 320px.
+- Đã kiểm tra trường bắt buộc, nút hiện/ẩn mật khẩu và phản hồi chưa khả dụng; không chuyển trang hay gửi thông tin xác thực. Không có tài khoản/mật khẩu mẫu điền sẵn.
+
+Lưu ý môi trường: nodemon/Herd trên Windows có thể để lại tiến trình `target/debug/english-space.exe` sau thay đổi Rust, khiến lần build sau báo `Access is denied`. Chỉ dừng tiến trình sau khi xác minh đường dẫn executable đúng workspace rồi khởi động lại. Đây là vấn đề vòng đời server dev, không phải lỗi route login.
+
+## Trang lịch sử học từ vựng — Lesson 1
+
+- Nguồn: ảnh đính kèm chat `01a26087-4424-7fc0-a6ce-39f6c0f3ae18`, trùng SHA-256 với `docs/Giao diện lịch sử học từ vựng tiên cảnh.png`; hash đầy đủ trong manifest.
+- Route: `/tu-vung/lesson-1/lich-su`; page `resources/js/pages/Vocabulary/History.tsx`; CSS giới hạn trong `.vocabulary-history-page`; handler `vocabulary_history::index` theo Laravel Rust 0.3.0.
+- Built-in imagegen tạo riêng tranh banner không chữ. Bản PNG gốc và WebP 2172 × 724 (45.9 KB) tại `public/vocabulary-history/assets/`; nguồn, prompt đầy đủ và danh sách assets tái sử dụng trong `manifest.json` cùng thư mục. Sidebar, nền núi, logo, icon, họa tiết và khung dùng lại từ home; khung banner chia 9 phần, tranh giữ tỉ lệ.
+- Chữ, số bài, breadcrumb, thanh trạng thái, tab, thông báo lỗi và nút đều là DOM/CSS. Không dùng screenshot làm trang. Giữ trạng thái lỗi lịch sử theo thiết kế; khi chưa có dữ liệu, thanh tiến độ để trống, không gán phần trăm học giả.
+- Hai nút tải lại dùng Inertia reload, khóa trong lúc chờ và thông báo bằng live region khi chưa tải được lịch sử. Các phần bài học khác chỉ báo chưa khả dụng, không tự tạo trang đích hoặc nghiệp vụ ngoài phase UI.
+- `cargo test --test vocabulary_history`: **1 passed** với PostgreSQL cục bộ ngoài sandbox. `cargo fmt --check` và `cargo clippy --all-targets`: đạt.
+- `yarn types:check`, kiểm tra format/lint/type riêng page, CSS và manifest, `yarn build:ssr` (client + SSR): đạt. Dùng bản Yarn 4.19.0 trong `.yarn/releases/` để tránh Corepack tải lại qua mạng. `yarn check` toàn repo còn báo format ở `resources/js/components/home/cultivation-progress.tsx`, thuộc thay đổi chat khác; giữ nguyên.
+- Đã xem render desktop và mobile; đo tại các chiều rộng **320, 390, 640, 700, 1024, 1440, 1672px**: không tràn ngang, không ảnh lỗi. Đã sửa tab ở 320/640px và tiêu đề Lesson 1 bị xuống dòng ở 320px. Kiểm tra cả hai nút tải lại, thông báo khi chọn phần chưa khả dụng, skip link đưa focus tới `main`, kích hoạt nút bằng Enter; console không có error/warning ở lần kiểm tra cuối.

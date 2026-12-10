@@ -1,0 +1,36 @@
+{
+    "reference": "docs/Giao diện lịch sử học từ vựng tiên cảnh.png",
+    "referenceSha256": "F82C93F9AB74626F1E2A77C564DD3FE7DD5967B71008FA6807F1D43E645F0989",
+    "generator": "Built-in image_gen",
+    "assets": [
+        {
+            "file": "lesson-landscape.webp",
+            "source": "lesson-landscape.png",
+            "generatedSource": "exec-f8381f43-f064-4a6e-a49b-1fdf786ad63b.png",
+            "prompt": "Use case: stylized-concept. Asset type: clean panoramic lesson banner background for an existing Vietnamese English learning app. Reference image: attached screenshot, ONLY the pale landscape inside the top Lesson 1 banner is visual reference. Generate ONLY that landscape as a standalone panoramic painting, roughly 8:1 horizontal aspect ratio. Misty pale jade green mountains, a small elegant traditional Vietnamese pavilion centered on a tall rocky peak, tiny waterfall running down the center, ivory mist filling valleys, low sage mountain silhouettes across the bottom and delicate ivory/gold cloud curls in the lower corners. Warm off-white parchment sky. Keep left third very pale and almost empty for dark text overlay; right quarter also quiet for a large number added by code. Restrained flat atmospheric watercolor and fine polished illustration, closely matching reference. NO letters, NO words, NO numbers, NO logo, NO UI, NO frame, NO border, NO controls. Edge to edge landscape image.",
+            "processing": "PNG source 2172×724; WebP quality 88. Aspect ratio preserved; crop and edge fade handled in page CSS."
+        }
+    ],
+    "reusedAssets": {
+        "directory": "public/cultivation-home/assets/",
+        "files": [
+            "page-background.webp",
+            "sidebar-landscape.webp",
+            "hero-frame.webp",
+            "logo-pavilion.webp",
+            "button-jade.webp",
+            "ornament-cloud.webp",
+            "icon-home.webp",
+            "icon-book.webp",
+            "icon-trophy.webp",
+            "icon-grammar.webp",
+            "icon-exam.webp"
+        ]
+    },
+    "semanticLayers": [
+        "Breadcrumb, lesson title and lesson number are DOM text.",
+        "Hero frame uses nine-slice border-image.",
+        "Progress, navigation, error message and buttons are DOM/CSS.",
+        "No screenshot is used as the page UI."
+    ]
+}
