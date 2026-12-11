@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import '../../../css/home.css';
 import { HomeNavigation } from '../home/home-navigation';
+import { AccountMenu } from '../auth/account-menu';
 
 export function AppLayout({
     children,
@@ -12,7 +13,7 @@ export function AppLayout({
     children: ReactNode;
     navigation?: ReactNode;
     className?: string;
-    activePage?: 'home' | 'vocabulary';
+    activePage?: 'home' | 'vocabulary' | 'grammar' | 'ets' | 'achievements' | 'admin';
 }) {
     return (
         <div className={`cultivation-home ${className}`.trim()}>
@@ -25,6 +26,9 @@ export function AppLayout({
             </a>
             {navigation ?? <HomeNavigation activePage={activePage} />}
             <main id="main" className="main" tabIndex={-1}>
+                <div className="app-account">
+                    <AccountMenu />
+                </div>
                 {children}
             </main>
         </div>

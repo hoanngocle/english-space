@@ -1,0 +1,535 @@
+@import './study-base.css';
+@import '../js/components/vocabulary/essential/essential.css';
+@import '../js/components/grammar/grammar.css';
+@import '../js/components/ets/ets.css';
+@import '../js/components/achievements/achievements.css';
+@import '../js/components/progression/progression.css';
+@import '../js/components/admin/users.css';
+
+.cultivation-home.learning-page {
+    --text: #233e31;
+    --muted: #637360;
+    --line: #b4b79855;
+    --panel: #fffdf7b8;
+    --panel-hover: #eef0e2;
+    --hero: #e7ecda;
+    --accent: #547943;
+    --primary: #376743;
+    --primary-hover: #254e34;
+    --on-primary: #fffdee;
+    --danger: #ad5b44;
+    --success: #3d7349;
+
+    .main {
+        position: relative;
+        padding-top: 30px;
+        padding-bottom: 70px;
+        font-size: 15px;
+        line-height: 1.65;
+    }
+    .app-account {
+        position: absolute;
+        top: 22px;
+        right: var(--gutter);
+        margin: 0;
+    }
+    .learning-breadcrumb,
+    .vocab-breadcrumb {
+        padding-right: 115px;
+    }
+    .study-summary-track {
+        width: 28%;
+        height: 7px;
+        border-radius: 9px;
+        background: #9da99c55;
+        flex-shrink: 0;
+    }
+    .study-progress-retry {
+        font-size: 12px;
+        padding: 0;
+        color: #587446;
+        background: transparent;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+    :is(input, select, textarea) {
+        color: var(--text);
+        font: inherit;
+        min-width: 0;
+        max-width: 100%;
+        accent-color: var(--primary);
+    }
+    :is(input, select, textarea, summary):focus-visible {
+        outline: 2px solid #8b9a55;
+        outline-offset: 3px;
+    }
+    :is(h1, h2, h3, h4) {
+        color: #224e35;
+    }
+    :is(.grammar-page, .ets-page, .achievements-page, .users-page) {
+        padding: 8px 0 30px;
+        max-width: 1320px;
+        margin-inline: auto;
+        min-width: 0;
+    }
+    :is(.grammar-hero, .ets-hero, .achievements-heading, .users-heading) {
+        position: relative;
+        padding: 28px 30px 32px;
+        border-bottom: 1px solid #d1bd7b66;
+        background:
+            linear-gradient(90deg, #faf8ef 36%, #faf8ef33),
+            url('../../public/vocabulary-history/assets/lesson-landscape.webp') right center / auto 100% no-repeat;
+        margin-bottom: 28px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    :is(.grammar-hero, .ets-hero) h1 {
+        font-size: clamp(32px, 3vw, 48px);
+        margin-bottom: 8px;
+        letter-spacing: -0.02em;
+    }
+    :is(.grammar-hero, .ets-hero) > p:not([class]) {
+        font-size: 15px;
+        max-width: 650px;
+    }
+    :is(.grammar-categoryGrid, .ets-testGrid) {
+        gap: 18px;
+    }
+    :is(.grammar-categoryCard, .ets-testCard, .ets-partCard) {
+        background: #fffdf6c9;
+        box-shadow: 0 3px 12px #32442a04;
+        border: 1px solid #a8ae8b55;
+        transition:
+            border-color 160ms ease,
+            background 160ms ease;
+    }
+    :is(.grammar-categoryCard, .ets-testCard, .ets-partCard):hover {
+        border-color: #9aab73;
+        background: #f1f3e5;
+    }
+    :is(.grammar-cardTop, .ets-cardTop) > svg {
+        box-sizing: content-box;
+        padding: 10px;
+        border-radius: 8px;
+        background: #edf0e1;
+    }
+    .learning-breadcrumb,
+    .vocab-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: #626e50;
+        margin: 0 0 19px;
+    }
+    .learning-breadcrumb a:hover,
+    .vocab-breadcrumb a:hover {
+        text-decoration: underline;
+    }
+    .vocab-lessonHero {
+        min-height: 158px;
+        padding: 25px 35px;
+        margin-bottom: 18px;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        border: 0;
+        background:
+            linear-gradient(90deg, #edf0dfd9, #eef1df18 80%),
+            url('../../public/vocabulary-history/assets/lesson-landscape.webp') center / cover;
+    }
+    .vocab-lessonHero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        border: 23px solid transparent;
+        border-image: url('../../public/cultivation-home/assets/hero-frame.webp') 100 110 / 23px 25px;
+        z-index: -1;
+    }
+    .vocab-lessonHero h1 {
+        font-size: clamp(30px, 3.5vw, 48px);
+        line-height: 1.2;
+        max-width: 850px;
+        margin: 8px 0;
+    }
+    .vocab-lessonNumber {
+        color: #477246;
+        font-size: clamp(66px, 7vw, 110px);
+        line-height: 1;
+    }
+    .vocab-eyebrow {
+        color: #3b6746;
+        font-size: 12px;
+    }
+    .study-summary {
+        background: #fffdf568;
+        border: 1px solid #cbb67755;
+        border-radius: 10px;
+        padding: 18px 24px;
+        margin: 0 0 12px;
+        gap: 25px;
+    }
+    .study-summary strong {
+        font-size: 16px;
+    }
+    .study-summary p {
+        font-size: 12px;
+    }
+    .study-error,
+    .learning-service-notice {
+        color: #80583b;
+        background: #f8eddc;
+        border: 1px solid #dec99e;
+        padding: 10px 15px;
+        border-radius: 6px;
+        margin: 12px 0;
+        font-size: 13px;
+    }
+    .study-error button {
+        background: #e7ecda;
+        padding: 4px 10px;
+        border-radius: 5px;
+        margin-left: 8px;
+    }
+    .study-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 2px;
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #b7c6a3 transparent;
+        border-bottom: 1px solid #c5ae6a99;
+        padding: 0 0 1px;
+        margin: 0 0 23px;
+    }
+    .study-tabs button {
+        flex: 0 0 auto;
+        border-radius: 5px 5px 0 0;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: transparent;
+        padding: 12px 16px;
+        white-space: nowrap;
+        font-size: 14px;
+        min-width: auto;
+        color: #465642;
+    }
+    .study-tabs button[aria-selected='true'] {
+        background: linear-gradient(#e4ebd9, #eff0e2);
+        color: #2c5d3b;
+        border-bottom-color: #48713f;
+        font-weight: 700;
+    }
+    .study-panel,
+    .vocab-wordSection {
+        background: #fffdf6b5;
+        border: 1px solid #bab79b66;
+        border-radius: 10px;
+        padding: clamp(16px, 2.2vw, 30px);
+        min-width: 0;
+    }
+    .vocab-wordSection .vocab-words {
+        background: #fffdf655;
+    }
+    .vocab-words li {
+        padding: 18px 20px;
+    }
+    .vocab-wordContent h3 {
+        font-size: 23px;
+    }
+    .vocab-phonetic,
+    .vocab-meaning {
+        font-size: 15px;
+    }
+    .vocab-wordActions {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+    .vocab-wordActions button {
+        border-radius: 50%;
+        min-width: 34px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #e9eddb;
+        color: #4a7041;
+    }
+    :is(.study-button, .ets-button, .primary-button, .users-primary) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 42px;
+        border-radius: 7px;
+        border: 1px solid #b1b18a77;
+        padding: 10px 20px;
+        background: #faf9ef;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    :is(.study-button.primary, .ets-primary, .primary-button, .users-primary) {
+        background: linear-gradient(135deg, #658a4a, #376545);
+        color: #fffbed;
+        border-color: #667f43;
+        box-shadow: 0 2px 4px #3d573015;
+    }
+    .study-flashStage {
+        border: 0;
+        min-height: 335px;
+    }
+    .study-flashcard {
+        background: transparent;
+        border: 0;
+        min-height: 300px;
+        box-shadow: none;
+    }
+    .study-flashFace {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+    .study-flashShell,
+    .study-flashcard,
+    .study-flashRotor {
+        max-width: 100%;
+    }
+    .study-flashStage,
+    .study-writingPanel {
+        position: relative;
+        background:
+            linear-gradient(#fffdf5f2 55%, #fffdf550),
+            url('../../public/vocabulary-history/assets/lesson-landscape.webp') center bottom / cover no-repeat;
+        border: 1px solid #b8b57a;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .study-flashStage::after,
+    .study-writingPanel::after {
+        content: '';
+        position: absolute;
+        left: 18px;
+        bottom: 4px;
+        width: 115px;
+        height: 100px;
+        background: url('../../public/cultivation-home/assets/skill-vocabulary.webp') center / contain no-repeat;
+        pointer-events: none;
+        opacity: 0.8;
+    }
+    .study-writingPanel {
+        min-height: 420px;
+        padding-bottom: 75px;
+    }
+    .study-testFormats label {
+        background: #fffdf6cc;
+        border-color: #b4b78c88;
+    }
+    .study-testFormats label.is-selected {
+        background: #e5ecd8;
+        border-color: #81965f;
+    }
+    .study-question,
+    .essential-question {
+        border-color: #c5c5ab77;
+        background: #fffdf655;
+    }
+    .study-choices label,
+    .essential-choices label,
+    .ets-choices label {
+        border-color: #b6b99a66;
+        background: #fffdf599;
+        border-radius: 6px;
+    }
+    :is(.study-choices label.selected, .essential-choices label.selected, .ets-selected) {
+        background: #e8eedc;
+        border-color: #8c9b64;
+    }
+    .essential-sectionHeading {
+        background: url('../../public/vocabulary-history/assets/lesson-landscape.webp') right center / auto 100%
+            no-repeat;
+        min-height: 64px;
+        border-bottom: 1px solid #ccb87666;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+    }
+    .essential-readingPassage {
+        background: #faf9eecc;
+        border-color: #bbbd9277;
+    }
+    .essential-audio {
+        background: #e4e9d5;
+        padding: 15px 18px;
+    }
+    .essential-listeningPhoto {
+        background: #f9f7ec;
+    }
+    .essential-listeningPhoto img {
+        object-fit: contain;
+        max-height: 450px;
+    }
+    .grammar-lessonHeader {
+        background: url('../../public/vocabulary-history/assets/lesson-landscape.webp') right center / auto 100%
+            no-repeat;
+        padding: 20px 0 24px;
+    }
+    .grammar-theory {
+        background: #fffdf5b8;
+        padding: 26px;
+        border: 1px solid #bec09d77;
+        border-radius: 8px;
+    }
+    .grammar-theory h2 {
+        background: #e9eddb;
+        padding: 12px 16px;
+        border-radius: 6px;
+        font-size: 22px;
+    }
+    .grammar-lessonBody {
+        min-width: 0;
+    }
+    .grammar-tableWrap {
+        overflow: auto;
+    }
+    .ets-answerSheet {
+        max-height: calc(100dvh - 70px);
+        overflow-y: auto;
+    }
+    .ets-confirm {
+        color: var(--text);
+        width: min(540px, calc(100% - 32px));
+        border: 1px solid #a0aa7e;
+        border-radius: 12px;
+        padding: 0;
+        box-shadow: 0 24px 80px #173e3455;
+    }
+    .ets-confirm::backdrop {
+        background: #18372988;
+    }
+    .ets-stepNav,
+    .ets-workHeader {
+        flex-wrap: wrap;
+    }
+    .ets-stepNav button {
+        padding-inline: 12px;
+    }
+    .collection-card,
+    .achievements-calendar,
+    .achievements-latest,
+    .achievements-streak,
+    .users-card {
+        background: #fffdf6b8;
+    }
+    .collection-filters button {
+        border: 1px solid #b6bd9c;
+        border-radius: 20px;
+    }
+    .collection-filters button[aria-pressed='true'] {
+        color: #fff9e7;
+        background: #527842;
+    }
+    .users-page input {
+        background: #fffdf7;
+    }
+    @media (max-width: 1050px) {
+        .grammar-detailGrid {
+            grid-template-columns: 1fr;
+        }
+        .grammar-lessonNav {
+            position: static;
+            max-height: 240px;
+        }
+    }
+    @media (max-width: 720px) {
+        .main {
+            padding-top: 24px;
+            padding-bottom: 90px;
+        }
+        .learning-breadcrumb,
+        .vocab-breadcrumb {
+            padding-right: 0;
+        }
+        .study-summary-track {
+            width: 100%;
+        }
+        .study-summary {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+            padding: 16px;
+        }
+        .vocab-lessonHero {
+            padding: 22px;
+            min-height: 135px;
+        }
+        .vocab-lessonNumber {
+            font-size: 64px;
+            margin-left: 10px;
+        }
+        .vocab-lessonHero h1 {
+            font-size: 30px;
+        }
+        .study-tabs button {
+            padding-inline: 13px;
+            font-size: 13px;
+        }
+        :is(.grammar-hero, .ets-hero, .achievements-heading, .users-heading) {
+            padding: 23px 18px;
+        }
+        .essential-sectionHeading {
+            flex-wrap: wrap;
+        }
+        .grammar-theory {
+            padding: 16px;
+        }
+        .ets-answerSheet {
+            max-height: none;
+        }
+        .study-flashStage::after,
+        .study-writingPanel::after {
+            width: 80px;
+            height: 75px;
+        }
+    }
+    @media (max-width: 390px) {
+        .vocab-lessonHero {
+            padding: 20px 17px;
+        }
+        .vocab-lessonNumber {
+            font-size: 45px;
+        }
+        .vocab-lessonHero h1 {
+            font-size: 26px;
+        }
+        .vocab-eyebrow {
+            font-size: 9px;
+        }
+        .vocab-words li {
+            padding: 14px 9px;
+            gap: 8px;
+        }
+        .vocab-wordActions {
+            flex-direction: column;
+        }
+        .vocab-wordContent h3 {
+            font-size: 20px;
+        }
+        .ets-stepNav button {
+            padding: 8px;
+            font-size: 12px;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}

@@ -1,0 +1,62 @@
+.cultivation-home {
+    .app-account {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        min-height: 30px;
+        margin-bottom: 15px;
+        font-size: 13px;
+    }
+    .account-login {
+        color: #45603c;
+        background: #f8f6e9a8;
+        border: 1px solid #b7b18b66;
+        border-radius: 20px;
+        padding: 5px 14px;
+    }
+    .account-menu {
+        position: relative;
+    }
+    .account-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #e0e7cf;
+        color: #375c3b;
+        border: 1px solid #b4be94;
+    }
+    .account-dropdown {
+        position: absolute;
+        z-index: 30;
+        right: 0;
+        top: calc(100% + 8px);
+        width: min(300px, calc(100vw - 32px));
+        padding: 16px;
+        border: 1px solid #c2bd97;
+        border-radius: 10px;
+        background: #faf9f0;
+        box-shadow: 0 10px 35px #254c3433;
+        overflow-wrap: anywhere;
+    }
+    .account-dropdown > :is(a, button) {
+        display: block;
+        padding: 9px 0;
+        text-align: left;
+        background: transparent;
+    }
+    @media (max-width: 720px) {
+        .app-account {
+            display: none;
+        }
+        .mobile-header .account-menu,
+        .mobile-header .account-login {
+            display: block;
+        }
+        .mobile-header .account-login {
+            color: #eee6b7;
+            background: transparent;
+            border-color: #b5b67755;
+            font-size: 12px;
+        }
+    }
+}

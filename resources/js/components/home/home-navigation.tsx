@@ -1,12 +1,10 @@
 import { Link } from '@inertiajs/react';
-import type { MouseEvent } from 'react';
+import { AccountMenu } from '../auth/account-menu';
 
 import { assetPath, skillPaths } from './skills';
 
 interface HomeNavigationProps {
-    activePage?: 'home' | 'vocabulary';
-    journeyOpen?: boolean;
-    onOpenJourney?: (event: MouseEvent<HTMLButtonElement>) => void;
+    activePage?: 'home' | 'vocabulary' | 'grammar' | 'ets' | 'achievements' | 'admin';
 }
 
 const navigation = [
@@ -20,7 +18,8 @@ const navigation = [
 export function HomeNavigation(props: HomeNavigationProps) {
     function items(mobile = false) {
         return navigation.map((item) => {
-            const current = item.id === (props.activePage ?? 'home');
+            const current =
+                item.id === (props.activePage === 'achievements' ? 'journey' : (props.activePage ?? 'home'));
             const content = (
                 <>
                     <img src={assetPath + item.icon} alt="" />
@@ -42,23 +41,15 @@ export function HomeNavigation(props: HomeNavigationProps) {
             }
 
             if (item.id === 'journey') {
-                if (!props.onOpenJourney)
-                    return (
-                        <Link key={item.id} className={mobile ? undefined : 'nav-item'} href="/#journey">
-                            {content}
-                        </Link>
-                    );
                 return (
-                    <button
+                    <Link
                         key={item.id}
-                        type="button"
-                        className={mobile ? undefined : 'nav-item'}
-                        aria-controls="journey-detail"
-                        aria-expanded={props.journeyOpen}
-                        onClick={props.onOpenJourney}
+                        className={`${mobile ? '' : 'nav-item'}${current ? ' current' : ''}`}
+                        href="/achievements"
+                        aria-current={current ? 'page' : undefined}
                     >
                         {content}
-                    </button>
+                    </Link>
                 );
             }
 
@@ -98,16 +89,7 @@ export function HomeNavigation(props: HomeNavigationProps) {
                     <img src={assetPath + 'logo-pavilion.webp'} alt="" />
                     <span>E. SPACE</span>
                 </Link>
-                <a
-                    href={
-                        props.activePage === 'vocabulary'
-                            ? '/vocabulary/asset-gallery.html'
-                            : '/cultivation-home/asset-gallery.html'
-                    }
-                    className="mobile-preview"
-                >
-                    Bản xem trước
-                </a>
+                <AccountMenu />
             </header>
             <nav className="mobile-nav" aria-label="Điều hướng trên điện thoại">
                 {items(true)}

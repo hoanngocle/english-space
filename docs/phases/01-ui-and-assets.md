@@ -1,6 +1,15 @@
 # Phase hiện tại: Cắt giao diện và tách assets
 
-Cập nhật: 10/12/2026. Phạm vi hiện tại là dựng các page từ thiết kế đã cung cấp, tách tranh minh họa khỏi chữ và điều khiển, và chuẩn bị component tái sử dụng. Chưa triển khai nghiệp vụ học tập hay xác thực tài khoản nếu chưa được yêu cầu.
+Cập nhật: 11/12/2026. Phạm vi hiện tại là dựng các page từ thiết kế đã cung cấp, tách tranh minh họa khỏi chữ và điều khiển, và chuẩn bị component tái sử dụng. Chưa triển khai nghiệp vụ học tập hay xác thực tài khoản nếu chưa được yêu cầu.
+
+Kế hoạch làm tiếp (11/12/2026): [Các màn hình và tab còn lại](01-ui-remaining-pages-plan.md). Đã đối chiếu 26 ảnh trong `docs/` với source repo cũ: 10 loại màn hình học tập/đăng nhập, cộng Thành tích và Quản lý tài khoản; bài thường 5 tab, Essential tối đa 10 tab theo dữ liệu. Kế hoạch đã được duyệt và phần UI đã dựng; xem phần bàn giao cuối tài liệu và log triển khai để biết các dịch vụ chưa nối.
+
+## Nguồn chức năng chuẩn — cập nhật 11/12/2026
+
+- Người dùng xác nhận: toàn bộ chức năng/logic lấy 100% từ `C:/Users/NYX/company/toeic-training-old`; repo mới đổi ngôn ngữ và giao diện. Khi cần xác định luồng, dữ liệu, tab, audio, chấm điểm, tiến độ, lịch sử, auth/quyền, EXP hoặc quản lý tài khoản, tra cứu code và test ở repo cũ trước. Không tự thiết kế lại hoặc bỏ chức năng vì ảnh chưa thể hiện.
+- Giai đoạn hiện tại vẫn ưu tiên cắt giao diện. Dựng đủ màn/tab/trạng thái theo repo cũ để nối logic sau; phân biệt UI đã cắt, logic client đã chuyển và backend đã nối. Không giả lập đăng nhập/lưu kết quả thành công khi chưa có dịch vụ.
+- Repo cũ có Word Families, đủ nội dung Reading/Listening và nguồn audio/ảnh; không coi việc thiếu file trong `docs/` là thiếu chức năng. Bài thường có 5 tab, các tab Essential chỉ xuất hiện khi section có units.
+- Giữ slugs và ý nghĩa IDs từ catalog cũ khi thay dữ liệu mẫu của repo mới. Không sửa repo cũ trong quá trình tham khảo/chuyển đổi.
 
 ## Tri thức từ các chat đã đối chiếu
 
@@ -57,3 +66,16 @@ Lưu ý môi trường: nodemon/Herd trên Windows có thể để lại tiến 
 - `cargo test --test vocabulary_history`: **1 passed** với PostgreSQL cục bộ ngoài sandbox. `cargo fmt --check` và `cargo clippy --all-targets`: đạt.
 - `yarn types:check`, kiểm tra format/lint/type riêng page, CSS và manifest, `yarn build:ssr` (client + SSR): đạt. Dùng bản Yarn 4.19.0 trong `.yarn/releases/` để tránh Corepack tải lại qua mạng. `yarn check` toàn repo còn báo format ở `resources/js/components/home/cultivation-progress.tsx`, thuộc thay đổi chat khác; giữ nguyên.
 - Đã xem render desktop và mobile; đo tại các chiều rộng **320, 390, 640, 700, 1024, 1440, 1672px**: không tràn ngang, không ảnh lỗi. Đã sửa tab ở 320/640px và tiêu đề Lesson 1 bị xuống dòng ở 320px. Kiểm tra cả hai nút tải lại, thông báo khi chọn phần chưa khả dụng, skip link đưa focus tới `main`, kích hoạt nút bằng Enter; console không có error/warning ở lần kiểm tra cuối.
+
+
+## Bàn giao dựng các màn còn lại — 11/12/2026
+
+Đã dựng phần giao diện trên branch `codex/remaining-ui`. Chi tiết trạng thái và quyết định: [log triển khai](01-ui-implementation-log.md). Backend học tập/xác thực không nằm trong đợt cắt UI này; không coi giao diện kết quả là dịch vụ chấm/lưu đã nối.
+
+- Có đủ 12 loại màn hình theo routes repo cũ. Bài thường có 5 tab; Essential có thêm tab theo section/units. `/tu-vung/lesson-1/lich-su` nay mở tab history của cùng màn Lesson.
+- Nhập catalog gốc: 24 bài thường/1.070 từ, 50 Essential/600 từ, 9 danh mục/87 bài ngữ pháp, 10 đề/2.000 câu ETS. GET handlers chỉ gửi public projections; đáp án JSON không đưa vào bundle client. Các ảnh tham khảo sách, gồm ảnh đáp án gốc, giữ tính công khai giống repo cũ.
+- Tái sử dụng tranh/khung/navigation đã có; nhập 498 media được catalog tham chiếu, kèm SHA-256 tại `public/learning/manifest.json`. Chạy lại bằng `node scripts/import-learning-content.mjs` khi cần cập nhật từ repo cũ. Dữ liệu gốc nằm trong `database/content/`.
+- Audio Essential có file tĩnh. Audio ETS qua `/api/ets/audio`, TTS, đăng nhập, chấm/lưu, dữ liệu tiến độ/thành tích và thao tác quản trị còn chờ chuyển backend; UI hiển thị trạng thái chưa kết nối. `resources/js/lib/learning/request.ts` hiện chặn các request này, không gửi mật khẩu hoặc tạo kết quả giả.
+- Có fixture riêng tại `tests/ui-fixtures/`; chạy `yarn dev:ui-fixtures`. Chỉ fixture thay adapter để dựng success/error/retry và tài khoản `example.com`; không được nối hoặc dùng như backend thật. Fixture không thuộc entry production.
+- Đã đi qua đủ tab từ vựng, ba cấp Ngữ pháp, ETS, Thành tích và Admin trong trình duyệt; kiểm tra mobile/desktop, điều hướng, gợi ý, bản nháp ETS, xác nhận câu trống và retry. Chi tiết kích thước/trạng thái trong log.
+- Test UI dùng application in-memory không chạy database vì chỉ GET template/public content. `src/testing.rs` vẫn giữ `refresh_database()` cho các test database về sau. `.env` không thay đổi; cấu hình PostgreSQL hiện tại báo invalid configuration nếu chạy qua session database mặc định.

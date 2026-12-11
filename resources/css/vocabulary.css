@@ -590,3 +590,68 @@
         }
     }
 }
+
+.cultivation-home.vocabulary-page {
+    .vocabulary-result-count {
+        color: #617352;
+        font-size: 13px;
+        margin: 8px 0 20px;
+    }
+    .vocabulary-collection-group {
+        margin-bottom: 30px;
+    }
+    .vocabulary-collection-group .section-title {
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+    .vocabulary-collection-group .section-title h2 {
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        flex: 1 1 180px;
+    }
+    .vocabulary-card-link {
+        display: block;
+        border-radius: 8px;
+    }
+    .vocabulary-card-link:focus-visible {
+        outline: 3px solid #a79045;
+        outline-offset: 5px;
+    }
+    .vocabulary-card:has(.vocabulary-card-link:hover) {
+        filter: brightness(1.015);
+    }
+    .vocabulary-memory-track {
+        height: 6px;
+        min-width: 25px;
+        border-radius: 10px;
+        background: #93a59355;
+        flex: 1;
+    }
+    .lesson-name {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 360px) {
+    .cultivation-home.vocabulary-page .vocabulary-toolbar .title-flourish {
+        display: none;
+    }
+    .cultivation-home.vocabulary-page .vocabulary-collection-group .section-rule {
+        display: none;
+    }
+    .cultivation-home.vocabulary-page .vocabulary-collection-group .section-title h2 {
+        flex-basis: 0;
+    }
+}
+
+.cultivation-home.vocabulary-page .vocabulary-memory-track {
+    overflow: hidden;
+}
+.cultivation-home.vocabulary-page .vocabulary-memory-track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #608955;
+}

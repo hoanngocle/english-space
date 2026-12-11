@@ -1,8 +1,8 @@
 import { Link } from '@inertiajs/react';
 import { OrnamentHeading } from '../ornament-heading';
 
-import { assetPath, skills } from './skills';
-import type { Skill } from './skills';
+import { assetPath, getSkills } from './skills';
+import type { CatalogStats, Skill } from './skills';
 
 function SkillCard({ skill }: { skill: Skill }) {
     return (
@@ -41,12 +41,12 @@ function SkillCard({ skill }: { skill: Skill }) {
     );
 }
 
-export function SkillSection() {
+export function SkillSection({ catalog }: { catalog: CatalogStats }) {
     return (
         <section className="skills" id="skills" aria-labelledby="skills-title">
             <OrnamentHeading id="skills-title">Kỹ năng</OrnamentHeading>
             <div className="skill-grid">
-                {skills.map((skill) => (
+                {getSkills(catalog).map((skill) => (
                     <SkillCard key={skill.id} skill={skill} />
                 ))}
             </div>

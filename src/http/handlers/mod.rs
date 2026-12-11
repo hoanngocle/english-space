@@ -1,4 +1,11 @@
+pub mod achievements;
+pub mod admin_users;
+pub mod exam_practice;
+pub mod exams;
+pub mod grammar;
+pub mod grammar_lessons;
 pub mod sessions;
 pub mod vocabulary;
 pub mod vocabulary_history;
+pub mod vocabulary_lessons;
 pub mod welcome;

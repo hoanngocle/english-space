@@ -1,0 +1,32 @@
+import fixture from 'virtual:ui-fixture-data';
+export const learningServicesConnected = new URLSearchParams(location.search).get('screen') !== 'expired';
+let failNext = true;
+export async function learningFetch(input, init) {
+    if (!learningServicesConnected) throw new Error('Dịch vụ chưa được kết nối — fixture kiểm tra.');
+    const url = String(input);
+    const payload = init?.body ? JSON.parse(init.body) : null;
+    let data = {};
+    if (url.startsWith('/api/admin/')) {
+        data = { total: 3, users: [
+            { id: 'fixture-admin', email: 'admin@example.com', role: 'admin', disabled: false },
+            { id: 'fixture-learner', email: 'learner@example.com', role: 'learner', disabled: false },
+            { id: 'fixture-locked', email: 'locked@example.com', role: 'learner', disabled: true },
+        ] };
+    } else if (url.startsWith('/api/ets') && payload) {
+        if (failNext) { failNext = false; throw new Error('Lỗi lưu mẫu — dùng Thử nộp lại để kiểm tra.'); }
+        const questions = fixture.test.parts.filter(p => !payload.part || p.number === payload.part).flatMap(p=>p.groups.flatMap(g=>g.questions));
+        data = { ...payload, createdAt: '2026-12-11T03:00:00Z', total: questions.length, score: 1, results: questions.map(q=>({number:q.number,selected:payload.answers[q.number] ?? '',expected:q.choices[0].label,correct:payload.answers[q.number]===q.choices[0].label})) };
+    } else if (url.startsWith('/api/essential') && payload) {
+        if (failNext) { failNext = false; throw new Error('Lỗi lưu mẫu — thử lưu lại.'); }
+        const unit = Object.values(fixture.sections).flatMap(s=>s.units).find(u=>u.id===payload.unitId);
+        data = { ...payload, createdAt: '2026-12-11T03:00:00Z', total: unit.questions.length, score: 1, results: unit.questions.map(q=>({questionId:q.id,label:q.label,prompt:q.prompt,answer:payload.answers[q.id] ?? '',expected:q.choices?.[0] ?? 'fixture',correct:payload.answers[q.id]===q.choices?.[0],explanation:'Giải thích mẫu để kiểm tra bố cục kết quả.'})) };
+    } else if (url.startsWith('/api/learning') && payload) {
+        if (failNext) { failNext = false; throw new Error('Lỗi lưu mẫu — thử lưu lại.'); }
+        data = { ...payload, createdAt: '2026-12-11T03:00:00Z', total: payload.answers.length, score: 1, results: payload.answers.map((a,index)=>({...a,term:fixture.lesson.words.find(w=>w.id===a.wordId)?.term ?? 'fixture',meaning:'nghĩa mẫu',expected:'đáp án mẫu',correct:index===0})) };
+    } else if (url.includes('view=progress')) {
+        data = { progress: fixture.lesson.words.map((w,i)=>({wordId:w.id,status:i<10?'learned':'learning',correct:3,incorrect:0,reviews:3,streak:3,lastReviewedAt:'2026-12-11T03:00:00Z'})), sessions: [], totalSessions: 1 };
+    } else {
+        data = { sessions: [{id:'fixture-session',mode:'test',score:10,total:12,durationMs:40000,createdAt:'2026-12-11T03:00:00Z'}] };
+    }
+    return new Response(JSON.stringify(data), {headers:{'Content-Type':'application/json'}});
+}

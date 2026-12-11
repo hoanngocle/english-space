@@ -1507,6 +1507,16 @@
     }
 }
 
+@media (max-width: 360px) {
+    .cultivation-home .realm h2 {
+        white-space: normal;
+        font-size: 26px;
+    }
+    .cultivation-home .realm h2 img:last-child {
+        display: none;
+    }
+}
+
 @keyframes experience-glow {
     0%,
     100% {

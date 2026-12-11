@@ -4,21 +4,49 @@ import '../../../css/vocabulary.css';
 import { AppLayout } from '../../components/layout/app-layout';
 import { OrnamentHeading } from '../../components/ornament-heading';
 import { assetPath } from '../../components/home/skills';
-import { LessonCard } from '../../components/vocabulary/lesson-card';
-import { collections, lessons, matchesLesson } from '../../components/vocabulary/lessons';
-import type { CollectionId } from '../../components/vocabulary/lessons';
+import { normalizeSearch } from '../../components/vocabulary/search';
+import type { LessonSummary } from '../../components/vocabulary/catalog';
 
-export default function VocabularyIndex() {
-    const [collection, setCollection] = useState<CollectionId>('toeic');
+const collections = [
+    { id: 'part1', label: 'Từ vựng Part 1' },
+    { id: 'part2', label: 'Từ vựng Part 2' },
+    { id: 'essential', label: '600 TOEIC' },
+] as const;
+const books = ['contracts', 'marketing', 'warranties', 'negotiation', 'customer-service'];
+export default function VocabularyIndex({
+    lessons,
+    completion = null,
+}: {
+    lessons: LessonSummary[];
+    completion?: Record<string, { learned: number; percent: number; completed: boolean }> | null;
+}) {
+    const [collection, setCollection] = useState<string | null>(null);
     const [query, setQuery] = useState('');
-    const visible = lessons.filter((lesson) => lesson.collection === collection && matchesLesson(lesson, query));
-    const currentCollection = collections.find((item) => item.id === collection)!;
-
+    const term = normalizeSearch(query);
+    const visible = lessons.filter((lesson) => {
+        const kind =
+            lesson.source === 'essential' ? 'essential' : lesson.sourceLabel.startsWith('BTVN') ? 'part2' : 'part1';
+        return (
+            (collection === null || collection === kind) &&
+            normalizeSearch(
+                `${lesson.title} ${lesson.groupTitle ?? ''} ${lesson.sourceLabel} Bài ${lesson.number} ${lesson.searchText}`,
+            ).includes(term)
+        );
+    });
+    const groups = new Map<string, { title: string; lessons: LessonSummary[] }>();
+    for (const lesson of visible) {
+        const key = lesson.source === 'essential' ? `essential-${lesson.group}` : 'original';
+        const group = groups.get(key) ?? {
+            title: lesson.source === 'essential' ? (lesson.groupTitle ?? 'Essential Word') : 'Từ vựng tiếng Anh',
+            lessons: [],
+        };
+        group.lessons.push(lesson);
+        groups.set(key, group);
+    }
     return (
         <AppLayout activePage="vocabulary" className="vocabulary-page">
-            <Head>
+            <Head title="Thư viện từ vựng — E. SPACE">
                 <link rel="preload" as="image" href="/vocabulary/assets/library-landscape.webp" />
-                <link rel="preload" as="image" href="/vocabulary/assets/library-scholar.webp" />
             </Head>
             <nav className="vocabulary-breadcrumb" aria-label="Đường dẫn">
                 <Link href="/">
@@ -57,7 +85,7 @@ export default function VocabularyIndex() {
                                     type="button"
                                     className={collection === item.id ? 'is-active' : ''}
                                     aria-pressed={collection === item.id}
-                                    onClick={() => setCollection(item.id)}
+                                    onClick={() => setCollection((current) => (current === item.id ? null : item.id))}
                                 >
                                     {item.label}
                                 </button>
@@ -81,17 +109,73 @@ export default function VocabularyIndex() {
                         />
                     </div>
                 </div>
-                <div className="vocabulary-results" aria-live="polite" aria-atomic="true">
-                    <OrnamentHeading id="collection-title" count={`${visible.length} bài`}>
-                        {currentCollection.heading}
-                    </OrnamentHeading>
-                </div>
-                <div className="vocabulary-grid" aria-labelledby="collection-title">
-                    {visible.map((lesson) => (
-                        <LessonCard key={lesson.id} lesson={lesson} />
-                    ))}
-                </div>
-                {visible.length === 0 && (
+                <p className="vocabulary-result-count" aria-live="polite">
+                    {visible.length} / {lessons.length} bài học
+                </p>
+                {Array.from(groups, ([key, group]) => (
+                    <section className="vocabulary-collection-group" key={key} aria-labelledby={`collection-${key}`}>
+                        <OrnamentHeading id={`collection-${key}`} count={`${group.lessons.length} bài`}>
+                            {group.title}
+                        </OrnamentHeading>
+                        <div className="vocabulary-grid">
+                            {group.lessons.map((lesson) => (
+                                <article
+                                    className="vocabulary-card"
+                                    key={lesson.slug}
+                                    data-accent={lesson.number % 2 === 0 ? 'gold' : 'jade'}
+                                >
+                                    <Link
+                                        href={`/tu-vung/${lesson.slug}`}
+                                        className="vocabulary-card-link"
+                                        aria-label={`Mở bài ${lesson.title}`}
+                                    >
+                                        <div className="vocabulary-card-tags">
+                                            <span>{lesson.sourceLabel || 'Vocabulary'}</span>
+                                            <span>{lesson.count} từ</span>
+                                        </div>
+                                        <div className="lesson-summary">
+                                            <img
+                                                className="lesson-book"
+                                                src={`/vocabulary/assets/${books[(lesson.number - 1) % books.length]}.png`}
+                                                alt=""
+                                                width="480"
+                                                height="480"
+                                                loading="lazy"
+                                            />
+                                            <span className="lesson-card-copy">
+                                                <span className="lesson-number">
+                                                    {String(lesson.number).padStart(2, '0')}
+                                                    <img src={assetPath + 'ornament-cloud.webp'} alt="" />
+                                                </span>
+                                                <span className="lesson-name" lang="en">
+                                                    {lesson.title}
+                                                </span>
+                                            </span>
+                                        </div>
+                                        <div className="lesson-memory">
+                                            <span>
+                                                {completion?.[lesson.slug]?.completed ? 'Đã học xong' : 'Đã nhớ'}
+                                            </span>
+                                            <span className="vocabulary-memory-track">
+                                                {completion && (
+                                                    <span
+                                                        style={{ width: `${completion[lesson.slug]?.percent ?? 0}%` }}
+                                                    />
+                                                )}
+                                            </span>
+                                            <span className="numeric">
+                                                {completion
+                                                    ? `${completion[lesson.slug]?.percent ?? 0}% · ${completion[lesson.slug]?.learned ?? 0}/${lesson.count} từ`
+                                                    : 'Chưa có dữ liệu'}
+                                            </span>
+                                        </div>
+                                    </Link>
+                                </article>
+                            ))}
+                        </div>
+                    </section>
+                ))}
+                {!visible.length && (
                     <div className="vocabulary-empty">
                         <img src={assetPath + 'icon-book.webp'} alt="" />
                         <h3>Chưa tìm thấy bài phù hợp</h3>
