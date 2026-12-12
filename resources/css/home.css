@@ -4,7 +4,14 @@
     --jade: #174a39;
     --gold: #e4cf87;
     --muted: #4c6452;
-    --rail: clamp(240px, 15vw, 280px);
+    --sidebar-inset: 8px;
+    --sidebar-chrome: calc(2 * var(--sidebar-inset) + 1px);
+    --sidebar-jade-height: 56px;
+    --sidebar-jade-image: url('../../public/ui/assets/jade-button.png');
+    --rail: calc(var(--sidebar-jade-height) * 840 / 173 + var(--sidebar-chrome));
+    --sidebar-collapsed-width: 72px;
+    --sidebar-motion: 0s;
+    --sidebar-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --gutter: clamp(20px, 1.65vw, 36px);
     --hero-height: clamp(240px, 14.5vw, 310px);
     scroll-behavior: smooth;
@@ -86,15 +93,23 @@
     .sidebar {
         position: fixed;
         inset: 0 auto 0 0;
-        width: var(--rail);
+        display: flex;
+        flex-direction: column;
+        width: var(--sidebar-width, var(--rail));
         z-index: 20;
-        background: #173b32 url('../../public/cultivation-home/assets/sidebar-landscape.webp') center center/100% 100%
+        background: #173b32 url('../../public/cultivation-home/assets/sidebar-landscape.webp') center bottom / cover
             no-repeat;
         color: #fffbe9;
         border-right: 1px solid #9fba9f;
         box-shadow: 5px 0 16px #173d2b14;
-        padding: 18px 8px;
-        font-family: var(--font-sans);
+        font-family: var(--font-georgia, 'SVN-Georgia', Georgia, serif);
+        transition: width var(--sidebar-motion) var(--sidebar-ease);
+    }
+    .sidebar-content {
+        flex: 1;
+        min-height: 0;
+        padding: 18px var(--sidebar-inset) 8px;
+        overflow: hidden auto;
     }
     .brand {
         display: flex;
@@ -106,29 +121,45 @@
         width: 120px;
         height: 74px;
         object-fit: contain;
+        transition:
+            width var(--sidebar-motion) var(--sidebar-ease),
+            height var(--sidebar-motion) var(--sidebar-ease);
     }
     .brand > span:not(.brand-rule) {
         font-size: 28px;
         letter-spacing: 0.075em;
-        font-weight: 700;
+        font-weight: 500;
         line-height: 1.3;
+        white-space: nowrap;
     }
     .brand-rule {
-        width: 62px;
-        margin-top: 8px;
-        border-top: 1px solid #d6bd76;
+        width: 76px;
+        height: 10px;
+        margin-top: 3px;
         position: relative;
+        background: linear-gradient(90deg, transparent, #d6bd76 20% 80%, transparent) center / 100% 1px no-repeat;
     }
     .brand-rule:after {
         content: '';
-        width: 5px;
-        height: 5px;
+        width: 7px;
+        height: 7px;
         border: 1px solid #d6bd76;
         background: #173b32;
-        transform: rotate(45deg);
         position: absolute;
-        left: calc(50% - 3px);
-        top: -3px;
+        inset: 50% auto auto 50%;
+        transform: translate(-50%, -50%) rotate(45deg);
+        box-shadow:
+            inset 0 0 0 1px #173b32,
+            inset 0 0 0 2px #d6bd76,
+            -5px 5px 0 -2px #d6bd76,
+            5px -5px 0 -2px #d6bd76;
+    }
+    .brand > span,
+    .nav-item > span {
+        opacity: 1;
+        transition:
+            opacity calc(var(--sidebar-motion) * 0.6) ease,
+            transform var(--sidebar-motion) var(--sidebar-ease);
     }
     .main-nav {
         display: grid;
@@ -137,66 +168,190 @@
         gap: 10px;
     }
     .nav-item {
+        --nav-icon-size: 28px;
+        --nav-inset: 52px;
+
         background: transparent;
         width: 100%;
         min-width: 0;
         min-height: 56px;
         display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
         gap: 13px;
-        padding: 9px 22px;
+        padding: 9px 4px 9px var(--nav-inset);
         color: #fffdf1;
         white-space: nowrap;
-        font-family: var(--font-sans);
+        font-family: inherit;
         font-size: clamp(20px, 1.3vw, 25px);
-        font-weight: 700;
+        font-weight: 400;
         text-align: center;
         position: relative;
         isolation: isolate;
-    }
-    .nav-item > img,
-    .nav-item > span {
-        transform: translateX(-4px);
+        transition: padding-inline-start var(--sidebar-motion) var(--sidebar-ease);
     }
     .nav-item img {
-        width: 28px;
+        width: var(--nav-icon-size);
         height: 28px;
         object-fit: contain;
         flex-shrink: 0;
     }
-    .nav-item:before {
+    .nav-item::before {
         content: '';
         position: absolute;
         inset: 0;
         z-index: -1;
-        border: 0 solid transparent;
-        border-image: url('../../public/cultivation-home/assets/button-jade.webp') 0 320 fill / 0 48px;
-        border-radius: 999px;
-        padding: 3px 12px;
-        background: #07543d content-box;
+        background: var(--sidebar-jade-image) center / contain no-repeat;
         opacity: 0;
-        transition: opacity 0.2s;
+        transform: scale(0.97);
+        transition:
+            opacity var(--sidebar-feedback, 180ms) ease,
+            transform var(--sidebar-feedback, 180ms) ease;
     }
-    .nav-item.current:before {
+    .nav-item.current::before {
         opacity: 1;
-        filter: brightness(1.3);
+        transform: none;
+        filter: brightness(1.2) saturate(0.8) drop-shadow(0 0 4px #ffe1a599);
     }
-    .nav-item:hover:before {
-        opacity: 0.65;
+    .nav-item:not(.current):focus-visible::before {
+        opacity: 0.55;
+        transform: none;
     }
-    .nav-item.current:hover:before {
-        opacity: 1;
+    @media (hover: hover) {
+        .nav-item:not(.current):hover::before {
+            opacity: 0.55;
+            transform: none;
+        }
     }
-    .mobile-header,
-    .mobile-nav {
+    .mobile-brand {
         display: none;
     }
-    .main {
-        margin-left: var(--rail);
-        padding: clamp(55px, 3.9vw, 78px) var(--gutter) 30px;
+    .app-body {
+        display: flex;
+        flex-direction: column;
+        margin-left: var(--sidebar-width, var(--rail));
         min-height: 100dvh;
         max-width: 2180px;
+        transition: margin-left var(--sidebar-motion) var(--sidebar-ease);
+    }
+    .app-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px var(--gutter) 0;
+    }
+    .learning-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 11px;
+        min-width: 0;
+        min-height: 44px;
+        padding: 7px 24px;
+        color: #3b3b2f;
+        font: 16px/1.45 var(--font-sans);
+        overflow-wrap: anywhere;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+        }
+        [aria-current] {
+            color: var(--jade);
+            font: 500 1.1em/1.35 var(--font-serif);
+        }
+    }
+    &.vocabulary-lesson-page .learning-breadcrumb [aria-current] {
+        font-family: var(--font-sans);
+    }
+    .sidebar-toggle {
+        display: grid;
+        place-items: center;
+        flex: 0 0 44px;
+        height: 44px;
+        background: #faf8ef;
+        border: 1px solid #b7b18b9e;
+        border-radius: 10px;
+        color: #254f3d;
+        transition: background-color var(--sidebar-feedback, 180ms) ease;
+    }
+    .sidebar-toggle:hover {
+        background: #e8ecdb;
+    }
+    .sidebar-toggle svg {
+        width: 22px;
+        height: 22px;
+    }
+    .main {
+        flex: 1;
+        min-width: 0;
+        padding: clamp(16px, 2.5vw, 46px) var(--gutter) 30px;
+    }
+    &.home-page {
+        --home-section-gap: clamp(16px, 1.7vw, 24px);
+
+        .main {
+            display: flex;
+            flex-direction: column;
+            gap: var(--home-section-gap);
+            padding-top: var(--home-section-gap);
+        }
+        .progression {
+            margin-top: 0;
+        }
+        .skills {
+            display: grid;
+            gap: var(--home-section-gap);
+            padding-top: 0;
+        }
+        .skills .section-title {
+            margin-bottom: 0;
+        }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        &[data-sidebar-animated='true'] {
+            --sidebar-motion: 300ms;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        --sidebar-feedback: 0s;
+    }
+    &[data-sidebar-collapsed='true'] .nav-item > span {
+        opacity: 0;
+        transform: translateX(-5px);
+    }
+    @media (width > 600px) {
+        &[data-sidebar-collapsed='true'] {
+            --sidebar-width: var(--sidebar-collapsed-width);
+
+            .brand-emblem {
+                width: 49px;
+                height: 44px;
+            }
+            .brand > span {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            .nav-item {
+                padding-inline-start: calc(
+                    (var(--sidebar-collapsed-width) - var(--sidebar-chrome) - var(--nav-icon-size)) / 2
+                );
+            }
+            .nav-item::before {
+                background: #3b6650;
+                border: 1px solid #bfa96c;
+                border-radius: 10px;
+            }
+        }
     }
     .hero {
         height: var(--hero-height);
@@ -246,7 +401,7 @@
     }
     .hero h1 {
         font-size: clamp(33px, 2.72vw, 57px);
-        font-weight: 700;
+        font-weight: 500;
         line-height: 1.08;
         letter-spacing: -0.015em;
         text-shadow: 0 2px 7px #123e2f38;
@@ -263,6 +418,8 @@
         max-width: 56ch;
     }
     .jade-button {
+        --jade-button-height: 48px;
+
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -271,9 +428,9 @@
         isolation: isolate;
         background: transparent;
         color: #fff8df;
-        font-weight: 700;
+        font-weight: 500;
         text-shadow: 0 1px 2px #123c2b4d;
-        min-height: 48px;
+        min-height: var(--jade-button-height);
         padding: 7px 30px;
         transition:
             filter 0.2s,
@@ -284,7 +441,8 @@
         position: absolute;
         inset: 0;
         border: 0 solid transparent;
-        border-image: url('../../public/cultivation-home/assets/button-jade.webp') 0 320 fill / 0 40px;
+        border-image: url('../../public/cultivation-home/assets/button-jade.webp') 0 320 fill / 0
+            calc(max(var(--jade-button-height), 1lh + 14px) * 320 / 366);
         border-radius: 999px;
         padding: 3px 12px;
         background: #07543d content-box;
@@ -305,10 +463,11 @@
         filter: brightness(1.2) saturate(0.5);
     }
     .hero-button {
+        --jade-button-height: 53px;
+
         font-size: clamp(18px, 1.28vw, 25px);
         margin-top: 16px;
         min-width: clamp(250px, 17vw, 345px);
-        min-height: 53px;
         padding-inline: 32px;
     }
     .progression {
@@ -325,17 +484,39 @@
     .panel-background {
         position: absolute;
         inset: 0;
-        border: 0 solid transparent;
         z-index: -1;
         pointer-events: none;
+        overflow: hidden;
+        border-radius: 15px;
+        background: #f5f2e7;
+
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+        }
+
+        &::before {
+            /* Crop away the baked-in rim so the scenery can scale proportionally. */
+            inset: -4% -3%;
+            background: var(--panel-art) center / cover no-repeat;
+        }
+
+        &::after {
+            inset: 0;
+            border: 0 solid transparent;
+            border-image: url('../../public/cultivation-home/assets/hero-frame.webp') 100 / 26px;
+        }
     }
     .progression .panel-background {
-        border-image: url('../../public/cultivation-home/assets/progress-panel.webp') 88 fill / 30px;
+        --panel-art: url('../../public/cultivation-home/assets/progress-panel.webp');
     }
     .skill-card .panel-background {
-        /* Keep the bamboo and corner ornaments at the same scale. */
-        border-image: url('../../public/cultivation-home/assets/panel-frame.webp') 320 480 220 100 fill / 96px 144px
-            66px 30px;
+        --panel-art: url('../../public/cultivation-home/assets/panel-frame.webp');
+
+        &::before {
+            background-position: 96% center;
+        }
     }
     .realm {
         display: flex;
@@ -358,7 +539,7 @@
     }
     .realm h2 {
         font-size: clamp(29px, 2.05vw, 42px);
-        font-weight: 700;
+        font-weight: 500;
         line-height: 1.4;
         display: flex;
         align-items: center;
@@ -397,7 +578,7 @@
     }
     .experience-top h3 {
         font-size: clamp(21px, 1.5vw, 28px);
-        font-weight: 700;
+        font-weight: 500;
     }
     .experience-top h3 strong {
         font-size: 1.3em;
@@ -481,7 +662,7 @@
         color: #27583d;
         font-style: italic;
         font-size: 1.1em;
-        font-weight: 700;
+        font-weight: 500;
         white-space: nowrap;
     }
     .experience-bottom .numeric {
@@ -504,7 +685,7 @@
     }
     .section-title h2 {
         font-size: clamp(28px, 1.95vw, 38px);
-        font-weight: 700;
+        font-weight: 500;
         font-style: normal;
         color: #244c36;
     }
@@ -560,7 +741,7 @@
     }
     .skill-copy h3 {
         font-size: clamp(23px, 1.78vw, 36px);
-        font-weight: 700;
+        font-weight: 500;
         line-height: 1.18;
         white-space: nowrap;
         letter-spacing: -0.025em;
@@ -611,12 +792,13 @@
         padding-block: 4px;
     }
     .card-button {
+        --jade-button-height: 46px;
+
         position: absolute;
         bottom: 10px;
         left: 10px;
         right: 10px;
         width: calc(100% - 20px);
-        min-height: 46px;
         font-size: clamp(15px, 1.1vw, 22px);
         padding-inline: 36px;
     }
@@ -625,29 +807,6 @@
         right: 35px;
         width: 22px;
         height: 10px;
-    }
-    .footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        font-size: 12px;
-        color: #51684f;
-        margin: 18px 6px 0;
-        line-height: 1.6;
-    }
-    .footer > a {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-    .footer > a:hover {
-        text-decoration: underline;
-    }
-    .footer > a img {
-        width: 18px;
-        height: 8px;
-        filter: brightness(0.5);
     }
     .journey-detail {
         background: #faf9f0ed;
@@ -683,33 +842,10 @@
         justify-content: space-between;
         gap: 16px;
     }
-    @media (min-width: 1900px) {
-        .main {
-            padding-top: 74px;
-        }
-        .hero-copy {
-            padding-top: 31px;
-        }
-        .hero-button {
-            margin-top: 20px;
-        }
-        .progression {
-            margin-top: 25px;
-        }
-        .skills {
-            padding-top: 20px;
-        }
-        .section-title {
-            margin-bottom: 20px;
-        }
-    }
     @media (max-width: 1450px) {
         & {
-            --rail: 224px;
+            --sidebar-jade-height: 50px;
             --hero-height: 236px;
-        }
-        .main {
-            padding-top: 52px;
         }
         .brand-emblem {
             width: 108px;
@@ -722,12 +858,11 @@
             margin-bottom: 26px;
         }
         .nav-item {
-            padding-inline: 20px;
+            --nav-icon-size: 25px;
             gap: 11px;
             font-size: 19px;
         }
         .nav-item img {
-            width: 25px;
             height: 25px;
         }
         .hero-copy {
@@ -744,8 +879,9 @@
             max-width: 49ch;
         }
         .hero-button {
+            --jade-button-height: 49px;
+
             margin-top: 17px;
-            min-height: 49px;
             font-size: 19px;
             min-width: 265px;
         }
@@ -824,8 +960,9 @@
             margin-top: 9px;
         }
         .card-button {
+            --jade-button-height: 43px;
+
             font-size: 16px;
-            min-height: 43px;
             bottom: 10px;
         }
         .card-button .arrow {
@@ -838,7 +975,7 @@
     }
     @media (max-width: 1150px) {
         & {
-            --rail: 204px;
+            --sidebar-jade-height: 45px;
             --gutter: 18px;
             --hero-height: 226px;
         }
@@ -850,13 +987,12 @@
             font-size: 23px;
         }
         .nav-item {
+            --nav-icon-size: 23px;
             font-size: 18px;
             gap: 10px;
-            padding-inline: 16px;
             min-height: 48px;
         }
         .nav-item img {
-            width: 23px;
             height: 23px;
         }
         .hero h1 {
@@ -871,9 +1007,10 @@
             padding-top: 29px;
         }
         .hero-button {
+            --jade-button-height: 46px;
+
             font-size: 17px;
             min-width: 240px;
-            min-height: 46px;
         }
         .hero-character {
             width: 40%;
@@ -943,18 +1080,17 @@
             right: 19px;
             width: 17px;
         }
-        .footer {
-            font-size: 11px;
-        }
         .skill-grid {
             gap: 12px;
         }
     }
     @media (width > 900px) {
-        --rail: 193px;
+        --sidebar-inset: 6px;
+        --sidebar-jade-height: 37px;
+        --sidebar-collapsed-width: 52px;
 
-        .sidebar {
-            padding: 13px 6px;
+        .sidebar-content {
+            padding-top: 13px;
         }
         .brand {
             margin-bottom: 18px;
@@ -968,25 +1104,38 @@
         }
         .brand-rule {
             width: 52px;
-            margin-top: 5px;
+            height: 7px;
         }
         .main-nav {
             gap: 8px;
         }
         .nav-item {
-            justify-content: flex-start;
+            --nav-icon-size: 19px;
+            --nav-inset: 32px;
+
             gap: 8px;
-            min-height: 37px;
-            padding: 5px 4px 5px 32px;
+            min-height: var(--sidebar-jade-height);
+            padding-block: 5px;
             font-size: 1rem;
         }
         .nav-item img {
-            width: 19px;
-            height: 19px;
+            height: var(--nav-icon-size);
         }
-        .nav-item::before {
-            border-image-width: 0 32px;
-            padding-inline: 8px;
+        &[data-sidebar-collapsed='true'] .brand-emblem {
+            width: 36px;
+            height: 34px;
+        }
+        .app-header {
+            padding-top: 9px;
+        }
+        .sidebar-toggle {
+            flex-basis: 34px;
+            height: 34px;
+            border-radius: 7px;
+        }
+        .sidebar-toggle svg {
+            width: 16px;
+            height: 16px;
         }
 
         &.home-page {
@@ -994,12 +1143,6 @@
             --hero-height: clamp(164px, 13vw, 208px);
             --home-section-gap: clamp(12px, 1.2vw, 18px);
 
-            .main {
-                padding-top: 12px;
-            }
-            .skills {
-                padding-top: var(--home-section-gap);
-            }
             .hero-landscape {
                 border-radius: 16px;
             }
@@ -1019,7 +1162,8 @@
                 font-size: clamp(1.75rem, 2.45vw, 2.375rem);
             }
             .hero-button {
-                min-height: 35px;
+                --jade-button-height: 35px;
+
                 min-width: 0;
                 margin-top: 13px;
                 padding: 5px 23px;
@@ -1027,17 +1171,17 @@
                 font-size: 1rem;
             }
             .jade-button::before {
-                border-image-width: 0 30px;
+                border-image-width: 0 calc(max(var(--jade-button-height), 1lh + 10px) * 320 / 366);
             }
             .jade-button .arrow {
                 width: 16px;
                 height: 8px;
             }
-            .progression .panel-background {
-                border-image-width: 20px;
+            .panel-background {
+                border-radius: 10px;
             }
-            .skill-card .panel-background {
-                border-image-width: 64px 96px 44px 20px;
+            .panel-background::after {
+                border-image-width: 18px;
             }
             .progression {
                 --progression-gap: clamp(18px, 2.8vw, 46px);
@@ -1045,7 +1189,6 @@
                 grid-template-columns: 38% minmax(0, 1fr);
                 gap: var(--progression-gap);
                 min-height: clamp(92px, 7vw, 112px);
-                margin-top: var(--home-section-gap);
                 padding: 9px 4.1% 9px 3%;
             }
             .realm {
@@ -1091,7 +1234,6 @@
             }
             .section-title {
                 gap: 7px;
-                margin-bottom: var(--home-section-gap);
             }
             .section-title h2 {
                 font-size: clamp(1.375rem, 1.7vw, 1.625rem);
@@ -1145,7 +1287,8 @@
                 height: 13px;
             }
             .card-button {
-                min-height: 32px;
+                --jade-button-height: 32px;
+
                 inset: auto 6px 6px;
                 width: auto;
                 padding: 4px 24px;
@@ -1159,7 +1302,7 @@
     }
     @media (max-width: 900px) {
         & {
-            --rail: 180px;
+            --sidebar-jade-height: 38px;
             --hero-height: 247px;
         }
         .brand > span:not(.brand-rule) {
@@ -1170,13 +1313,12 @@
             height: 54px;
         }
         .nav-item {
+            --nav-icon-size: 20px;
             font-size: 16px;
             gap: 8px;
-            padding-inline: 14px;
             min-height: 48px;
         }
         .nav-item img {
-            width: 20px;
             height: 22px;
         }
         .hero-copy {
@@ -1201,8 +1343,9 @@
             opacity: 0.92;
         }
         .hero-button {
+            --jade-button-height: 45px;
+
             font-size: 17px;
-            min-height: 45px;
             min-width: 234px;
         }
         .progression {
@@ -1279,21 +1422,17 @@
             flex-direction: row;
         }
         .card-button {
+            --jade-button-height: 44px;
+
             left: 14px;
             right: 14px;
             bottom: 11px;
             width: calc(100% - 28px);
             font-size: 18px;
-            min-height: 44px;
         }
         .card-button .arrow {
             right: 35px;
             width: 22px;
-        }
-        .footer {
-            font-size: 12px;
-            flex-wrap: wrap;
-            gap: 4px;
         }
         .hero-landscape {
             background-size: cover;
@@ -1312,29 +1451,41 @@
             --gutter: 15px;
             --hero-height: 340px;
         }
-        .sidebar {
-            display: none;
+        .app-body {
+            padding-bottom: calc(69px + max(0px, env(safe-area-inset-bottom) - 8px));
+            transition: none;
         }
-        .mobile-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
+        .app-header {
             min-height: 67px;
-            padding: 7px 20px;
+            padding: 7px var(--gutter);
             background: #173f35 url('../../public/cultivation-home/assets/sidebar-landscape.webp') center 15%/cover;
             color: #f8e6ab;
+        }
+        .learning-breadcrumb {
+            gap: 3px 7px;
+            min-height: 40px;
+            padding-inline: 16px;
+            font-size: 14px;
+        }
+        .sidebar-toggle {
+            color: inherit;
+            background: #173f35;
+            border-color: #bfa96c;
+        }
+        .sidebar-toggle:hover {
+            background: #3b6650;
         }
         .mobile-brand {
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 19px;
-            font-weight: 700;
+            gap: 6px;
+            white-space: nowrap;
+            font-size: clamp(15px, 4vw, 19px);
+            font-weight: 500;
             letter-spacing: 0.06em;
         }
         .mobile-brand img {
-            width: 49px;
+            width: clamp(36px, 11vw, 49px);
             height: 37px;
             object-fit: contain;
         }
@@ -1344,9 +1495,7 @@
             text-decoration: underline;
         }
         .main {
-            padding: 32px var(--gutter) 94px;
-            min-height: calc(100dvh - 67px);
-            margin: 0;
+            padding-top: 24px;
         }
         .hero {
             height: var(--hero-height);
@@ -1377,11 +1526,12 @@
             color: #f4f0d7;
         }
         .hero-button {
+            --jade-button-height: 47px;
+
             margin-top: 24px;
             padding-inline: 22px;
             font-size: 16px;
             min-width: 215px;
-            min-height: 47px;
             gap: 13px;
         }
         .hero-character {
@@ -1529,68 +1679,76 @@
             right: 11px;
             bottom: 12px;
             width: calc(100% - 22px);
-            min-height: 44px;
             font-size: 17px;
         }
         .card-button .arrow {
             right: 27px;
             width: 21px;
         }
-        .footer {
-            font-size: 11px;
-            margin-top: 16px;
-            gap: 5px;
-        }
-        .footer > a {
-            min-height: 30px;
-        }
         .close-button {
             font-size: 14px;
             padding: 7px 12px;
         }
-        .mobile-nav {
-            display: flex;
-            position: fixed;
+        .sidebar {
             inset: auto 0 0;
+            width: auto;
+            flex-direction: row;
+            align-items: center;
             z-index: 30;
             min-height: 69px;
             background: #173f35;
+            border-right: 0;
             border-top: 1px solid #ac9855;
             padding: 7px 6px max(8px, env(safe-area-inset-bottom));
-            justify-content: space-around;
-            gap: 1px;
-            color: #f3e9c9;
         }
-        .mobile-nav a,
-        .mobile-nav button {
-            display: flex;
-            align-items: center;
+        .sidebar-content {
+            min-width: 0;
+            padding: 0;
+            overflow: visible;
+        }
+        .sidebar .brand {
+            display: none;
+        }
+        .sidebar .main-nav {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 1px;
+        }
+        .sidebar .nav-item {
             justify-content: center;
             flex-direction: column;
-            gap: 6px;
-            font: 12px/1.2 var(--font-sans);
-            padding: 4px 9px;
-            background: transparent;
+            gap: 4px;
+            font-size: 12px;
+            line-height: 1.2;
+            min-height: 53px;
+            padding: 4px 2px;
             color: inherit;
-            min-width: 57px;
-            position: relative;
-            isolation: isolate;
+            transition: gap var(--sidebar-motion) var(--sidebar-ease);
         }
-        .mobile-nav img {
+        .sidebar .nav-item img {
             width: 23px;
             height: 23px;
-            object-fit: contain;
         }
-        .mobile-nav .current {
+        .sidebar .nav-item > span {
+            max-height: 1.2em;
+            overflow: clip;
+            transition:
+                max-height var(--sidebar-motion) var(--sidebar-ease),
+                opacity calc(var(--sidebar-motion) * 0.6) ease;
+        }
+        &[data-sidebar-collapsed='true'] .sidebar .nav-item {
+            gap: 0;
+
+            > span {
+                max-height: 0;
+                transform: none;
+            }
+        }
+        .sidebar .nav-item.current {
             color: #fff6c7;
         }
-        .mobile-nav .current:before {
-            content: '';
-            position: absolute;
-            inset: 0;
+        .sidebar .nav-item::before {
             border: 1px solid #bfa96c;
             border-radius: 8px;
-            z-index: -1;
             background: #3b6650;
         }
         .journey-detail {
@@ -1669,11 +1827,8 @@
             width: 16px;
             height: 16px;
         }
-        .mobile-nav a,
-        .mobile-nav button {
+        .sidebar .nav-item {
             font-size: 11px;
-            min-width: 50px;
-            padding-inline: 7px;
         }
     }
     @media (max-width: 600px) {

@@ -5,6 +5,7 @@ declare module 'virtual:ui-fixture-data' {
     import type { CatalogStats } from '../../resources/js/components/home/skills';
     const fixture: {
         lesson: Lesson;
+        firstLesson: Lesson;
         lessons: LessonSummary[];
         sections: Record<EssentialTab, PublicBookSection>;
         test: PublicEtsTest;

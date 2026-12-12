@@ -1,8 +1,9 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
 import { useState } from 'react';
 import '../../../css/vocabulary-history.css';
 import { assetPath } from '../../components/home/skills';
 import { AppLayout } from '../../components/layout/app-layout';
+import { LearningBreadcrumb } from '../../components/layout/learning-breadcrumb';
 
 function Cloud({ className = '' }: { className?: string }) {
     return <img className={`lesson-cloud ${className}`} src={assetPath + 'ornament-cloud.webp'} alt="" />;
@@ -42,21 +43,14 @@ export default function VocabularyHistory() {
     }
 
     return (
-        <AppLayout activePage="vocabulary" className="vocabulary-history-page">
+        <AppLayout
+            activePage="vocabulary"
+            className="vocabulary-history-page"
+            breadcrumb={<LearningBreadcrumb section="Từ vựng" href="/tu-vung" current="Lesson 1" />}
+        >
             <Head>
                 <link rel="preload" as="image" href="/vocabulary-history/assets/lesson-landscape.webp" />
             </Head>
-            <nav className="lesson-breadcrumb" aria-label="Đường dẫn">
-                <Link href="/">
-                    <img src={assetPath + 'icon-home.webp'} alt="" />
-                    Home
-                </Link>
-                <span aria-hidden="true">/</span>
-                <Link href="/tu-vung">Từ vựng</Link>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">Lesson 1</span>
-            </nav>
-
             <header className="lesson-banner">
                 <img
                     className="lesson-landscape"

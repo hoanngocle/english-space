@@ -82,9 +82,7 @@
         color: var(--accent);
     }
     .ets-cardTop > span {
-        font:
-            italic 30px Georgia,
-            serif;
+        font: italic 30px var(--font-serif);
         opacity: 0.55;
     }
     .ets-testCard h2 {

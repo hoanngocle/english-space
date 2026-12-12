@@ -31,9 +31,7 @@
         border-bottom: 1px solid var(--line);
     }
     .vocab-brand {
-        font:
-            bold 36px Georgia,
-            serif;
+        font: 500 36px var(--font-serif);
         letter-spacing: -0.05em;
     }
     .vocab-brand span {
@@ -103,9 +101,7 @@
         border: 1px solid var(--line);
         border-radius: 50%;
         color: var(--accent);
-        font:
-            italic 68px Georgia,
-            serif;
+        font: italic 68px var(--font-serif);
         transform: rotate(-10deg);
     }
     .vocab-heroSpark {
@@ -261,9 +257,7 @@
         line-height: 1.6;
     }
     .vocab-bookCover > span {
-        font:
-            65px Georgia,
-            serif;
+        font: 65px var(--font-serif);
         margin-top: 6px;
     }
     .vocab-bookCover strong {
@@ -370,9 +364,7 @@
         font-size: 14px;
     }
     .vocab-lessonNumber {
-        font:
-            110px Georgia,
-            serif;
+        font: 110px var(--font-serif);
         color: var(--accent);
         margin-left: 20px;
     }
@@ -593,12 +585,10 @@
     .vocab-cardHeading h3 {
         margin: 0;
     }
-    .vocab-card.is-completed,
-    .study-summary.is-completed {
+    .vocab-card.is-completed {
         border-color: var(--success);
     }
-    .vocab-card.is-completed .vocab-coverArea,
-    .study-summary.is-completed {
+    .vocab-card.is-completed .vocab-coverArea {
         background: var(--success-bg);
     }
     .vocab-cardProgress {
@@ -611,20 +601,6 @@
         border-top: 1px solid var(--line);
         color: var(--muted);
         font-size: 12px;
-    }
-    .vocab-completedBadge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        color: var(--success);
-        font-size: 12px;
-        font-weight: 600;
-    }
-    .study-summary .vocab-completedBadge {
-        flex-shrink: 0;
-    }
-    .study-summary.is-completed {
-        flex-wrap: wrap;
     }
     .vocab-card .vocab-coverArea {
         height: auto;
@@ -648,6 +624,12 @@
         font-size: 10px;
         font-weight: 600;
         letter-spacing: 0.09em;
+    }
+    .vocab-exampleHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
     }
     .vocab-example p {
         margin: 6px 0 0;
@@ -714,20 +696,19 @@
     .vocab-example strong {
         font-weight: 700;
         color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 0.14em;
     }
     .vocab-partOfSpeech {
         color: var(--muted);
         font-size: 0.75em;
         font-weight: 400;
     }
-    .vocab-translation {
-        margin-top: 10px;
-    }
-    .vocab-translation summary {
+    .vocab-translationToggle {
         display: flex;
         align-items: center;
         gap: 6px;
-        width: fit-content;
+        flex-shrink: 0;
         min-height: 36px;
         padding: 4px 9px;
         border: 1px solid var(--line);
@@ -735,17 +716,13 @@
         color: var(--accent);
         font-size: 12px;
         cursor: pointer;
-        list-style: none;
     }
-    .vocab-translation summary::-webkit-details-marker {
-        display: none;
-    }
-    .vocab-translation summary:hover,
-    .vocab-translation[open] summary {
+    .vocab-translationToggle:hover,
+    .vocab-translationToggle[aria-expanded='true'] {
         background: var(--hero);
         border-color: var(--accent);
     }
-    .vocab-translation summary:focus-visible {
+    .vocab-translationToggle:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 3px;
     }
@@ -778,32 +755,6 @@
     }
 
     /* Personal study modes */
-    .study-summary {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 24px;
-        border: 1px solid var(--line);
-        padding: 20px 24px;
-        border-radius: 8px;
-        margin-bottom: 20px;
-        background: var(--panel);
-    }
-    .study-summary strong {
-        display: block;
-        font-size: 19px;
-        font-weight: 600;
-    }
-    .study-summary p {
-        margin: 4px 0 0;
-        color: var(--muted);
-        font-size: 12px;
-    }
-    .study-summary progress {
-        width: 30%;
-        height: 8px;
-        accent-color: var(--primary);
-    }
     .study-eyebrow {
         display: block;
         color: var(--muted);
@@ -935,8 +886,7 @@
         font: inherit;
         cursor: pointer;
     }
-    .study-direction select:focus-visible,
-    .study-writing input:focus-visible {
+    .study-direction select:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 2px;
     }
@@ -1051,33 +1001,6 @@
     }
     .study-save .study-button {
         margin: 8px;
-    }
-    .study-writing {
-        max-width: 680px;
-        margin: 25px auto;
-    }
-    .study-writing h2 {
-        font-size: 28px;
-        margin: 12px 0 25px;
-        overflow-wrap: anywhere;
-    }
-    .study-writing label {
-        display: block;
-        font-size: 13px;
-        margin-bottom: 8px;
-    }
-    .study-writing input {
-        display: block;
-        width: 100%;
-        padding: 15px;
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        font: inherit;
-        color: var(--text);
-        background: var(--panel);
-    }
-    .study-writing input:disabled {
-        background: var(--panel-hover);
     }
     .study-feedback {
         max-width: 680px;
@@ -1249,16 +1172,6 @@
         .study-panel {
             padding: 18px 14px;
         }
-        .study-summary {
-            padding: 16px;
-            gap: 12px;
-        }
-        .study-summary strong {
-            font-size: 16px;
-        }
-        .study-summary progress {
-            width: 23%;
-        }
         .study-tabs button {
             padding: 12px 14px;
             font-size: 13px;
@@ -1277,7 +1190,6 @@
         .study-button {
             padding: 10px 12px;
         }
-        .study-writing h2,
         .study-question legend strong {
             font-size: 23px;
         }
@@ -1560,62 +1472,6 @@
         color: var(--accent);
         border-color: var(--accent);
         font-weight: 600;
-    }
-
-    /* Keep Writing spacing independent of optional hint text. */
-    .study-writingPanel > .study-writingToolbar {
-        max-width: 680px;
-        margin: 0 auto 24px;
-    }
-    .study-writingToolbar > .study-counter {
-        flex: 1;
-        min-width: 0;
-        margin: 0;
-        gap: 8px 16px;
-    }
-    .study-writingToolbar > .study-direction {
-        flex-shrink: 0;
-    }
-    @media (max-width: 600px) {
-        .study-writingToolbar > .study-counter {
-            align-items: flex-start;
-            flex-direction: column;
-            gap: 4px;
-        }
-    }
-    .study-writingPanel .study-writing {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 16px;
-        margin: 0 auto;
-    }
-    .study-writingPanel .study-writing h2 {
-        margin: 0 0 8px;
-    }
-    .study-writingPanel .study-writing .study-hint {
-        margin: 0;
-    }
-    .study-writingPanel .study-writing > .study-button {
-        align-self: flex-end;
-        min-width: 120px;
-    }
-    .study-writingPanel .study-feedback {
-        margin: 24px auto 0;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-    }
-    .study-writingPanel .study-feedback p {
-        margin: 0;
-    }
-    .study-writingPanel .study-feedback > .study-button {
-        align-self: flex-end;
-        min-width: 120px;
-    }
-    .study-writingPanel > .study-save:not(:empty) {
-        margin-top: 20px;
     }
 
     .study-testFormats {

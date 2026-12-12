@@ -4,6 +4,7 @@ pub mod exam_practice;
 pub mod exams;
 pub mod grammar;
 pub mod grammar_lessons;
+pub mod pronunciations;
 pub mod sessions;
 pub mod vocabulary;
 pub mod vocabulary_history;

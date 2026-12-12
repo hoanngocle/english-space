@@ -1,0 +1,14 @@
+.ornate-frame {
+    position: relative;
+    isolation: isolate;
+}
+
+.ornate-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    border: 0 solid transparent;
+    border-image: var(--ornate-frame-image, url('../../public/ui/assets/ornate-frame.png')) 63 54 fill / 22.68px 19.44px;
+}

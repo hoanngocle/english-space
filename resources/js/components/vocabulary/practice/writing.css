@@ -1,0 +1,260 @@
+.cultivation-home.learning-page {
+    .study-modeTabs:has(#tab-writing[aria-selected='true']) {
+        gap: 2px;
+        border-color: #c8c3b765;
+        margin-bottom: clamp(20px, 2.4vw, 38px);
+
+        button {
+            min-height: 48px;
+            padding-inline: clamp(12px, 1.5vw, 24px);
+            font-size: clamp(14px, 1.4vw, 22px);
+            color: #173b2c;
+        }
+
+        #tab-writing {
+            border-radius: 18px 18px 0 0;
+            border-bottom-color: #44734e;
+            background: #e9edde;
+            color: #255c3a;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .study-modeTabs:has(#tab-writing[aria-selected='true']) {
+            gap: 0;
+
+            button {
+                padding-inline: clamp(5px, 6vw - 14px, 12px);
+                font-size: 13px;
+            }
+        }
+    }
+
+    .vocabulary-writing {
+        --writing-ink: #153d2d;
+        --writing-paper: #f7f4ee;
+        --writing-art: url('../../../../../public/vocabulary-writing/assets/writing-landscape.jpg');
+        position: relative;
+        isolation: isolate;
+        container-type: inline-size;
+        min-width: 0;
+        margin-bottom: 35px;
+        border: 0 solid transparent;
+        border-image: url('../../../../../public/vocabulary-test/assets/test-frame.png') 80 / 24px;
+        border-radius: 24px;
+        background: var(--writing-paper);
+        color: var(--writing-ink);
+        padding-block: 3% clamp(90px, 12.5%, 188px);
+    }
+
+    .vocabulary-writing::before,
+    .vocabulary-writing::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .vocabulary-writing::before {
+        inset: 7px auto auto 7px;
+        width: clamp(60px, 12%, 185px);
+        aspect-ratio: 0.85;
+        border-radius: 18px 0 0;
+        background: var(--writing-art) left top / 840% auto no-repeat;
+        mask-image: linear-gradient(90deg, #000 80%, transparent), linear-gradient(#000 86%, transparent);
+        mask-composite: intersect;
+    }
+
+    .vocabulary-writing::after {
+        inset: auto 7px 7px;
+        aspect-ratio: 3.7;
+        border-radius: 0 0 18px 18px;
+        background: var(--writing-art) center bottom / 100% auto no-repeat;
+        mask-image: linear-gradient(transparent, #000 38%);
+    }
+
+    .vocabulary-writing .writing-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px clamp(12px, 1.6cqi, 24px);
+        margin: 0 4.5% clamp(24px, 3.3cqi, 50px) 12%;
+        font-size: clamp(15px, 1.65cqi, 25px);
+        line-height: 1.3;
+    }
+
+    .writing-counter {
+        min-width: clamp(120px, 17cqi, 254px);
+        padding: 0.55em 1.25em;
+        border: 0 solid transparent;
+        border-image: url('../../../../../public/vocabulary-test/assets/question-frame.png') 39 85 fill / 45% 28px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .writing-score {
+        margin-inline-start: auto;
+        border-inline-end: 1px solid #c3ad6d80;
+        padding-inline-end: clamp(12px, 1.6cqi, 24px);
+    }
+
+    .vocabulary-writing .study-direction {
+        margin-inline-start: 0;
+        color: inherit;
+        font: inherit;
+    }
+
+    .vocabulary-writing .study-direction:only-child {
+        margin-inline-start: auto;
+    }
+
+    .vocabulary-writing .study-direction select {
+        min-height: clamp(44px, 4.3cqi, 65px);
+        border-color: #b8a675a0;
+        border-radius: 12px;
+        padding-inline: clamp(12px, 1.6cqi, 24px) clamp(36px, 5cqi, 72px);
+        background: #fffdf73d;
+        color: inherit;
+    }
+
+    .vocabulary-writing .study-direction > svg {
+        right: clamp(10px, 1.65cqi, 24px);
+        width: clamp(18px, 1.7cqi, 26px);
+        height: auto;
+    }
+
+    .vocabulary-writing :is(.writing-form, .study-feedback, .study-complete, .study-save, .study-familyOption) {
+        max-width: none;
+        margin-inline: 12.5%;
+    }
+
+    .writing-form {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(20px, 3.15cqi, 47px);
+    }
+
+    .writing-instruction {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: clamp(12px, 1.35cqi, 20px);
+        font-weight: 650;
+        letter-spacing: 0.14em;
+        line-height: 1.4;
+    }
+
+    .writing-instruction svg {
+        flex: 0 0 auto;
+        width: clamp(22px, 2.25cqi, 34px);
+        color: #3f724c;
+    }
+
+    .writing-instruction::after {
+        content: '';
+        flex: 1 0 12px;
+        height: 1px;
+        margin-inline-start: 0.55em;
+        background: linear-gradient(90deg, #bc9c51, #bc9c5126);
+    }
+
+    .writing-form h2 {
+        margin: 0;
+        font: 400 clamp(30px, 3.9cqi, 58px) / 1.2 var(--font-serif);
+        overflow-wrap: anywhere;
+    }
+
+    .writing-form input {
+        width: 100%;
+        min-height: clamp(56px, 6.65cqi, 100px);
+        padding: 12px clamp(14px, 2.2cqi, 34px);
+        border: 1px solid #849666;
+        border-radius: clamp(10px, 1.05cqi, 16px);
+        background: #fffdf755;
+        color: inherit;
+        font: inherit;
+        font-size: clamp(16px, 1.9cqi, 28px);
+    }
+
+    .writing-form input::placeholder {
+        color: #607a63;
+    }
+
+    .writing-form input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    .writing-form .study-hint {
+        margin-block: -10px 0;
+    }
+
+    .writing-form .writing-submit.writing-submit {
+        align-self: end;
+        min-width: min(100%, clamp(180px, 21cqi, 315px));
+        min-height: clamp(54px, 4.8cqi, 72px);
+        font-size: clamp(18px, 1.9cqi, 28px);
+    }
+
+    .writing-form .writing-submit:disabled {
+        opacity: 0.8;
+    }
+
+    .vocabulary-writing .study-feedback {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 24px;
+        margin-bottom: 0;
+    }
+
+    .vocabulary-writing .study-feedback p {
+        margin: 0;
+    }
+
+    .vocabulary-writing .study-feedback > .study-button {
+        align-self: end;
+        min-width: 120px;
+    }
+
+    .vocabulary-writing .study-save:not(:empty) {
+        margin-top: 20px;
+    }
+
+    @container (max-width: 620px) {
+        .vocabulary-writing
+            :is(.writing-toolbar, .writing-form, .study-feedback, .study-complete, .study-save, .study-familyOption) {
+            margin-inline: 7%;
+        }
+
+        .vocabulary-writing .writing-toolbar {
+            padding-top: 12px;
+        }
+
+        .writing-counter {
+            order: -2;
+        }
+
+        .vocabulary-writing .study-direction {
+            order: -1;
+            margin-inline-start: auto;
+        }
+
+        .writing-score {
+            flex-basis: 100%;
+            margin-inline-start: 0;
+            padding-inline-end: 0;
+            border: 0;
+        }
+    }
+
+    @container (max-width: 310px) {
+        .vocabulary-writing .writing-toolbar {
+            column-gap: 8px;
+        }
+
+        .writing-counter {
+            min-width: 105px;
+        }
+    }
+}

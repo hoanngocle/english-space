@@ -8,7 +8,7 @@
     .users-heading > p {
         font-size: 11px;
         letter-spacing: 0.16em;
-        font-weight: 700;
+        font-weight: 500;
         color: var(--muted);
         margin: 0 0 10px;
     }

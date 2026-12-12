@@ -1,0 +1,57 @@
+{
+    "source": "docs/test-tuvung.png",
+    "sourceSha256": "c7744e9ccc4d764b76a0709a13244d3636c20f11e56c47adabc32f6e0ba991e6",
+    "generatedWith": "imagegen",
+    "date": "2026-12-12",
+    "notes": "Artwork contains no UI labels. Native alpha preserved. Transparent padding trimmed and assets resized proportionally. Frame and button render with nine-slice borders; the same button image is used by the shared ImageButton component.",
+    "assets": [
+        {
+            "id": "test-frame",
+            "file": "test-frame.png",
+            "width": 1464,
+            "height": 933,
+            "transparent": true,
+            "prompt": "Use case: precise-object-edit. Asset type: EMPTY reusable thin ornate panel frame for web nine-slice rendering. Reference screenshot is style reference. Generate just its large outer frame, straight-on, isolated on actual transparent background. A very thin muted metallic gold double keyline with ivory separator; elegant small stepped scalloped Chinese cloud corners, rounded squared shoulders like reference. Entire interior is completely transparent and uniformly empty; no scenery, no bamboo, no scroll, no ornament inside, no text or controls. Four sides symmetrical, same stroke width everywhere, frame fills canvas with 4% safe padding. Landscape rectangle 3:2. Calm precise thin gold outline, not thick embossed decoration. Preserve transparent holes."
+        },
+        {
+            "id": "test-header",
+            "file": "test-header.jpg",
+            "width": 1800,
+            "height": 600,
+            "transparent": false,
+            "prompt": "Use case: stylized-concept. Asset type: wide 3:1 web panel header landscape, WITHOUT UI. Reference screenshot is style reference. Recreate ONLY pale landscape behind vocabulary-test heading: warm ivory paper #faf8f2 field, delicate misty sage jade mountains and white clouds across bottom third, at right a small graceful green Chinese academy pavilion on a crag above turquoise waterfalls, fine bamboo leaves hanging at upper far right edge. Left 55% is very light empty ivory negative space for DOM heading. Low contrast watercolor xianxia artwork with soft organic edges blending into ivory, detailed but calm, no dark saturation. Wide panoramic composition. No text, no frames, no scroll, no buttons or controls, no icons. Pavilion on upper right of mountains fully visible, little bamboo visible. All artwork separate from UI."
+        },
+        {
+            "id": "test-footer",
+            "file": "test-footer.png",
+            "width": 1500,
+            "height": 177,
+            "transparent": true,
+            "prompt": "Use case: background-extraction. Asset type: isolated wide decorative footer mountains strip for a web panel. Reference screenshot is style reference. Generate ONLY its very bottom strip of pale sage green watercolor mountains, layers of fine mist and cream white clouds, central area almost empty with clouds and the taller delicate mountains at far left and far right; very faint warm paper colored foothills. Wide 3:1 panoramic composition, very low contrast, soft hand-painted xianxia shan shui illustration. Artwork occupies bottom 35% of canvas and fades upward to actual transparent background. No UI, no frame, no text, no buildings, no scrolls or buttons. Whole illustrated mountain strip fully visible, transparent outside organic clouds, clean alpha."
+        },
+        {
+            "id": "test-scroll",
+            "file": "test-scroll.png",
+            "width": 420,
+            "height": 299,
+            "transparent": true,
+            "prompt": "Use case: background-extraction. Asset type: isolated header illustration. Reference screenshot is style reference. Extract/recreate just the small checklist parchment scroll from upper left of screenshot as standalone art: open warm ivory parchment with golden cylindrical rollers at top and bottom, dark green wood endcaps, three fine green checkmarks and short sage horizontal lines on paper, a tiny decorative leaf mark at top, parchment tilted clockwise about 15 degrees in three-quarter top-down view, one fine magical golden orbit around its base. Polished hand-painted xianxia inventory icon, soft gold glow. Entire scroll plus orbit fully visible with generous transparent padding. Actual transparent background. No written words or letters, no scenery, no UI border or other object."
+        },
+        {
+            "id": "question-frame",
+            "file": "question-frame.png",
+            "width": 420,
+            "height": 87,
+            "transparent": true,
+            "prompt": "Use case: precise-object-edit. Asset type: blank reusable small question-number badge frame for web nine-slice rendering. Reference screenshot is style reference. Recreate ONLY cream and gold small badge around Câu 1, without any lettering. Wide short horizontal ivory parchment pill, very thin warm muted gold outline with a second subtle inner ivory line. Delicate symmetric scalloped stepped cloud-shaped ends: narrow central lobes to left and right, smoothly rounded small shoulders at each corner. Restrained flat 2D elegant border, NOT thick 3D. Large open flat blank cream center, no ornament inside. Actual transparent background around whole badge. Straight-on, centered, 3:1 landscape. No text, no symbols, no shadow, no UI."
+        },
+        {
+            "id": "jade-button",
+            "file": "../../ui/assets/jade-button.png",
+            "width": 840,
+            "height": 173,
+            "transparent": true,
+            "prompt": "Use case: precise-object-edit. Asset type: one reusable textless primary button image for all labels on a website. Reference screenshot is style reference. Recreate ONLY emerald jade and gold button at bottom center of screenshot, REMOVE ALL TEXT AND ARROW. A wide horizontal deep emerald green lacquer plaque with gently rounded four corners and small convex cloud-shaped lobes at left and right ends, thin elegant double metallic warm gold outline separated by cream inlay, understated golden cloud scrollwork confined to lower left and lower right corners, smooth dark emerald center kept completely blank for dynamic DOM text. Very subtle green lighting across surface, soft restrained bottom shadow. Shape matches reference: flatter top and bottom, little outward round shoulders at sides, not a simple capsule. Entire button isolated, straight-on, centered with 5% transparent padding. Wide 4:1 horizontal composition. Actual transparent background outside. No words, no letters, no arrows, no icon, no background, no extra objects."
+        }
+    ]
+}

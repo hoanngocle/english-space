@@ -1,0 +1,252 @@
+.cultivation-home.learning-page .vocab-wordSection.vocab-lessonWordList {
+    --word-list-ink: #173d2d;
+    --word-list-muted: #4e6258;
+    --word-list-border: #d8cfad;
+    --word-list-paper: #fcfaf3d9;
+
+    container: lesson-word-list / inline-size;
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    .vocab-wordToolbar,
+    .vocab-orderToolbar {
+        padding-inline: 7px 0;
+    }
+
+    .vocab-wordToolbar {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 14px 24px;
+        margin-bottom: 9px;
+    }
+
+    .vocab-wordToolbar h2,
+    .vocab-wordToolbar h3 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--word-list-ink);
+        font: italic 500 clamp(23px, 2.4vw, 30px) / 1.2 var(--font-serif);
+    }
+
+    .vocab-wordToolbar h2 img {
+        width: 54px;
+        flex: none;
+    }
+
+    .vocab-wordToolbar p,
+    .vocab-orderToolbar p {
+        color: var(--word-list-muted);
+        font-size: 15px;
+    }
+
+    .vocab-wordToolbar .vocab-search {
+        width: min(360px, 45%);
+        min-height: 44px;
+        padding: 8px 15px;
+    }
+
+    .vocab-search,
+    .vocab-orderToolbar select {
+        border: 1px solid var(--word-list-border);
+        border-radius: 10px;
+        background: var(--word-list-paper);
+        box-shadow: 0 2px 4px #5b51300b;
+    }
+
+    .vocab-search input,
+    .vocab-orderToolbar {
+        font-size: 15px;
+    }
+
+    .vocab-orderToolbar {
+        margin-bottom: 12px;
+    }
+
+    .vocab-orderToolbar label {
+        gap: 20px;
+    }
+
+    .vocab-orderToolbar select {
+        min-height: 40px;
+        width: 185px;
+        padding: 6px 12px;
+    }
+
+    .vocab-words {
+        display: grid;
+        gap: 9px;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    .vocab-words > li {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) minmax(0, 2.5fr) auto;
+        align-items: center;
+        gap: 8px clamp(14px, 2.4cqi, 32px);
+        min-height: 78px;
+        padding: 9px clamp(18px, 3.1cqi, 40px);
+        border: 1px solid var(--word-list-border);
+        border-radius: 15px;
+        background: var(--word-list-paper);
+        box-shadow: 0 2px 4px #5b51300b;
+    }
+
+    .vocab-words > li::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background:
+            url('../../../../public/cultivation-home/assets/ornament-cloud.webp') left 3px bottom 7px / 50px auto
+                no-repeat,
+            url('../../../../public/ui/assets/section-rule-cloud.png') right 15% bottom 4px / 72px auto no-repeat;
+        opacity: 0.24;
+        pointer-events: none;
+    }
+
+    .vocab-wordNumber {
+        align-self: start;
+        min-width: 40px;
+        margin-top: 7px;
+        padding: 2px 5px;
+        border: 1px solid #eae3c5;
+        border-radius: 7px;
+        background: #f5f0df;
+        color: var(--word-list-ink);
+        font: 500 16px / 1.15 var(--font-serif);
+        text-align: center;
+    }
+
+    .vocab-wordFamilies {
+        margin-top: 24px;
+    }
+
+    .vocab-wordContent h3,
+    .vocab-wordContent h4 {
+        color: var(--word-list-ink);
+        font: 500 clamp(19px, 2.1cqi, 25px) / 1.2 var(--font-serif);
+    }
+
+    .vocab-phonetic {
+        margin: 3px 0 0;
+        color: var(--word-list-muted);
+        font-size: 16px;
+        line-height: 1.2;
+    }
+
+    .vocab-wordDefinition {
+        min-width: 0;
+        padding-inline-start: clamp(14px, 2.4cqi, 32px);
+        border-inline-start: 1px solid #b0b69c;
+        overflow-wrap: anywhere;
+    }
+
+    .vocab-meaning {
+        margin: 0;
+        color: #273b2e;
+        font: 400 clamp(17px, 1.8cqi, 21px) / 1.25 var(--font-serif);
+    }
+
+    .vocab-wordMemory {
+        gap: 4px 8px;
+        margin: 3px 0 0;
+        color: var(--word-list-muted);
+        font-size: 14px;
+    }
+
+    .vocab-wordActions {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: clamp(7px, 1.2cqi, 16px);
+    }
+
+    .vocab-wordActions button {
+        width: 48px;
+        height: 48px;
+        border: 1px solid #dce4cd;
+        border-radius: 50%;
+        background: #e8edda;
+        color: #345e3b;
+        cursor: pointer;
+    }
+
+    .vocab-wordActions button:hover,
+    .vocab-wordActions button[aria-expanded='true'] {
+        border-color: #a9b996;
+        background: #dce7cf;
+    }
+
+    .vocab-wordActions button:focus-visible,
+    .vocab-orderToolbar select:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    .pronunciation-control {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .vocab-words .pronunciation-status {
+        max-width: 72px;
+        color: var(--word-list-muted);
+        font-size: 11px;
+        text-align: center;
+    }
+
+    @container lesson-word-list (max-width: 620px) {
+        .vocab-wordToolbar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .vocab-wordToolbar,
+        .vocab-orderToolbar {
+            padding-inline: 0;
+        }
+
+        .vocab-wordToolbar .vocab-search {
+            width: 100%;
+        }
+
+        .vocab-words > li {
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            padding: 10px;
+            gap: 8px 10px;
+        }
+
+        .vocab-words > li::before {
+            background-position:
+                left 3px bottom 7px,
+                right 8px bottom 5px;
+            background-size:
+                36px auto,
+                60px auto;
+        }
+
+        .vocab-wordDefinition {
+            grid-column: 2 / -1;
+            padding: 7px 0 0;
+            border-inline-start: 0;
+            border-top: 1px solid #b0b69c66;
+        }
+
+        .vocab-wordActions {
+            grid-area: 1 / 3;
+        }
+
+        .vocab-wordActions button {
+            width: 44px;
+            height: 44px;
+        }
+    }
+}

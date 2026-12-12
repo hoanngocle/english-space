@@ -1,8 +1,10 @@
+use app::models::User;
 use laravel::testing::prelude::*;
-mod support;
-use support::ui_app;
 
-#[laravel::test(app = ui_app)]
-async fn the_welcome_page_renders(app: Application) {
-    app.get("/").await.assert_ok();
+#[laravel::test]
+async fn the_welcome_page_renders(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+
+    app.get("/").acting_as(&user).await.assert_ok();
+    Ok(())
 }

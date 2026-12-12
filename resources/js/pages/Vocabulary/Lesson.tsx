@@ -1,5 +1,5 @@
-import { Head } from '@inertiajs/react';
 import { AppLayout } from '../../components/layout/app-layout';
+import { LearningBreadcrumb } from '../../components/layout/learning-breadcrumb';
 import LessonDetail from '../../components/vocabulary/lesson-detail';
 import type { Lesson, LessonSummary } from '../../components/vocabulary/catalog';
 import type { EssentialTab, PublicBookSection } from '../../lib/essential/types';
@@ -17,8 +17,11 @@ export default function VocabularyLesson({
     initialTab?: 'history';
 }) {
     return (
-        <AppLayout activePage="vocabulary" className="learning-page vocabulary-lesson-page">
-            <Head title={`${lesson.title} · Từ vựng — E. SPACE`} />
+        <AppLayout
+            activePage="vocabulary"
+            className="learning-page vocabulary-lesson-page"
+            breadcrumb={<LearningBreadcrumb section="Từ vựng" href="/tu-vung" current={lesson.title} />}
+        >
             <LessonDetail
                 key={`${lesson.slug}:${initialTab ?? 'list'}`}
                 lesson={lesson}

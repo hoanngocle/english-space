@@ -1,10 +1,12 @@
+use app::models::User;
 use laravel::testing::prelude::*;
-mod support;
-use support::ui_app;
 
-#[laravel::test(app = ui_app)]
-async fn home_uses_catalog_totals_without_inventing_personal_progress(app: Application) {
+#[laravel::test]
+async fn home_uses_catalog_totals_without_inventing_personal_progress(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+
     app.get("/")
+        .acting_as(&user)
         .await
         .assert_ok()
         .assert_inertia()
@@ -13,11 +15,15 @@ async fn home_uses_catalog_totals_without_inventing_personal_progress(app: Appli
         .equals("catalog.words", 1670)
         .equals("catalog.tests", 10)
         .equals("progression", serde_json::Value::Null);
+    Ok(())
 }
 
-#[laravel::test(app = ui_app)]
-async fn vocabulary_uses_the_original_catalog_and_public_sections(app: Application) {
+#[laravel::test]
+async fn vocabulary_uses_the_original_catalog_and_public_sections(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+
     app.get("/tu-vung")
+        .acting_as(&user)
         .await
         .assert_ok()
         .assert_inertia()
@@ -25,6 +31,7 @@ async fn vocabulary_uses_the_original_catalog_and_public_sections(app: Applicati
         .has_count("lessons", 74);
 
     app.get("/tu-vung/lesson-1")
+        .acting_as(&user)
         .await
         .assert_ok()
         .assert_inertia()
@@ -33,6 +40,7 @@ async fn vocabulary_uses_the_original_catalog_and_public_sections(app: Applicati
         .missing("sections.context");
 
     app.get("/tu-vung/essential-01")
+        .acting_as(&user)
         .await
         .assert_ok()
         .assert_inertia()
@@ -43,12 +51,19 @@ async fn vocabulary_uses_the_original_catalog_and_public_sections(app: Applicati
         .missing("sections.reading.units.0.questions.0.explanation")
         .missing("sections.context.units.0.passageTranslation");
 
-    app.get("/tu-vung/unknown-lesson").await.assert_not_found();
+    app.get("/tu-vung/unknown-lesson")
+        .acting_as(&user)
+        .await
+        .assert_not_found();
+    Ok(())
 }
 
-#[laravel::test(app = ui_app)]
-async fn grammar_keeps_the_category_and_lesson_hierarchy(app: Application) {
+#[laravel::test]
+async fn grammar_keeps_the_category_and_lesson_hierarchy(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+
     app.get("/ngu-phap")
+        .acting_as(&user)
         .await
         .assert_ok()
         .assert_inertia()
@@ -56,18 +71,26 @@ async fn grammar_keeps_the_category_and_lesson_hierarchy(app: Application) {
         .has_count("categories", 9);
 
     app.get("/ngu-phap/listening-part-2")
+        .acting_as(&user)
         .await
         .assert_ok()
         .assert_inertia()
         .component("Grammar/Category")
         .has("category.lessons");
 
-    app.get("/ngu-phap/not-a-category").await.assert_not_found();
+    app.get("/ngu-phap/not-a-category")
+        .acting_as(&user)
+        .await
+        .assert_not_found();
+    Ok(())
 }
 
-#[laravel::test(app = ui_app)]
-async fn ets_keeps_separate_test_and_practice_pages_without_revealing_answers(app: Application) {
+#[laravel::test]
+async fn ets_keeps_separate_test_and_practice_pages_without_revealing_answers(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+
     app.get("/ets-2024")
+        .acting_as(&user)
         .await
         .assert_ok()
         .assert_inertia()
@@ -75,12 +98,14 @@ async fn ets_keeps_separate_test_and_practice_pages_without_revealing_answers(ap
         .has_count("tests", 10);
 
     app.get("/ets-2024/1")
+        .acting_as(&user)
         .await
         .assert_ok()
         .assert_inertia()
         .component("Exams/Show");
 
     app.get("/ets-2024/1/practice?part=1")
+        .acting_as(&user)
         .await
         .assert_ok()
         .assert_inertia()
@@ -90,24 +115,36 @@ async fn ets_keeps_separate_test_and_practice_pages_without_revealing_answers(ap
         .missing("test.parts.0.groups.0.transcript")
         .equals("test.parts.0.groups.0.questions.0.prompt", "");
 
-    app.get("/ets-2024/1/practice?part=8").await.assert_not_found();
-    app.get("/ets-2024/1/practice?part=wrong").await.assert_not_found();
-    app.get("/ets-2024/11").await.assert_not_found();
+    app.get("/ets-2024/1/practice?part=8")
+        .acting_as(&user)
+        .await
+        .assert_not_found();
+    app.get("/ets-2024/1/practice?part=wrong")
+        .acting_as(&user)
+        .await
+        .assert_not_found();
+    app.get("/ets-2024/11").acting_as(&user).await.assert_not_found();
     app.get("/luyen-de").await.assert_redirect_to("/ets-2024");
+    Ok(())
 }
 
-#[laravel::test(app = ui_app)]
-async fn the_remaining_ui_pages_do_not_expose_account_data(app: Application) {
+#[laravel::test]
+async fn the_remaining_ui_pages_do_not_expose_account_data(app: Application) -> laravel::Result<()> {
+    let user = User::factory().state(|user, _| user.role("admin")).create().await?;
+
     app.get("/achievements")
+        .acting_as(&user)
         .await
         .assert_ok()
         .assert_inertia()
         .component("Achievements/Index");
 
     app.get("/admin/users")
+        .acting_as(&user)
         .await
         .assert_ok()
         .assert_inertia()
         .component("Admin/Users")
         .missing("users");
+    Ok(())
 }

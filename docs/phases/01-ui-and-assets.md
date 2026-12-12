@@ -79,3 +79,12 @@ Lưu ý môi trường: nodemon/Herd trên Windows có thể để lại tiến 
 - Có fixture riêng tại `tests/ui-fixtures/`; chạy `yarn dev:ui-fixtures`. Chỉ fixture thay adapter để dựng success/error/retry và tài khoản `example.com`; không được nối hoặc dùng như backend thật. Fixture không thuộc entry production.
 - Đã đi qua đủ tab từ vựng, ba cấp Ngữ pháp, ETS, Thành tích và Admin trong trình duyệt; kiểm tra mobile/desktop, điều hướng, gợi ý, bản nháp ETS, xác nhận câu trống và retry. Chi tiết kích thước/trạng thái trong log.
 - Test UI dùng application in-memory không chạy database vì chỉ GET template/public content. `src/testing.rs` vẫn giữ `refresh_database()` cho các test database về sau. `.env` không thay đổi; cấu hình PostgreSQL hiện tại báo invalid configuration nếu chạy qua session database mặc định.
+
+## Tab Test từ vựng — cập nhật 12/12/2026
+
+- Mẫu: `docs/test-tuvung.png`, SHA-256 `c7744e9ccc4d764b76a0709a13244d3636c20f11e56c47adabc32f6e0ba991e6`. Chỉ cập nhật phần trình bày tab Test; giữ bộ sinh câu hỏi, hai chiều Anh/Việt, Typing, Word Families, nộp/lưu kết quả và làm lại câu sai từ repo cũ.
+- Tạo 6 asset riêng bằng built-in imagegen: khung panel, nền đầu panel, núi/mây chân panel, cuộn giấy, khung số câu và button xanh ngọc không chữ. Giữ alpha, cắt phần đệm trong suốt và giảm kích thước theo đúng tỉ lệ. Nguồn/prompt/kích thước trong `public/vocabulary-test/assets/manifest.json`; gallery `/vocabulary-test/asset-gallery.html`.
+- `resources/js/components/ui/image-button.tsx` dùng duy nhất `public/ui/assets/jade-button.png`. Nhãn, mũi tên, spinner, trạng thái disabled/busy là DOM. Khung, badge và button dùng nine-slice để không kéo méo góc; component có thể tái sử dụng cho các trang khác.
+- CSS giới hạn trong `.vocabulary-test` và CSS module của ImageButton. Không thay đổi tab khác hoặc logic chấm/lưu. `SaveNotice` nhận thêm nội dung retry button tùy chọn để Test dùng cùng component, giữ mặc định cho các nơi đang dùng.
+- `yarn types:check`, `yarn check`, `yarn test:frontend` (**18 passed**), `yarn build:ssr` (client + SSR): đạt, dùng Yarn 4.19.0 trong `.yarn/releases/`.
+- Kiểm tra bằng UI fixture cô lập: trắc nghiệm 12 câu, trả lời bằng phím mũi tên, đếm tiến độ, chặn nộp khi thiếu câu, lỗi lưu → thử lại → kết quả, làm lại đúng 11 câu sai; Typing + Word Families tạo 20 câu và cập nhật tiến độ khi nhập. Kiểm tra desktop 1672px, mobile 390/320px: không tràn ngang, không ảnh lỗi. Kết quả lưu/chấm trong bước kiểm tra là fixture, không phải backend thật.

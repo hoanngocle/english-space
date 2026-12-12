@@ -12,6 +12,7 @@ import Welcome from '../../resources/js/pages/Welcome';
 const screen = new URLSearchParams(location.search).get('screen') ?? 'vocabulary';
 const pages = {
     vocabulary: VocabularyLesson,
+    history: VocabularyLesson,
     library: VocabularyIndex,
     admin: AdminUsers,
     achievements: AchievementsIndex,
@@ -34,7 +35,13 @@ const progression = {
 const props = {
     ...fixture,
     navigation: fixture.lessons.filter((lesson) => lesson.source === 'essential'),
-    auth: { user: { id: 'fixture-admin', email: 'admin@example.com', role: 'admin' } },
+    ...(screen === 'history' && {
+        lesson: fixture.firstLesson,
+        navigation: fixture.lessons.filter((lesson) => lesson.source !== 'essential'),
+        sections: null,
+        initialTab: 'history' as const,
+    }),
+    auth: { user: { id: 'fixture-admin', name: 'Admin', email: 'admin@example.com', role: 'admin' } },
     completion: { 'essential-01': { learned: 10, percent: 83, completed: true } },
     today: '2026-12-11',
     part: 5,

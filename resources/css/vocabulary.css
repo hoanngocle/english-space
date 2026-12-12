@@ -15,37 +15,6 @@
         padding-top: 20px;
         padding-bottom: 50px;
     }
-    .vocabulary-breadcrumb {
-        display: inline-flex;
-        align-items: center;
-        gap: 14px;
-        min-height: 42px;
-        padding: 6px 25px;
-        margin: 0 0 15px 20px;
-        font: 17px/1.4 var(--font-sans);
-        background: #faf8f0;
-        border: 1px solid #c7ac60;
-        border-radius: 18px 12px;
-        box-shadow:
-            inset 0 0 0 3px #fffdf4,
-            inset 0 0 0 4px #e3d5ac;
-        a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #3b3b2f;
-        }
-        img {
-            width: 25px;
-            height: 25px;
-            object-fit: contain;
-        }
-        [aria-current] {
-            font-family: var(--serif);
-            font-weight: 700;
-            font-size: 19px;
-        }
-    }
     .vocabulary-hero {
         position: relative;
         isolation: isolate;
@@ -99,7 +68,7 @@
     }
     .vocabulary-hero h1 {
         font-size: clamp(34px, 3.1vw, 62px);
-        font-weight: 700;
+        font-weight: 500;
         line-height: 1.15;
         display: flex;
         align-items: center;
@@ -115,10 +84,10 @@
     }
     .vocabulary-toolbar {
         display: flex;
-        align-items: center;
+        align-items: flex-end;
         justify-content: space-between;
         gap: 30px;
-        margin: 7px 7px 15px;
+        margin: 7px 0 18px;
     }
     .section-title {
         margin-bottom: 0;
@@ -142,27 +111,22 @@
         display: flex;
         align-items: center;
         gap: 14px;
-        padding-left: 43px;
         margin-top: 9px;
     }
     .collection-filters button {
-        background: #fcfaf3;
-        border: 1px solid #d9d0b9;
-        border-radius: 25px;
-        min-height: 43px;
+        background: transparent;
+        min-height: 46px;
         padding: 7px 23px;
         font: 17px/1.4 var(--font-sans);
         color: #322f26;
-        box-shadow: 0 2px 2px #3d352017;
         white-space: nowrap;
-        &:hover {
-            background-color: #edf0df;
+        &:hover::before {
+            filter: brightness(0.96);
         }
-        &.is-active {
-            background: #215b45 url('../../public/cultivation-home/assets/button-jade.webp') center/100% 100%;
+        &[aria-pressed='true'] {
+            --ornate-frame-image: url('../../public/ui/assets/ornate-frame-jade.png');
+
             color: #fff8d8;
-            border-color: #c8af65;
-            box-shadow: inset 0 0 0 2px #dfcd91;
         }
     }
     .vocabulary-search {
@@ -172,19 +136,9 @@
         width: 32%;
         max-width: 500px;
         min-width: 290px;
-        background: #fcfaf3;
-        padding: 10px 23px;
-        border: 1px solid #bda35c;
-        border-radius: 21px 15px;
-        box-shadow:
-            inset 0 0 0 3px #fffdf7,
-            inset 0 0 0 4px #e2cea0,
-            0 2px 2px #6b501721;
+        min-height: 46px;
+        padding: 8px 23px;
         color: #3b3529;
-    }
-    .vocabulary-search:focus-within {
-        outline: 2px solid #327254;
-        outline-offset: 3px;
     }
     .vocabulary-search svg {
         width: 25px;
@@ -217,11 +171,26 @@
         display: none;
     }
     .section-rule {
-        flex: 1;
-        height: 1px;
-        margin: 8px 3px 0 6px;
-        background: #c5ad6e;
-        opacity: 0.7;
+        display: flex;
+        align-items: center;
+        flex: 1 1 auto;
+        min-width: 16px;
+        margin-inline: 2px 6px;
+
+        &::before {
+            content: '';
+            width: clamp(27px, 4.3vw, 72px);
+            max-width: 45%;
+            aspect-ratio: 110 / 28;
+            margin-inline-end: -3px;
+            background: url('../../public/ui/assets/section-rule-flourish.png') center / contain no-repeat;
+        }
+        &::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, #b7934380, #b793434d);
+        }
     }
     .section-count {
         font: 17px/1.5 var(--font-sans);
@@ -235,31 +204,36 @@
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 20px;
-        margin: 0 12px;
     }
     .vocabulary-card {
-        position: relative;
         min-width: 0;
-        background: url('../../public/cultivation-home/assets/panel-frame.webp') center/100% 100% no-repeat;
         padding: 12px 15px 10px;
+        border-radius: 16px;
+        background: #f8f4e9;
+
+        &::before {
+            border-image: url('../../public/cultivation-home/assets/hero-frame.webp') 100 / 26px;
+            z-index: -1;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 5px 9px;
+            z-index: -2;
+            border-radius: 10px;
+            background: url('../../public/vocabulary/assets/lesson-card-landscape.jpg') center / cover;
+            pointer-events: none;
+        }
     }
     .vocabulary-card-tags {
         display: flex;
-        justify-content: space-between;
+        justify-content: flex-end;
         align-items: center;
-        gap: 10px;
         padding: 0 8px;
         font: 14px/1.4 var(--font-sans);
     }
-    .vocabulary-card-tags span:first-child {
-        background: #dcf0c9;
-        border: 1px solid #d6ba68;
-        border-radius: 15px 9px;
-        padding: 2px 18px;
-        box-shadow: inset 0 0 0 2px #f8f4d8;
-        color: #153f2c;
-    }
-    .vocabulary-card-tags span:last-child {
+    .vocabulary-card-tags span {
         background: #fffbef;
         border: 1px solid #e0bd6c;
         border-radius: 20px;
@@ -293,7 +267,7 @@
         display: flex;
         gap: 4px;
         align-items: baseline;
-        font: 700 clamp(40px, 3.35vw, 66px)/1.1 var(--serif);
+        font: 500 clamp(40px, 3.35vw, 66px)/1.1 var(--serif);
         color: #24583b;
     }
     .lesson-number img {
@@ -306,7 +280,7 @@
         color: #66502a;
     }
     .lesson-name {
-        font: 700 clamp(20px, 1.6vw, 30px)/1.12 var(--serif);
+        font: 500 clamp(20px, 1.6vw, 30px)/1.12 var(--serif);
         margin-top: 5px;
         color: #123629;
     }
@@ -323,7 +297,7 @@
         color: #133b2c;
     }
     .lesson-memory > span:first-child {
-        font-weight: 700;
+        font-weight: 500;
     }
     .memory-track {
         flex: 1;
@@ -376,7 +350,6 @@
             flex: 1;
         }
         .collection-filters {
-            padding-left: 0;
             gap: 8px;
         }
         .collection-filters button {
@@ -402,6 +375,9 @@
             display: block;
             margin-top: 15px;
         }
+        .collection-filters {
+            flex-wrap: wrap;
+        }
         .vocabulary-search {
             width: 100%;
             max-width: none;
@@ -422,7 +398,6 @@
             font-size: 19px;
         }
         .vocabulary-grid {
-            margin-inline: 0;
             gap: 16px;
         }
         .lesson-memory {
@@ -446,31 +421,12 @@
             padding-inline: 5px;
             font-size: 12px;
         }
-        .vocabulary-card-tags span:first-child {
-            padding-inline: 10px;
-        }
     }
     @media (max-width: 600px) {
-        --rail: 0px;
         --gutter: 15px;
         .main {
             padding-top: 18px;
-            padding-bottom: 100px;
-        }
-        .vocabulary-breadcrumb {
-            margin-left: 2px;
-            font-size: 14px;
-            min-height: 36px;
-            padding-inline: 17px;
-            gap: 10px;
-            margin-bottom: 17px;
-        }
-        .vocabulary-breadcrumb img {
-            width: 20px;
-            height: 20px;
-        }
-        .vocabulary-breadcrumb [aria-current] {
-            font-size: 16px;
+            padding-bottom: 31px;
         }
         .vocabulary-hero {
             height: 190px;
@@ -525,7 +481,7 @@
             flex: 1;
             font-size: 13px;
             padding-inline: 10px;
-            min-height: 41px;
+            min-height: 44px;
         }
         .vocabulary-search {
             margin-top: 17px;
@@ -592,24 +548,17 @@
 }
 
 .cultivation-home.vocabulary-page {
-    .vocabulary-result-count {
-        color: #617352;
-        font-size: 13px;
-        margin: 8px 0 20px;
-    }
     .vocabulary-collection-group {
         margin-bottom: 30px;
     }
     .vocabulary-collection-group .section-title {
         min-width: 0;
-        flex-wrap: wrap;
     }
     .vocabulary-collection-group .section-title h2 {
         min-width: 0;
         max-width: 100%;
         white-space: normal;
         overflow-wrap: anywhere;
-        flex: 1 1 180px;
     }
     .vocabulary-card-link {
         display: block;
@@ -640,9 +589,6 @@
     }
     .cultivation-home.vocabulary-page .vocabulary-collection-group .section-rule {
         display: none;
-    }
-    .cultivation-home.vocabulary-page .vocabulary-collection-group .section-title h2 {
-        flex-basis: 0;
     }
 }
 

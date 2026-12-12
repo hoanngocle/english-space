@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { AppLayout } from '../../components/layout/app-layout';
 import { LearningBreadcrumb } from '../../components/layout/learning-breadcrumb';
 import '../../../css/learning.css';
@@ -8,9 +8,11 @@ export default function GrammarIndex({ categories }: { categories: GrammarCatego
     const lessons = categories.reduce((n, c) => n + c.lessons.length, 0);
     const questions = categories.reduce((n, c) => n + c.lessons.reduce((n, l) => n + l.questionCount, 0), 0);
     return (
-        <AppLayout activePage="grammar" className="learning-page">
-            <Head title="Ngữ pháp — E. SPACE" />
-            <LearningBreadcrumb section="Ngữ pháp" />
+        <AppLayout
+            activePage="grammar"
+            className="learning-page"
+            breadcrumb={<LearningBreadcrumb section="Ngữ pháp" />}
+        >
             <div className="grammar-page">
                 <header className="grammar-hero">
                     <p className="grammar-eyebrow">HỌC QUA NGỮ CẢNH</p>

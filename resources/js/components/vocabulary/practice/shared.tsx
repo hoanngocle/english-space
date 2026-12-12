@@ -2,6 +2,7 @@ import { ChevronDownIcon } from '@heroicons/react/20/solid';
 import type { Direction } from '../../../lib/learning/practice';
 import type { Session } from '../../../lib/learning/types';
 import { LoadingSpinner } from '../../ui/loading';
+import type { ReactNode } from 'react';
 
 export function DirectionPicker({
     value,
@@ -54,7 +55,17 @@ export function WordFamiliesOption({
         </label>
     );
 }
-export function SaveNotice({ saving, error, retry }: { saving: boolean; error: string; retry: () => void }) {
+export function SaveNotice({
+    saving,
+    error,
+    retry,
+    retryButton,
+}: {
+    saving: boolean;
+    error: string;
+    retry: () => void;
+    retryButton?: ReactNode;
+}) {
     return (
         <div className="study-save" role="status">
             {saving ? (
@@ -64,9 +75,11 @@ export function SaveNotice({ saving, error, retry }: { saving: boolean; error: s
             ) : error ? (
                 <>
                     <span>{error}</span>{' '}
-                    <button className="study-button" onClick={retry}>
-                        Thử lưu lại
-                    </button>
+                    {retryButton ?? (
+                        <button className="study-button" onClick={retry}>
+                            Thử lưu lại
+                        </button>
+                    )}
                 </>
             ) : null}
         </div>

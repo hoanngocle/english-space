@@ -1,3 +1,4 @@
+use laravel::head::{self, Head};
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 
@@ -17,5 +18,12 @@ pub async fn show(Params(id): Params<u64>, Query(query): Query<PracticeQuery>) -
         _ => return Err(laravel::abort(404)),
     };
     let test = content::ets_test(id).ok_or_else(|| laravel::abort(404))?;
+    let test_title = test["title"].as_str().unwrap_or_default();
+    let title = if part == 0 {
+        test_title.to_owned()
+    } else {
+        format!("{test_title} · Part {part}")
+    };
+    head::merge(Head::new().title(title));
     Ok(inertia::render("Exams/Practice", props! { test, part }))
 }

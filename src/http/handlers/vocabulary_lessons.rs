@@ -11,7 +11,7 @@ pub async fn show(Params(slug): Params<String>) -> laravel::Result<Page> {
         .filter(|item| item["source"] == lesson["source"])
         .collect();
     let sections = content::sections(&slug);
-    head::merge(Head::new().exact_title(format!("{} — E. SPACE", lesson["title"].as_str().unwrap_or_default())));
+    head::merge(Head::new().title(format!("{} · Từ vựng", lesson["title"].as_str().unwrap_or_default())));
     Ok(inertia::render(
         "Vocabulary/Lesson",
         props! { lesson, navigation, sections },

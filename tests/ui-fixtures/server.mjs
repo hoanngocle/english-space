@@ -52,6 +52,7 @@ const lessons = [...original, ...books].map((lesson) => ({
 }));
 const fixture = {
     lesson,
+    firstLesson: original[0],
     sections,
     test: publicTest,
     lessons,

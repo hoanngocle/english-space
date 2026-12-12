@@ -1,0 +1,62 @@
+.button.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 60px;
+    min-width: 280px;
+    max-width: 100%;
+    padding: 12px 40px;
+    border: 0 solid transparent;
+    border-image: url('../../../../public/ui/assets/jade-button.png') 64 160 fill / 22.2px 55.5px;
+    background: transparent;
+    color: #fffbed;
+    font: 500 21px/1.4 var(--font-serif, serif);
+    text-align: center;
+    text-shadow: 0 1px 2px #0d322b80;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+        filter 160ms ease-out,
+        translate 160ms ease-out;
+}
+
+.button.button > svg {
+    flex-shrink: 0;
+}
+
+.button.button:hover:not(:disabled) {
+    filter: brightness(1.09);
+    translate: 0 -1px;
+}
+
+.button.button:active:not(:disabled) {
+    translate: 0 1px;
+}
+
+.button.button:focus-visible {
+    outline: 2px solid #99792e;
+    outline-offset: 4px;
+    border-radius: 20px;
+}
+
+.button.button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+@media (max-width: 480px) {
+    .button.button {
+        min-width: min(280px, 100%);
+        min-height: 56px;
+        font-size: 19px;
+        padding-inline: 32px;
+        border-image-width: 20.8px 52px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button.button {
+        transition: none;
+    }
+}

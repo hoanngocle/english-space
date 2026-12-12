@@ -3,9 +3,6 @@ import { Link } from '@inertiajs/react';
 export default function AuthBrand() {
     return (
         <Link className="auth-brand" href="/" aria-label="English Space — Trang chủ">
-            <span className="auth-brand-mark" aria-hidden="true">
-                e.
-            </span>
             <span className="auth-brand-name">
                 ENGLISH SPACE
                 <span className="auth-brand-rule" aria-hidden="true">

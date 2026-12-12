@@ -1,10 +1,11 @@
-import { Link, usePage } from '@inertiajs/react';
+import { Form, Link, usePage } from '@inertiajs/react';
+import { ArrowRightEndOnRectangleIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import { useId, useRef, useState } from 'react';
-import { learningFetch } from '../../lib/learning/request';
 import './account-menu.css';
 
 interface Account {
     id: string;
+    name: string;
     email: string;
     role: 'admin' | 'learner';
 }
@@ -13,22 +14,16 @@ export function AccountMenu() {
     const { auth } = usePage<{ auth?: { user: Account | null } }>().props;
     const user = auth?.user;
     const [open, setOpen] = useState(false);
-    const [notice, setNotice] = useState('');
     const id = useId();
     const trigger = useRef<HTMLButtonElement>(null);
-    async function logout() {
-        try {
-            await learningFetch('/api/auth/logout', { method: 'POST' });
-        } catch {
-            setNotice('Chưa kết nối dịch vụ tài khoản. Vui lòng thử lại sau.');
-        }
-    }
     if (!user)
         return (
-            <Link className="account-login" href="/login">
-                Đăng nhập <span aria-hidden="true">↗</span>
+            <Link className="account-trigger" href="/login" aria-label="Đăng nhập" title="Đăng nhập">
+                <ArrowRightEndOnRectangleIcon aria-hidden="true" />
+                <span>Đăng nhập</span>
             </Link>
         );
+    const name = user.name?.trim() || 'Tài khoản';
     return (
         <div
             className="account-menu"
@@ -44,22 +39,27 @@ export function AccountMenu() {
         >
             <button
                 ref={trigger}
-                className="account-avatar"
+                className="account-trigger"
                 type="button"
-                aria-label="Tài khoản"
+                aria-label={name}
+                title={name}
                 aria-expanded={open}
                 aria-controls={id}
                 onClick={() => setOpen(!open)}
             >
-                {user.email.slice(0, 1).toUpperCase()}
+                <UserCircleIcon aria-hidden="true" />
+                <span>{name}</span>
             </button>
             <div className="account-dropdown" hidden={!open} id={id}>
                 <p>{user.email}</p>
                 {user.role === 'admin' && <Link href="/admin/users">Quản lý tài khoản</Link>}
-                <button type="button" onClick={() => void logout()}>
-                    Đăng xuất
-                </button>
-                <p role="status">{notice}</p>
+                <Form action="/logout" method="post">
+                    {({ processing }) => (
+                        <button type="submit" disabled={processing}>
+                            {processing ? 'Đang đăng xuất…' : 'Đăng xuất'}
+                        </button>
+                    )}
+                </Form>
             </div>
         </div>
     );

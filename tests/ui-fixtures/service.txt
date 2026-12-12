@@ -1,5 +1,6 @@
 import fixture from 'virtual:ui-fixture-data';
-export const learningServicesConnected = new URLSearchParams(location.search).get('screen') !== 'expired';
+const screen = new URLSearchParams(location.search).get('screen');
+export const learningServicesConnected = screen !== 'expired';
 let failNext = true;
 export async function learningFetch(input, init) {
     if (!learningServicesConnected) throw new Error('Dịch vụ chưa được kết nối — fixture kiểm tra.');
@@ -24,7 +25,23 @@ export async function learningFetch(input, init) {
         if (failNext) { failNext = false; throw new Error('Lỗi lưu mẫu — thử lưu lại.'); }
         data = { ...payload, createdAt: '2026-12-11T03:00:00Z', total: payload.answers.length, score: 1, results: payload.answers.map((a,index)=>({...a,term:fixture.lesson.words.find(w=>w.id===a.wordId)?.term ?? 'fixture',meaning:'nghĩa mẫu',expected:'đáp án mẫu',correct:index===0})) };
     } else if (url.includes('view=progress')) {
-        data = { progress: fixture.lesson.words.map((w,i)=>({wordId:w.id,status:i<10?'learned':'learning',correct:3,incorrect:0,reviews:3,streak:3,lastReviewedAt:'2026-12-11T03:00:00Z'})), sessions: [], totalSessions: 1 };
+        data = screen === 'history'
+            ? { progress: fixture.firstLesson.words.slice(0, 12).map((word, index) => ({
+                wordId: word.id,
+                status: index < 8 ? 'learned' : 'learning',
+                correct: index < 8 ? 2 : 1,
+                incorrect: index < 8 ? 0 : 1,
+                reviews: 2,
+                streak: index < 8 ? 2 : 0,
+                lastReviewedAt: '2026-12-12T03:15:00Z',
+            })), sessions: [], totalSessions: 3 }
+            : { progress: fixture.lesson.words.map((w,i)=>({wordId:w.id,status:i<10?'learned':'learning',correct:3,incorrect:0,reviews:3,streak:3,lastReviewedAt:'2026-12-11T03:00:00Z'})), sessions: [], totalSessions: 1 };
+    } else if (screen === 'history' && url.includes('view=history')) {
+        data = { sessions: [
+            { id: 'history-flashcard', mode: 'flashcard', score: null, total: 1, durationMs: 10000, createdAt: '2026-12-12T03:15:00Z' },
+            { id: 'history-writing', mode: 'writing', score: 1, total: 1, durationMs: 65000, createdAt: '2026-12-12T02:40:00Z' },
+            { id: 'history-test', mode: 'test', score: 0, total: 1, durationMs: 126000, createdAt: '2026-12-11T12:25:00Z' },
+        ] };
     } else {
         data = { sessions: [{id:'fixture-session',mode:'test',score:10,total:12,durationMs:40000,createdAt:'2026-12-11T03:00:00Z'}] };
     }

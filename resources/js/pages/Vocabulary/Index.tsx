@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { useState } from 'react';
 import '../../../css/vocabulary.css';
 import { AppLayout } from '../../components/layout/app-layout';
+import { LearningBreadcrumb } from '../../components/layout/learning-breadcrumb';
 import { OrnamentHeading } from '../../components/ornament-heading';
 import { assetPath } from '../../components/home/skills';
 import { normalizeSearch } from '../../components/vocabulary/search';
@@ -44,18 +45,14 @@ export default function VocabularyIndex({
         groups.set(key, group);
     }
     return (
-        <AppLayout activePage="vocabulary" className="vocabulary-page">
-            <Head title="Thư viện từ vựng — E. SPACE">
+        <AppLayout
+            activePage="vocabulary"
+            className="vocabulary-page"
+            breadcrumb={<LearningBreadcrumb section="Từ vựng" />}
+        >
+            <Head>
                 <link rel="preload" as="image" href="/vocabulary/assets/library-landscape.webp" />
             </Head>
-            <nav className="vocabulary-breadcrumb" aria-label="Đường dẫn">
-                <Link href="/">
-                    <img src={assetPath + 'icon-home.webp'} alt="" />
-                    Home
-                </Link>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">Từ vựng</span>
-            </nav>
             <header className="vocabulary-hero">
                 <img
                     className="vocabulary-hero-art"
@@ -83,7 +80,7 @@ export default function VocabularyIndex({
                                 <button
                                     key={item.id}
                                     type="button"
-                                    className={collection === item.id ? 'is-active' : ''}
+                                    className="ornate-frame"
                                     aria-pressed={collection === item.id}
                                     onClick={() => setCollection((current) => (current === item.id ? null : item.id))}
                                 >
@@ -92,7 +89,7 @@ export default function VocabularyIndex({
                             ))}
                         </div>
                     </div>
-                    <div className="vocabulary-search" role="search">
+                    <div className="vocabulary-search ornate-frame" role="search">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                             <circle cx="10.5" cy="10.5" r="7.5" />
                             <path d="m16 16 5 5" />
@@ -109,9 +106,6 @@ export default function VocabularyIndex({
                         />
                     </div>
                 </div>
-                <p className="vocabulary-result-count" aria-live="polite">
-                    {visible.length} / {lessons.length} bài học
-                </p>
                 {Array.from(groups, ([key, group]) => (
                     <section className="vocabulary-collection-group" key={key} aria-labelledby={`collection-${key}`}>
                         <OrnamentHeading id={`collection-${key}`} count={`${group.lessons.length} bài`}>
@@ -120,7 +114,7 @@ export default function VocabularyIndex({
                         <div className="vocabulary-grid">
                             {group.lessons.map((lesson) => (
                                 <article
-                                    className="vocabulary-card"
+                                    className="vocabulary-card ornate-frame"
                                     key={lesson.slug}
                                     data-accent={lesson.number % 2 === 0 ? 'gold' : 'jade'}
                                 >
@@ -130,7 +124,6 @@ export default function VocabularyIndex({
                                         aria-label={`Mở bài ${lesson.title}`}
                                     >
                                         <div className="vocabulary-card-tags">
-                                            <span>{lesson.sourceLabel || 'Vocabulary'}</span>
                                             <span>{lesson.count} từ</span>
                                         </div>
                                         <div className="lesson-summary">

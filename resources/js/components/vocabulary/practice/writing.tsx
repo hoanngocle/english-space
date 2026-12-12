@@ -1,6 +1,7 @@
 import { newAttemptId } from '../../../lib/learning/attempt-id';
 import { RewardPopup } from '../../progression/reward-popup';
 import { RewardNotice } from '../../progression/progression-card';
+import { PencilSquareIcon } from '@heroicons/react/24/outline';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import type { Lesson } from '../catalog';
@@ -9,6 +10,8 @@ import type { Direction, Word } from '../../../lib/learning/practice';
 import type { Session } from '../../../lib/learning/types';
 import { DirectionPicker, SaveNotice, WordFamiliesOption } from './shared';
 import { elapsed, useRecord } from './use-record';
+import { ImageButton } from '../../ui/image-button';
+import './writing.css';
 
 export default function Writing({ lesson, onSaved }: { lesson: Lesson; onSaved: () => void }) {
     const [direction, setDirection] = useState<Direction>('en-vi');
@@ -67,17 +70,17 @@ export default function Writing({ lesson, onSaved }: { lesson: Lesson; onSaved: 
         answerInput.current?.focus();
     }
     return (
-        <section className="study-panel study-writingPanel" aria-label="Writing">
-            <div className="study-toolbar study-writingToolbar">
+        <section className="vocabulary-writing" aria-label="Writing">
+            <div className="writing-toolbar">
                 {!done && (
-                    <div className="study-counter">
-                        <span>
+                    <>
+                        <span className="writing-counter">
                             Câu {position + 1} / {queue.length}
                         </span>
-                        <span>
+                        <span className="writing-score">
                             {correct} đúng · {wrong.length} cần ôn
                         </span>
-                    </div>
+                    </>
                 )}
                 <DirectionPicker value={direction} disabled={record.blocked} onChange={(value) => reset(value)} />
             </div>
@@ -111,10 +114,11 @@ export default function Writing({ lesson, onSaved }: { lesson: Lesson; onSaved: 
                 </div>
             ) : (
                 <>
-                    <form onSubmit={check} className="study-writing">
-                        <span className="study-eyebrow">
+                    <form onSubmit={check} className="writing-form">
+                        <label className="writing-instruction" htmlFor={`writing-${lesson.slug}`}>
+                            <PencilSquareIcon aria-hidden="true" />
                             {direction === 'en-vi' ? 'VIẾT NGHĨA TIẾNG VIỆT' : 'VIẾT TỪ TIẾNG ANH'}
-                        </span>
+                        </label>
                         <h2 lang={direction === 'en-vi' ? 'en' : 'vi'}>{wordPrompt(word, direction)}</h2>
                         <input
                             ref={answerInput}
@@ -146,13 +150,14 @@ export default function Writing({ lesson, onSaved }: { lesson: Lesson; onSaved: 
                             <p className="study-hint">Không phân biệt chữ hoa/thường; nhập đầy đủ từ hoặc cụm từ.</p>
                         )}
                         {!result && (
-                            <button
+                            <ImageButton
                                 type="submit"
-                                className="study-button primary"
+                                className="writing-submit"
+                                busy={record.saving}
                                 disabled={!answer.trim() || record.blocked}
                             >
                                 Kiểm tra
-                            </button>
+                            </ImageButton>
                         )}
                     </form>
                     {result && (

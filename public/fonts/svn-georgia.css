@@ -1,0 +1,35 @@
+:root {
+    --font-georgia: 'SVN-Georgia', 'Times New Roman', serif;
+}
+
+@font-face {
+    font-family: 'SVN-Georgia';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./svn-georgia-regular.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'SVN-Georgia';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('./svn-georgia-bold.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'SVN-Georgia';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./svn-georgia-italic.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'SVN-Georgia';
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: url('./svn-georgia-bold-italic.otf') format('opentype');
+}

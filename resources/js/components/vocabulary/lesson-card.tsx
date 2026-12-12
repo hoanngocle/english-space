@@ -5,11 +5,10 @@ import type { VocabularyLesson } from './lessons';
 export function LessonCard({ lesson }: { lesson: VocabularyLesson }) {
     return (
         <article
-            className="vocabulary-card"
+            className="vocabulary-card ornate-frame"
             data-accent={lesson.image === 'marketing' || lesson.image === 'customer-service' ? 'gold' : 'jade'}
         >
             <div className="vocabulary-card-tags">
-                <span>Essential Word</span>
                 <span>{lesson.words.length} từ</span>
             </div>
             <div className="lesson-summary">

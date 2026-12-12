@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { AppLayout } from '../../components/layout/app-layout';
 import { LearningBreadcrumb } from '../../components/layout/learning-breadcrumb';
 import '../../../css/learning.css';
@@ -17,9 +17,11 @@ export default function GrammarLesson({
     const previous = category.lessons[index - 1];
     const next = category.lessons[index + 1];
     return (
-        <AppLayout activePage="grammar" className="learning-page">
-            <Head title={`${lesson.title} — E. SPACE`} />
-            <LearningBreadcrumb section="Ngữ pháp" href="/ngu-phap" current={category.title} />
+        <AppLayout
+            activePage="grammar"
+            className="learning-page"
+            breadcrumb={<LearningBreadcrumb section="Ngữ pháp" href="/ngu-phap" current={category.title} />}
+        >
             <div className="grammar-page grammar-detail">
                 <Link className="grammar-back" href={`/ngu-phap/${category.slug}`}>
                     ← {category.title}

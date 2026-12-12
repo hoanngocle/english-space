@@ -97,7 +97,7 @@
         background: #c3f0fc;
         color: #15334d;
         font-size: 32px;
-        font-weight: 800;
+        font-weight: 500;
     }
     .achievement-spark {
         position: absolute;
@@ -278,7 +278,7 @@
         position: relative;
         margin-top: 28px;
         color: var(--text);
-        font-weight: 750;
+        font-weight: 500;
         font-size: 34px;
     }
     .achievements-flame.burning span {

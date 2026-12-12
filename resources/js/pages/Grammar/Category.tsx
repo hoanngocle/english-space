@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { AppLayout } from '../../components/layout/app-layout';
 import { LearningBreadcrumb } from '../../components/layout/learning-breadcrumb';
 import '../../../css/learning.css';
@@ -7,9 +7,11 @@ import { grammarLessonHref } from '../../components/grammar/catalog';
 import type { GrammarCategorySummary } from '../../components/grammar/catalog';
 export default function GrammarCategory({ category }: { category: GrammarCategorySummary }) {
     return (
-        <AppLayout activePage="grammar" className="learning-page">
-            <Head title={`${category.title} — E. SPACE`} />
-            <LearningBreadcrumb section="Ngữ pháp" href="/ngu-phap" current={category.title} />
+        <AppLayout
+            activePage="grammar"
+            className="learning-page"
+            breadcrumb={<LearningBreadcrumb section="Ngữ pháp" href="/ngu-phap" current={category.title} />}
+        >
             <div className="grammar-page">
                 <Link className="grammar-back" href="/ngu-phap">
                     ← Tất cả hạng mục

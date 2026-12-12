@@ -1,40 +1,82 @@
 .cultivation-home {
     .app-account {
         display: flex;
-        justify-content: flex-end;
+        justify-content: center;
         align-items: center;
-        min-height: 30px;
-        margin-bottom: 15px;
-        font-size: 13px;
+        flex-shrink: 0;
+        padding: 8px var(--sidebar-inset) max(18px, env(safe-area-inset-bottom));
+        font: 13px/1.65 var(--font-sans);
     }
-    .account-login {
-        color: #45603c;
-        background: #f8f6e9a8;
-        border: 1px solid #b7b18b66;
-        border-radius: 20px;
-        padding: 5px 14px;
+    .account-trigger {
+        position: relative;
+        isolation: isolate;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 44px;
+        min-height: 44px;
+        color: #fff6c7;
+        font: 500 clamp(17px, 1.2vw, 20px) / 1.2 var(--font-georgia, Georgia, serif);
+        background: transparent;
+        white-space: nowrap;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            border: 1px solid #bfa96c;
+            border-radius: 8px;
+            background: #3b6650;
+        }
+        &:is(:hover, :focus-visible)::before {
+            filter: brightness(1.2) drop-shadow(0 0 4px #ffe1a580);
+        }
+        svg {
+            width: 22px;
+            height: 22px;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+        span {
+            display: none;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+    @media (width > 600px) {
+        &[data-sidebar-collapsed='false'] .account-menu,
+        &[data-sidebar-collapsed='false'] .account-trigger {
+            width: 100%;
+        }
+        &[data-sidebar-collapsed='false'] .account-trigger {
+            aspect-ratio: 840 / 173;
+            padding-inline: 12px;
+
+            &::before {
+                border: 0;
+                background: var(--sidebar-jade-image) center / contain no-repeat;
+            }
+            span {
+                display: inline;
+            }
+        }
     }
     .account-menu {
         position: relative;
     }
-    .account-avatar {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background: #e0e7cf;
-        color: #375c3b;
-        border: 1px solid #b4be94;
-    }
     .account-dropdown {
         position: absolute;
         z-index: 30;
-        right: 0;
-        top: calc(100% + 8px);
+        left: 0;
+        bottom: calc(100% + 8px);
         width: min(300px, calc(100vw - 32px));
         padding: 16px;
         border: 1px solid #c2bd97;
         border-radius: 10px;
         background: #faf9f0;
+        color: #192c1c;
         box-shadow: 0 10px 35px #254c3433;
         overflow-wrap: anywhere;
     }
@@ -44,19 +86,15 @@
         text-align: left;
         background: transparent;
     }
-    @media (max-width: 720px) {
+    @media (max-width: 600px) {
         .app-account {
-            display: none;
+            flex: 0 0 44px;
+            margin-left: 2px;
+            padding: 0;
         }
-        .mobile-header .account-menu,
-        .mobile-header .account-login {
-            display: block;
-        }
-        .mobile-header .account-login {
-            color: #eee6b7;
-            background: transparent;
-            border-color: #b5b67755;
-            font-size: 12px;
+        .account-dropdown {
+            left: auto;
+            right: 0;
         }
     }
 }

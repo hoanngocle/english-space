@@ -15,7 +15,6 @@ import SyntheticSpeech from './speech';
 import OriginalAudio from './original-audio';
 import { useRememberedTab } from '../use-remembered-tab';
 import ContextPassage from './context-passage';
-import WordFamilies from './word-families';
 import './essential.css';
 import DeferredContent from '../../ui/deferred-content';
 
@@ -114,7 +113,6 @@ function ResultReview({ result, unit }: { result: ExerciseResult; unit?: PublicB
 }
 
 function ReferenceUnit({ unit }: { unit: PublicBookUnit }) {
-    if (unit.wordFamilies) return <WordFamilies rows={unit.wordFamilies} />;
     return (
         <div className="essential-unit">
             <div className="essential-unitHeading">
@@ -139,6 +137,7 @@ export function ExerciseUnit({ unit, active }: { unit: PublicBookUnit; active: b
         (question) => !state.questionIds || state.questionIds.includes(question.id),
     );
     const isReading = unit.questions.every((question) => question.prompt && question.choiceTexts);
+    const isReadingPart = /-reading-[567]$/.test(unit.id);
     const answered = questions.filter((question) => state.answers[question.id]?.trim()).length;
     const blocked = state.saving || !!state.pending;
     const wrong = state.result?.results.filter((answer) => !answer.correct).map((answer) => answer.questionId) ?? [];
@@ -243,7 +242,7 @@ export function ExerciseUnit({ unit, active }: { unit: PublicBookUnit; active: b
     }
 
     return (
-        <div className="essential-unit">
+        <div className={isReadingPart ? 'essential-unit essential-readingUnit' : 'essential-unit'}>
             {state.result && <RewardPopup result={state.result} />}
             {!isReading && !unit.passage && !unit.questionPassages && (
                 <div className="essential-unitHeading">
@@ -347,17 +346,34 @@ export function ExerciseUnit({ unit, active }: { unit: PublicBookUnit; active: b
                             submit();
                         }}
                     >
-                        <div className="study-counter">
-                            <strong>{state.questionIds ? 'Ôn lại câu sai' : 'Phiếu trả lời'}</strong>
-                            <span>
-                                Đã trả lời {answered} / {questions.length}
-                            </span>
-                        </div>
-                        {!isReading && !unit.audioSrc && !unit.questionPassages && (
+                        {unit.passage ? (
+                            <header className="essential-contextHeader">
+                                <div>
+                                    <h2>
+                                        {state.questionIds ? 'Ôn lại câu sai' : 'Phiếu trả lời'}
+                                        <img src="/ui/assets/section-rule-cloud.png" alt="" />
+                                    </h2>
+                                    <p>
+                                        Điền từ trực tiếp vào chỗ trống trong đoạn văn. Dùng Tab để chuyển ô. Kết quả
+                                        hiện sau khi nộp bài.
+                                    </p>
+                                </div>
+                                <span className="essential-contextCount" role="status">
+                                    Đã trả lời {answered} / {questions.length}
+                                </span>
+                            </header>
+                        ) : (
+                            <div className="study-counter">
+                                <strong>{state.questionIds ? 'Ôn lại câu sai' : 'Phiếu trả lời'}</strong>
+                                <span role={isReadingPart ? 'status' : undefined}>
+                                    Đã trả lời {answered} / {questions.length}
+                                </span>
+                            </div>
+                        )}
+                        {!unit.passage && !isReading && !unit.audioSrc && !unit.questionPassages && (
                             <p className="study-hint">
-                                {unit.passage
-                                    ? 'Điền từ trực tiếp vào chỗ trống trong đoạn văn. Dùng Tab để chuyển ô. Kết quả hiện sau khi nộp bài.'
-                                    : 'Đọc đề và lựa chọn trên trang sách, rồi điền đáp án bên dưới. Kết quả hiện sau khi nộp bài.'}
+                                Đọc đề và lựa chọn trên trang sách, rồi điền đáp án bên dưới. Kết quả hiện sau khi nộp
+                                bài.
                             </p>
                         )}
                         {unit.passage ? (
@@ -577,14 +593,10 @@ export default function EssentialSection({
     }
     return (
         <section
-            className={
-                section.units.some((unit) => unit.wordFamilies)
-                    ? 'vocab-detailContent essential-section'
-                    : 'study-panel essential-section'
-            }
+            className={`study-panel essential-section${section.units.some((unit) => unit.passage) ? ' essential-contextPanel' : ''}`}
             aria-label={section.title}
         >
-            {!section.units.some((unit) => unit.passage || unit.wordFamilies) && (
+            {!section.units.some((unit) => unit.passage) && (
                 <div className="study-toolbar">
                     <h2>{section.title}</h2>
                     <span className="study-eyebrow">600 ESSENTIAL WORDS FOR THE TOEIC</span>

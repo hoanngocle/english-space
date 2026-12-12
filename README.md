@@ -17,6 +17,17 @@ Laravel for Rust is a full-stack web framework built for ambitious applications.
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Phát âm từ vựng
+
+Tạo môi trường Python trong thư mục dự án và cài dependency Edge TTS trước khi chạy ứng dụng.
+
+```powershell
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+```
+
+Trên Linux hoặc macOS, dùng `python3 -m venv .venv` và `.venv/bin/python -m pip install -r requirements.txt`. Có thể đặt `TTS_PYTHON` trong `.env` để dùng một trình thông dịch Python khác đã cài dependency. Máy chủ cần kết nối được tới dịch vụ giọng nói của Microsoft để tạo MP3.
+
 ## Learning Laravel
 
 Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).

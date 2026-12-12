@@ -8,11 +8,13 @@ import {
 import { useState } from 'react';
 import type { Lesson, LessonSummary } from './catalog';
 import PracticeWorkspace from './practice/workspace';
+import WordFamilies from './essential/word-families';
 import PronounceButton from './pronounce-button';
 import WordExample from './word-example';
 import { normalizeSearch } from './search';
 import type { EssentialTab, PublicBookSection } from '../../lib/essential/types';
 import DeferredContent from '../ui/deferred-content';
+import './lesson-word-list.css';
 
 type Navigation = Pick<LessonSummary, 'slug' | 'title' | 'count'>[];
 export default function LessonDetail({
@@ -39,16 +41,15 @@ export default function LessonDetail({
     }
     const term = normalizeSearch(query);
     const filteredWords = lesson.words.filter((word) => normalizeSearch(`${word.term} ${word.meaning}`).includes(term));
+    const familyRows = lesson.wordFamilies ?? [];
+    const matchingFamilies = familyRows
+        .map((row, index) => ({ ...row, index }))
+        .filter((row) => normalizeSearch(`${row.word} ${row.partOfSpeech} ${row.meaning}`).includes(term));
     const index = navigation.findIndex((item) => item.slug === lesson.slug);
     const previous = navigation[index - 1];
     const next = navigation[index + 1];
     return (
         <>
-            <nav className="vocab-breadcrumb" aria-label="Đường dẫn">
-                <Link href="/tu-vung">Từ vựng</Link>
-                <span>/</span>
-                <span aria-current="page">{lesson.title}</span>
-            </nav>
             <section className="vocab-lessonHero">
                 <div>
                     <p className="vocab-eyebrow">
@@ -67,7 +68,7 @@ export default function LessonDetail({
                 </span>
             </section>
             <PracticeWorkspace lesson={lesson} sections={sections} initialTab={initialTab}>
-                {(state) => {
+                {(state, progressLoading) => {
                     const progressByWord = new Map(state?.progress.map((progress) => [progress.wordId, progress]));
                     const originalNumbers = new Map(lesson.words.map((word, index) => [word.id, index + 1]));
                     const memory = (id: number) => {
@@ -82,10 +83,16 @@ export default function LessonDetail({
                     return (
                         <>
                             <div className="vocab-detailContent">
-                                <section className="vocab-wordSection" aria-labelledby="words-heading">
+                                <section
+                                    className="vocab-wordSection vocab-lessonWordList"
+                                    aria-labelledby="words-heading"
+                                >
                                     <div className="vocab-wordToolbar">
                                         <div>
-                                            <h2 id="words-heading">Từ vựng trong bài</h2>
+                                            <h2 id="words-heading">
+                                                Từ vựng trong bài
+                                                <img src="/ui/assets/section-rule-cloud.png" alt="" />
+                                            </h2>
                                             <p role="status">
                                                 {words.length} / {lesson.words.length} từ
                                             </p>
@@ -133,50 +140,60 @@ export default function LessonDetail({
                                                         <p className="vocab-phonetic" lang="en">
                                                             {word.pronunciation}
                                                         </p>
+                                                    </div>
+                                                    <div className="vocab-wordDefinition">
                                                         <p className="vocab-meaning">{word.meaning}</p>
-                                                        <p className="vocab-wordMemory">
-                                                            {!state ? (
-                                                                'Chưa có dữ liệu độ nhớ'
-                                                            ) : !progressByWord.get(word.id) ||
-                                                              !(
-                                                                  (progressByWord.get(word.id)?.correct ?? 0) +
-                                                                  (progressByWord.get(word.id)?.incorrect ?? 0)
-                                                              ) ? (
-                                                                'Chưa có lượt trả lời'
-                                                            ) : (
-                                                                <>
-                                                                    Độ nhớ:{' '}
-                                                                    <b
-                                                                        className={
-                                                                            memory(word.id) > 0
-                                                                                ? 'study-wordCorrect'
-                                                                                : memory(word.id) < 0
-                                                                                  ? 'study-wordIncorrect'
-                                                                                  : undefined
-                                                                        }
-                                                                    >
-                                                                        {memory(word.id) > 0 ? '+' : ''}
-                                                                        {memory(word.id)}
-                                                                    </b>
-                                                                    <span className="study-wordCounts">
+                                                        {state ? (
+                                                            <p className="vocab-wordMemory">
+                                                                {!progressByWord.get(word.id) ||
+                                                                !(
+                                                                    (progressByWord.get(word.id)?.correct ?? 0) +
+                                                                    (progressByWord.get(word.id)?.incorrect ?? 0)
+                                                                ) ? (
+                                                                    'Chưa có lượt trả lời'
+                                                                ) : (
+                                                                    <>
+                                                                        Độ nhớ:{' '}
                                                                         <b
-                                                                            className="study-wordCorrect"
-                                                                            aria-label={`${progressByWord.get(word.id)?.correct ?? 0} lần đúng`}
+                                                                            className={
+                                                                                memory(word.id) > 0
+                                                                                    ? 'study-wordCorrect'
+                                                                                    : memory(word.id) < 0
+                                                                                      ? 'study-wordIncorrect'
+                                                                                      : undefined
+                                                                            }
                                                                         >
-                                                                            +{progressByWord.get(word.id)?.correct ?? 0}
+                                                                            {memory(word.id) > 0 ? '+' : ''}
+                                                                            {memory(word.id)}
                                                                         </b>
-                                                                        <b
-                                                                            className="study-wordIncorrect"
-                                                                            aria-label={`${progressByWord.get(word.id)?.incorrect ?? 0} lần sai`}
-                                                                        >
-                                                                            −
-                                                                            {progressByWord.get(word.id)?.incorrect ??
-                                                                                0}
-                                                                        </b>
-                                                                    </span>
-                                                                </>
-                                                            )}
-                                                        </p>
+                                                                        <span className="study-wordCounts">
+                                                                            <b
+                                                                                className="study-wordCorrect"
+                                                                                aria-label={`${progressByWord.get(word.id)?.correct ?? 0} lần đúng`}
+                                                                            >
+                                                                                +
+                                                                                {progressByWord.get(word.id)?.correct ??
+                                                                                    0}
+                                                                            </b>
+                                                                            <b
+                                                                                className="study-wordIncorrect"
+                                                                                aria-label={`${progressByWord.get(word.id)?.incorrect ?? 0} lần sai`}
+                                                                            >
+                                                                                −
+                                                                                {progressByWord.get(word.id)
+                                                                                    ?.incorrect ?? 0}
+                                                                            </b>
+                                                                        </span>
+                                                                    </>
+                                                                )}
+                                                            </p>
+                                                        ) : (
+                                                            <p className="vocab-wordMemory">
+                                                                {progressLoading
+                                                                    ? 'Đang tải độ nhớ…'
+                                                                    : 'Chưa tải được độ nhớ'}
+                                                            </p>
+                                                        )}
                                                     </div>
                                                     <div className="vocab-wordActions">
                                                         <PronounceButton text={word.spokenText} />
@@ -217,12 +234,15 @@ export default function LessonDetail({
                                                 </li>
                                             ))}
                                         </ol>
-                                    ) : (
+                                    ) : matchingFamilies.length === 0 ? (
                                         <div className="vocab-empty">
                                             <h3>Không tìm thấy từ phù hợp</h3>
                                             <p>Thử từ tiếng Anh hoặc nghĩa tiếng Việt khác.</p>
                                             <button onClick={() => setQuery('')}>Xóa tìm kiếm</button>
                                         </div>
+                                    ) : null}
+                                    {familyRows.length > 0 && (
+                                        <WordFamilies rows={matchingFamilies} total={familyRows.length} />
                                     )}
                                     <nav className="vocab-pagination" aria-label="Chuyển bài">
                                         <div>

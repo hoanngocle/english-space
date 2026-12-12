@@ -9,6 +9,7 @@
 /.idea
 /.nova
 /.vite
+/.venv/
 /.vscode
 /.zed
 /bootstrap/ssr

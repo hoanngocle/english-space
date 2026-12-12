@@ -1,4 +1,5 @@
 import { learningFetch } from '../../../lib/learning/request';
+import { lessonCompletion } from '../../../lib/learning/completion';
 import { useCallback, useEffect, useState } from 'react';
 import type { ReactNode, KeyboardEvent } from 'react';
 import type { Lesson } from '../catalog';
@@ -8,8 +9,7 @@ import DeferredContent from '../../ui/deferred-content';
 import { useRememberedTab } from '../use-remembered-tab';
 import type { EssentialTab, PublicBookSection } from '../../../lib/essential/types';
 import { LoadingStatus } from '../../ui/loading';
-import { lessonCompletion } from '../../../lib/learning/completion';
-import { CheckCircleIcon } from '@heroicons/react/24/outline';
+import './context-progress.css';
 
 const FlashCards = lazy(() => import('./flash-cards'));
 const Writing = lazy(() => import('./writing'));
@@ -25,12 +25,11 @@ const practiceTabs = [
 ] as const;
 const bookTabs = [
     ['context', 'Words in Context'],
-    ['families', 'Word Families'],
     ['reading', 'Reading'],
     ['listening', 'Listening'],
     ['review', 'Word Review'],
 ] as const;
-type Tab = (typeof practiceTabs)[number][0] | EssentialTab | 'history';
+type Tab = (typeof practiceTabs)[number][0] | (typeof bookTabs)[number][0] | 'history';
 export default function PracticeWorkspace({
     lesson,
     children,
@@ -38,7 +37,7 @@ export default function PracticeWorkspace({
     initialTab,
 }: {
     lesson: Lesson;
-    children: ReactNode | ((state: LearningState | null) => ReactNode);
+    children: ReactNode | ((state: LearningState | null, progressLoading: boolean) => ReactNode);
     sections?: Partial<Record<EssentialTab, PublicBookSection>>;
     initialTab?: 'history';
 }) {
@@ -50,8 +49,9 @@ export default function PracticeWorkspace({
         'list',
         initialTab,
     );
-    const [state, setState] = useState<LearningState | null>(null);
-    const [error, setError] = useState('');
+    const [progress, setProgress] = useState<LearningState | 'loading' | null>('loading');
+    const state = progress === 'loading' ? null : progress;
+    const learned = tab === 'context' && state ? lessonCompletion(lesson.words, state.progress).learned : undefined;
     const [revision, setRevision] = useState(0);
     const refresh = useCallback(() => setRevision((value) => value + 1), []);
     useEffect(() => {
@@ -61,21 +61,15 @@ export default function PracticeWorkspace({
             signal: controller.signal,
         })
             .then(async (response) => {
-                if (!response.headers.get('content-type')?.includes('application/json'))
-                    throw new Error('Chưa kết nối được dữ liệu học. Vui lòng thử lại.');
-                const data = await response.json();
-                if (!response.ok) throw new Error(data.error);
-                return data as LearningState;
+                if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return;
+                const data = (await response.json()) as LearningState;
+                if (!controller.signal.aborted) setProgress(data);
             })
-            .then((data) => {
-                if (!controller.signal.aborted) {
-                    setState(data);
-                    setError('');
-                }
+            .catch(() => {
+                // Practice remains available when progress cannot be loaded.
             })
-            .catch((error) => {
-                if (!controller.signal.aborted)
-                    setError(error instanceof Error ? error.message : 'Không đọc được tiến độ.');
+            .finally(() => {
+                if (!controller.signal.aborted) setProgress((current) => (current === 'loading' ? null : current));
             });
         return () => controller.abort();
     }, [lesson.slug, revision]);
@@ -94,51 +88,34 @@ export default function PracticeWorkspace({
         choose(tabs[target][0]);
         document.getElementById(`tab-${tabs[target][0]}`)?.focus();
     }
-    const baseProgress =
-        state?.progress.filter((progress) => lesson.words.some((word) => word.id === progress.wordId)) ?? [];
-    const { learned, completed } = lessonCompletion(lesson.words, baseProgress);
     return (
         <>
-            <section className={`study-summary${completed ? ' is-completed' : ''}`} aria-label="Tiến độ bài học">
-                <div>
-                    <span className="study-eyebrow">TIẾN ĐỘ CỦA BẠN</span>
-                    <strong>
-                        {state ? (
-                            `${learned} / ${lesson.words.length} từ đã nhớ`
-                        ) : error ? (
-                            'Chưa tải được tiến độ'
-                        ) : (
+            {tab === 'context' && (
+                <section className="context-progress" aria-labelledby="context-progress-heading">
+                    <div>
+                        <h2 id="context-progress-heading">
+                            <img src="/ui/assets/section-rule-cloud.png" alt="" />
+                            Tiến độ của bạn
+                            <img src="/ui/assets/section-rule-cloud.png" alt="" />
+                        </h2>
+                        {learned !== undefined ? (
+                            <p>
+                                {learned} / {lesson.words.length} từ đã thuộc
+                            </p>
+                        ) : progress === 'loading' ? (
                             <LoadingStatus label="Đang tải tiến độ…" />
+                        ) : (
+                            <p>Chưa tải được tiến độ</p>
                         )}
-                    </strong>
-                    <p>
-                        {state
-                            ? `${baseProgress.length} từ chính đã luyện · ${state.totalSessions} lượt Writing / Test`
-                            : 'Tiến độ sẽ hiển thị khi có dữ liệu học tập.'}
-                    </p>
-                    {error && (
-                        <button type="button" className="study-progress-retry" onClick={refresh}>
-                            Tải lại tiến độ
-                        </button>
-                    )}
-                </div>
-                {completed && (
-                    <span className="vocab-completedBadge">
-                        <CheckCircleIcon width={18} height={18} aria-hidden="true" />
-                        Đã học xong
-                    </span>
-                )}
-                {state ? (
-                    <progress max={lesson.words.length} value={learned} aria-label="Số từ đã nhớ" />
-                ) : (
-                    <div
-                        className="study-summary-track"
-                        role="progressbar"
-                        aria-label="Tiến độ bài học"
-                        aria-valuetext="Chưa có dữ liệu"
+                    </div>
+                    <progress
+                        aria-labelledby="context-progress-heading"
+                        max={lesson.words.length || 1}
+                        value={learned ?? 0}
+                        hidden={!state}
                     />
-                )}
-            </section>
+                </section>
+            )}
             <div className="study-tabs study-modeTabs" role="tablist" aria-label="Chế độ học">
                 {tabs.map(([id, label], index) => (
                     <button
@@ -157,7 +134,7 @@ export default function PracticeWorkspace({
             </div>
             <Suspense fallback={<LoadingStatus label="Đang tải nội dung…" />}>
                 <div id="panel-list" role="tabpanel" aria-labelledby="tab-list" hidden={tab !== 'list'}>
-                    {typeof children === 'function' ? children(state) : children}
+                    {typeof children === 'function' ? children(state, progress === 'loading') : children}
                 </div>
                 <div id="panel-flashcard" role="tabpanel" aria-labelledby="tab-flashcard" hidden={tab !== 'flashcard'}>
                     <DeferredContent active={tab === 'flashcard'}>
@@ -181,6 +158,10 @@ export default function PracticeWorkspace({
                             progress={state?.progress}
                             revision={revision}
                             onRefresh={refresh}
+                            onPractice={(mode) => {
+                                choose(mode);
+                                document.getElementById(`tab-${mode}`)?.focus();
+                            }}
                         />
                     </DeferredContent>
                 </div>

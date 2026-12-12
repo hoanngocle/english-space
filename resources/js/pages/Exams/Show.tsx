@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { AppLayout } from '../../components/layout/app-layout';
 import { LearningBreadcrumb } from '../../components/layout/learning-breadcrumb';
 import '../../../css/learning.css';
@@ -6,9 +6,11 @@ import EtsHistory from '../../components/ets/history';
 import type { EtsTestSummary } from '../../lib/ets/types';
 export default function ExamShow({ test }: { test: EtsTestSummary }) {
     return (
-        <AppLayout activePage="ets" className="learning-page">
-            <Head title={`${test.title} — E. SPACE`} />
-            <LearningBreadcrumb section="Luyện đề" href="/ets-2024" current={test.title} />
+        <AppLayout
+            activePage="ets"
+            className="learning-page"
+            breadcrumb={<LearningBreadcrumb section="Luyện đề" href="/ets-2024" current={test.title} />}
+        >
             <div className="ets-page">
                 <Link className="ets-back" href="/ets-2024">
                     ← Tất cả đề

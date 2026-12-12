@@ -21,36 +21,10 @@
     --success: #3d7349;
 
     .main {
-        position: relative;
         padding-top: 30px;
         padding-bottom: 70px;
         font-size: 15px;
         line-height: 1.65;
-    }
-    .app-account {
-        position: absolute;
-        top: 22px;
-        right: var(--gutter);
-        margin: 0;
-    }
-    .learning-breadcrumb,
-    .vocab-breadcrumb {
-        padding-right: 115px;
-    }
-    .study-summary-track {
-        width: 28%;
-        height: 7px;
-        border-radius: 9px;
-        background: #9da99c55;
-        flex-shrink: 0;
-    }
-    .study-progress-retry {
-        font-size: 12px;
-        padding: 0;
-        color: #587446;
-        background: transparent;
-        text-decoration: underline;
-        text-underline-offset: 3px;
     }
     :is(input, select, textarea) {
         color: var(--text);
@@ -113,20 +87,6 @@
         border-radius: 8px;
         background: #edf0e1;
     }
-    .learning-breadcrumb,
-    .vocab-breadcrumb {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
-        font-size: 13px;
-        color: #626e50;
-        margin: 0 0 19px;
-    }
-    .learning-breadcrumb a:hover,
-    .vocab-breadcrumb a:hover {
-        text-decoration: underline;
-    }
     .vocab-lessonHero {
         min-height: 158px;
         padding: 25px 35px;
@@ -145,7 +105,7 @@
         inset: 0;
         pointer-events: none;
         border: 23px solid transparent;
-        border-image: url('../../public/cultivation-home/assets/hero-frame.webp') 100 110 / 23px 25px;
+        border-image: url('../../public/cultivation-home/assets/hero-frame.webp') 100 110 / 23px 25.3px;
         z-index: -1;
     }
     .vocab-lessonHero h1 {
@@ -161,20 +121,6 @@
     }
     .vocab-eyebrow {
         color: #3b6746;
-        font-size: 12px;
-    }
-    .study-summary {
-        background: #fffdf568;
-        border: 1px solid #cbb67755;
-        border-radius: 10px;
-        padding: 18px 24px;
-        margin: 0 0 12px;
-        gap: 25px;
-    }
-    .study-summary strong {
-        font-size: 16px;
-    }
-    .study-summary p {
         font-size: 12px;
     }
     .study-error,
@@ -221,7 +167,7 @@
         background: linear-gradient(#e4ebd9, #eff0e2);
         color: #2c5d3b;
         border-bottom-color: #48713f;
-        font-weight: 700;
+        font-weight: 500;
     }
     .study-panel,
     .vocab-wordSection {
@@ -298,8 +244,7 @@
     .study-flashRotor {
         max-width: 100%;
     }
-    .study-flashStage,
-    .study-writingPanel {
+    .study-flashStage {
         position: relative;
         background:
             linear-gradient(#fffdf5f2 55%, #fffdf550),
@@ -308,8 +253,7 @@
         border-radius: 12px;
         overflow: hidden;
     }
-    .study-flashStage::after,
-    .study-writingPanel::after {
+    .study-flashStage::after {
         content: '';
         position: absolute;
         left: 18px;
@@ -319,10 +263,6 @@
         background: url('../../public/cultivation-home/assets/skill-vocabulary.webp') center / contain no-repeat;
         pointer-events: none;
         opacity: 0.8;
-    }
-    .study-writingPanel {
-        min-height: 420px;
-        padding-bottom: 75px;
     }
     .study-testFormats label {
         background: #fffdf6cc;
@@ -446,20 +386,7 @@
     @media (max-width: 720px) {
         .main {
             padding-top: 24px;
-            padding-bottom: 90px;
-        }
-        .learning-breadcrumb,
-        .vocab-breadcrumb {
-            padding-right: 0;
-        }
-        .study-summary-track {
-            width: 100%;
-        }
-        .study-summary {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 12px;
-            padding: 16px;
+            padding-bottom: 30px;
         }
         .vocab-lessonHero {
             padding: 22px;
@@ -488,8 +415,7 @@
         .ets-answerSheet {
             max-height: none;
         }
-        .study-flashStage::after,
-        .study-writingPanel::after {
+        .study-flashStage::after {
             width: 80px;
             height: 75px;
         }

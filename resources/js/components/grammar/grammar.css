@@ -84,9 +84,7 @@
         color: var(--accent);
     }
     .grammar-cardTop > span {
-        font:
-            italic 30px Georgia,
-            serif;
+        font: italic 30px var(--font-serif);
         opacity: 0.55;
     }
     .grammar-categoryCard h3 {
@@ -141,9 +139,7 @@
         background: var(--panel-hover);
     }
     .grammar-lessonNumber {
-        font:
-            italic 26px Georgia,
-            serif;
+        font: italic 26px var(--font-serif);
         color: var(--accent);
     }
     .grammar-lessonList h2 {

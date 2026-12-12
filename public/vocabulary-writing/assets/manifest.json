@@ -1,0 +1,14 @@
+{
+    "source": "User-provided Writing reference (codex-clipboard-88035805-0e18-41b4-a888-308e3e72e323.png)",
+    "sourceSha256": "ea5859449ad0e73e1604b0ec4f01119b9bbb1d5ef1db2bd7394597e6e07fd429",
+    "asset": "writing-landscape.jpg",
+    "width": 1774,
+    "height": 887,
+    "generatedWith": "Built-in imagegen",
+    "prompt": "Create a new landscape-ratio decorative illustration asset for the Writing panel of English Space, using the attached reference only for artistic style and relative placement. Recreate only the artwork INSIDE the large frame, full bleed, with absolutely no frame, labels, typography, lines of UI, badge, or controls. Wide 2:1, ivory handmade paper (#f8f6ef) with extremely subtle grain. Upper left corner: cropped hanging soft sage green narrow bamboo leaves, hugging only the far left 9% and top ~21%. The entire upper right, middle 74% of width, and all space from top until lower third remain almost perfectly blank ivory for dark HTML text. Bottom left corner: a closed antique jade-green book with fine gold motifs and cream pages on a jade rock, a calligraphy brush propped diagonally along its right edge, positioned across the leftmost 23% and bottommost 19%. Low-contrast sage shan shui watercolor mountains and mist climb gently up both extreme edges, recede to almost nothing at bottom center. Bottom right corner only: small elegant jade Chinese pavilion on a cliff with two narrow white waterfalls, painted mostly in bottom 29% and rightmost 15% of the image. Delicate ivory gold curved cloud ribbons across the absolute bottom. Soft translucent greens, quiet high-quality painted fantasy landscape, no sky color, no characters, no UI, no letters, no border. Keep negative space as specified; elements anchored close to edges.",
+    "reusedAssets": [
+        "../../vocabulary-test/assets/test-frame.png",
+        "../../vocabulary-test/assets/question-frame.png",
+        "../../ui/assets/jade-button.png"
+    ]
+}

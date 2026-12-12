@@ -1,0 +1,460 @@
+.cultivation-home.learning-page .vocabulary-test {
+    --test-ink: #123f30;
+    --test-paper: #faf8f2;
+    position: relative;
+    isolation: isolate;
+    margin: 0 0 35px;
+    min-width: 0;
+    color: var(--test-ink);
+    background: var(--test-paper);
+    border-radius: 24px;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        z-index: 3;
+        border: 24px solid transparent;
+        border-image: url('../../../../../public/vocabulary-test/assets/test-frame.png') 80 / 24px / 0 stretch;
+        pointer-events: none;
+    }
+    &::after {
+        content: '';
+        position: absolute;
+        inset: auto 8px 7px;
+        height: 150px;
+        z-index: 0;
+        background: url('../../../../../public/vocabulary-test/assets/test-footer.png') center bottom / 100% auto
+            no-repeat;
+        pointer-events: none;
+    }
+    .vocabulary-test-header {
+        display: grid;
+        grid-template-columns: 145px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 20px;
+        min-height: 138px;
+        padding: 18px 5% 8px 3%;
+        background: url('../../../../../public/vocabulary-test/assets/test-header.jpg') center 47% / cover no-repeat;
+        border-radius: 24px 24px 0 0;
+    }
+    .vocabulary-test-scroll {
+        width: 145px;
+        height: 112px;
+        object-fit: contain;
+    }
+    .vocabulary-test-heading {
+        min-width: 0;
+    }
+    .vocabulary-test-heading h2 {
+        font: italic 500 clamp(27px, 2.25vw, 38px)/1.25 var(--font-serif);
+        color: #154d37;
+        margin: 0;
+        text-wrap: balance;
+    }
+    .vocabulary-test-format {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-width: 225px;
+        height: 54px;
+        padding-inline: 24px;
+        border-radius: 12px;
+        background: #faf6e9;
+        color: #155137;
+    }
+    .vocabulary-test-format > svg:first-child {
+        color: #96751e;
+    }
+    .vocabulary-test-format > svg {
+        pointer-events: none;
+        flex-shrink: 0;
+    }
+    .vocabulary-test-format select {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 8px 45px 8px 64px;
+        border: 0;
+        border-radius: inherit;
+        background: transparent;
+        appearance: none;
+        font: 19px/1.4 var(--font-sans);
+        color: #155137;
+        cursor: pointer;
+    }
+    .vocabulary-test-format > svg:last-child {
+        margin-left: auto;
+    }
+    .vocabulary-test-format select:disabled {
+        opacity: 1;
+        cursor: default;
+        -webkit-text-fill-color: #155137;
+    }
+    .vocabulary-test-format select:focus {
+        outline: none;
+    }
+    .vocabulary-test-format select:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+    @supports (appearance: base-select) and selector(::picker(select)) {
+        .vocabulary-test-format select,
+        .vocabulary-test-format select::picker(select) {
+            appearance: base-select;
+        }
+        .vocabulary-test-format select::picker-icon {
+            display: none;
+        }
+        .vocabulary-test-format select::picker(select) {
+            margin-block: 6px;
+            padding: 4px;
+            border: 0;
+            border-radius: 12px;
+            background: var(--test-paper);
+            color: var(--test-ink);
+            box-shadow: 0 5px 18px #123f3026;
+        }
+        .vocabulary-test-format option {
+            gap: 8px;
+            min-height: 44px;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+        .vocabulary-test-format option:checked {
+            background: #edf1e6;
+            font-weight: 500;
+        }
+        .vocabulary-test-format option:is(:hover, :focus-visible) {
+            background: #dfe9da;
+        }
+    }
+    .vocabulary-test-content {
+        position: relative;
+        z-index: 1;
+        padding: 0 4% 28px;
+    }
+    .vocabulary-test-content:has(.vocabulary-test-result) {
+        padding-bottom: 140px;
+    }
+    .vocabulary-test-progress {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        min-height: 74px;
+        padding: 17px 28px;
+        border-radius: 12px;
+        background: #fffdf6bd;
+        box-shadow: 0 1px 2px #75684613;
+        font-size: 18px;
+    }
+    .vocabulary-test-total {
+        display: inline-flex;
+        align-items: center;
+        gap: 13px;
+        white-space: nowrap;
+        padding-right: 32px;
+        border-right: 1px solid #b9c6b6;
+    }
+    .vocabulary-test-total > svg {
+        color: #1c6047;
+    }
+    .vocabulary-test-answered {
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+    .vocabulary-test-progress progress {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+        height: 11px;
+        border: 1px solid #aebbb1;
+        border-radius: 20px;
+        appearance: none;
+        overflow: hidden;
+        background: #dce1d9;
+        accent-color: #3a7551;
+    }
+    .vocabulary-test-progress progress::-webkit-progress-bar {
+        background: #dce1d9;
+    }
+    .vocabulary-test-progress progress::-webkit-progress-value {
+        background: #3a7551;
+        border-radius: 20px;
+    }
+    .vocabulary-test-progress progress::-moz-progress-bar {
+        background: #3a7551;
+        border-radius: 20px;
+    }
+    .vocabulary-test-questions {
+        margin-top: 9px;
+    }
+    .vocabulary-test-question {
+        min-width: 0;
+        margin: 0;
+        padding: 16px 0;
+        border: 0;
+        border-bottom: 1px solid #d4cdbd9c;
+    }
+    .vocabulary-test-question:last-child {
+        border-bottom-color: transparent;
+    }
+    .vocabulary-test-question-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 24.5%) minmax(0, 1fr);
+        align-items: start;
+        gap: 0;
+    }
+    .vocabulary-test-question-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 90px;
+        min-height: 31px;
+        padding: 3px 17px;
+        border: 0 solid transparent;
+        border-image: url('../../../../../public/vocabulary-test/assets/question-frame.png') 30 75 fill / 10.7px 26.75px;
+        font: 500 14px/1.4 var(--font-sans);
+        white-space: nowrap;
+    }
+    .vocabulary-test-prompt h3 {
+        padding-inline-end: 22px;
+        margin: 15px 0 0;
+        color: #164632;
+        font: 400 clamp(27px, 2.1vw, 37px)/1.3 var(--font-serif);
+        overflow-wrap: anywhere;
+    }
+    .vocabulary-test-choices {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+        gap: 12px;
+    }
+    .vocabulary-test-choices label {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 46px;
+        min-width: 0;
+        padding: 7px 18px;
+        border: 1px solid #c9c7bb;
+        border-radius: 9px;
+        background: #fffdf94d;
+        color: #153c2d;
+        font-size: clamp(16px, 1.2vw, 20px);
+        line-height: 1.45;
+        cursor: pointer;
+        transition:
+            background-color 140ms ease-out,
+            border-color 140ms ease-out;
+    }
+    .vocabulary-test-choices label > span:last-child {
+        overflow-wrap: anywhere;
+    }
+    .vocabulary-test-choices [lang='en'] {
+        font-family: var(--font-sans);
+    }
+    .vocabulary-test-choices label:hover {
+        background: #edf2e4;
+        border-color: #86a07e;
+    }
+    .vocabulary-test-choices label.is-selected {
+        background: #e6eddd;
+        border-color: #577a50;
+    }
+    .vocabulary-test-choices label:has(input:focus-visible) {
+        outline: 2px solid #8d762f;
+        outline-offset: 3px;
+    }
+    .vocabulary-test-choices input {
+        appearance: auto;
+        width: 17px;
+        height: 17px;
+        margin: 0;
+        flex-shrink: 0;
+        accent-color: #356d49;
+    }
+    .vocabulary-test-choice-letter {
+        color: #4c5634;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+    .vocabulary-test-question:disabled .vocabulary-test-choices label {
+        cursor: default;
+        opacity: 0.72;
+    }
+    .vocabulary-test-typing {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 16px;
+        border: 1px solid #c9c7bb;
+        border-radius: 9px;
+        background: #fffdf98c;
+        font: 17px/1.5 var(--font-sans);
+        caret-color: #356d49;
+    }
+    .vocabulary-test-typing::placeholder {
+        color: #64715a;
+        opacity: 1;
+    }
+    .vocabulary-test-submit {
+        padding: 23px 0 8px;
+        text-align: center;
+    }
+    .vocabulary-test-submit p {
+        margin: 8px 0 0;
+        font-size: 13px;
+        color: #4c6043;
+    }
+    .vocabulary-test-ready,
+    .vocabulary-test-result {
+        padding: 34px 0 26px;
+        text-align: center;
+    }
+    .vocabulary-test-ready h3,
+    .vocabulary-test-result h3 {
+        font: 500 28px/1.4 var(--font-serif);
+        margin: 0 0 10px;
+    }
+    .vocabulary-test-ready > p,
+    .vocabulary-test-result > p {
+        margin: 8px auto 18px;
+        color: #52694d;
+    }
+    .vocabulary-test-scope {
+        margin: 16px 0;
+        color: #52694d;
+        font-size: 14px;
+    }
+    .vocabulary-test-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 22px;
+    }
+    .vocabulary-test-error {
+        color: #97472f;
+        text-align: center;
+        margin: 18px 0;
+    }
+    .study-save:empty {
+        display: none;
+    }
+    .study-save:has(button) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        text-align: center;
+    }
+
+    @media (max-width: 1150px) {
+        .vocabulary-test-header {
+            grid-template-columns: 105px minmax(0, 1fr) auto;
+            gap: 12px;
+        }
+        .vocabulary-test-scroll {
+            width: 105px;
+            height: 100px;
+        }
+        .vocabulary-test-format {
+            min-width: 185px;
+            padding-inline: 18px;
+        }
+        .vocabulary-test-format select {
+            font-size: 16px;
+            padding-left: 52px;
+        }
+        .vocabulary-test-progress {
+            gap: 18px;
+            padding-inline: 20px;
+            font-size: 16px;
+        }
+        .vocabulary-test-total {
+            padding-right: 18px;
+        }
+        .vocabulary-test-question-layout {
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: 12px;
+        }
+        .vocabulary-test-prompt h3 {
+            padding-inline: 0;
+            margin-top: 10px;
+        }
+    }
+    @media (max-width: 700px) {
+        .vocabulary-test-header {
+            grid-template-columns: 85px minmax(0, 1fr);
+            padding: 20px 6% 18px;
+            gap: 10px;
+        }
+        .vocabulary-test-scroll {
+            width: 85px;
+            height: 80px;
+        }
+        .vocabulary-test-heading h2 {
+            font-size: 26px;
+        }
+        .vocabulary-test-format {
+            grid-column: 1 / -1;
+            justify-self: end;
+            min-width: 190px;
+            height: 46px;
+        }
+        .vocabulary-test-content {
+            padding-inline: 6%;
+        }
+        .vocabulary-test-progress {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            padding: 15px 17px;
+            font-size: 14px;
+        }
+        .vocabulary-test-total {
+            padding: 0;
+            border: 0;
+            gap: 8px;
+        }
+        .vocabulary-test-total > svg {
+            width: 23px;
+            height: 23px;
+        }
+        .vocabulary-test-progress progress {
+            grid-row: 2;
+            grid-column: 1 / -1;
+        }
+        .vocabulary-test-choices {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .vocabulary-test-choices label {
+            padding: 10px 13px;
+            font-size: 17px;
+        }
+        .vocabulary-test-question-number {
+            min-width: 76px;
+            min-height: 29px;
+            padding-inline: 12px;
+            font-size: 13px;
+        }
+        .vocabulary-test-prompt h3 {
+            font-size: 29px;
+        }
+        .vocabulary-test-ready,
+        .vocabulary-test-result {
+            padding-top: 25px;
+        }
+        .vocabulary-test-ready h3,
+        .vocabulary-test-result h3 {
+            font-size: 24px;
+        }
+        .vocabulary-test-actions {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+}

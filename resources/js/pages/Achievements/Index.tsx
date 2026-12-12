@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import { AppLayout } from '../../components/layout/app-layout';
 import { LearningBreadcrumb } from '../../components/layout/learning-breadcrumb';
 import '../../../css/learning.css';
@@ -24,9 +23,11 @@ export default function AchievementsIndex({
         collection: buildCollection([], []),
     };
     return (
-        <AppLayout className="learning-page" activePage="achievements">
-            <Head title="Thành tích — E. SPACE" />
-            <LearningBreadcrumb section="Thành tích" />
+        <AppLayout
+            className="learning-page"
+            activePage="achievements"
+            breadcrumb={<LearningBreadcrumb section="Thành tích" />}
+        >
             {!loadedData && (
                 <p className="learning-service-notice" role="status">
                     Chưa tải được dữ liệu thành tích. Các cột mốc sẽ cập nhật khi kết nối dữ liệu học tập.

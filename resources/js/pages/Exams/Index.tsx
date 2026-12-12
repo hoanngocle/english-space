@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { AppLayout } from '../../components/layout/app-layout';
 import { LearningBreadcrumb } from '../../components/layout/learning-breadcrumb';
 import '../../../css/learning.css';
@@ -6,9 +6,7 @@ import { ArrowRightIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
 import type { EtsTestSummary } from '../../lib/ets/types';
 export default function ExamsIndex({ tests }: { tests: EtsTestSummary[] }) {
     return (
-        <AppLayout activePage="ets" className="learning-page">
-            <Head title="ETS 2024 — E. SPACE" />
-            <LearningBreadcrumb section="Luyện đề" />
+        <AppLayout activePage="ets" className="learning-page" breadcrumb={<LearningBreadcrumb section="Luyện đề" />}>
             <div className="ets-page">
                 <header className="ets-hero">
                     <p className="ets-eyebrow">LUYỆN ĐỀ TOEIC</p>

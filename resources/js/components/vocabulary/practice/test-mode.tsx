@@ -1,3 +1,6 @@
+import { ChevronDownIcon, Square3Stack3DIcon } from '@heroicons/react/24/outline';
+import { ImageButton } from '../../ui/image-button';
+import './test-mode.css';
 import { newAttemptId } from '../../../lib/learning/attempt-id';
 import { RewardPopup } from '../../progression/reward-popup';
 import { RewardNotice } from '../../progression/progression-card';
@@ -58,179 +61,219 @@ export default function TestMode({ lesson, onSaved }: { lesson: Lesson; onSaved:
         });
     }
     const wrong = result?.results.filter((answer) => !answer.correct).map((answer) => answer.wordId) ?? [];
+    const total = result?.total ?? (questions.length || Math.min(20, words.length));
+    const active = questions.length > 0 && !result;
+    const formatLocked = active || record.blocked;
+
     return (
-        <section className="study-panel" aria-label="Test">
-            {!questions.length ? (
-                <div className="study-complete">
-                    <span className="study-eyebrow">KIỂM TRA TỪ VỰNG</span>
-                    <fieldset className="study-testFormats">
-                        <legend>Loại bài test</legend>
-                        <label className={format === 'multiple-choice' ? 'is-selected' : ''}>
-                            <input
-                                type="radio"
-                                name={`test-format-${lesson.slug}`}
-                                value="multiple-choice"
-                                checked={format === 'multiple-choice'}
-                                onChange={() => setFormat('multiple-choice')}
-                            />
-                            <span>
-                                <strong>Trắc nghiệm</strong>
-                                <small>Chọn 1 trong 4 đáp án</small>
-                            </span>
-                        </label>
-                        <label className={format === 'typing' ? 'is-selected' : ''}>
-                            <input
-                                type="radio"
-                                name={`test-format-${lesson.slug}`}
-                                value="typing"
-                                checked={format === 'typing'}
-                                onChange={() => setFormat('typing')}
-                            />
-                            <span>
-                                <strong>Typing</strong>
-                                <small>Tự nhập từ hoặc nghĩa</small>
-                            </span>
-                        </label>
-                    </fieldset>
-                    <WordFamiliesOption
-                        value={includeWordFamilies}
-                        onChange={setIncludeWordFamilies}
-                        count={familyCount}
-                    />
-                    <p className="study-hint">
-                        {Math.min(20, words.length)} câu ·{' '}
-                        {includeWordFamilies ? 'Từ vựng + Word Families' : 'Từ vựng trong bài'}
-                    </p>
-                    <button className="study-button primary" onClick={() => start()}>
-                        Bắt đầu Test
-                    </button>
+        <section className="vocabulary-test" aria-labelledby="vocabulary-test-title">
+            <header className="vocabulary-test-header">
+                <img
+                    className="vocabulary-test-scroll"
+                    src="/vocabulary-test/assets/test-scroll.png"
+                    alt=""
+                    width="420"
+                    height="299"
+                />
+                <div className="vocabulary-test-heading">
+                    <h2 id="vocabulary-test-title">Bài kiểm tra từ vựng</h2>
                 </div>
-            ) : result ? (
-                <>
-                    <div className="study-complete">
-                        <span className="study-eyebrow">KẾT QUẢ ĐÃ LƯU</span>
-                        <h2>
-                            {result.score} / {result.total} câu đúng
-                        </h2>
-                        <RewardNotice result={result} />
+                <label className="vocabulary-test-format">
+                    <svg
+                        width="25"
+                        height="25"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="11" cy="13" r="8" />
+                        <circle cx="11" cy="13" r="4" />
+                        <path d="m11 13 10-10m-5 0h5v5" />
+                    </svg>
+                    <span className="sr-only">Loại bài test</span>
+                    <select
+                        aria-label="Loại bài test"
+                        value={format}
+                        disabled={formatLocked}
+                        onChange={(event) => {
+                            setFormat(event.target.value as TestFormat);
+                            chooseFormat();
+                        }}
+                    >
+                        <option value="multiple-choice">Trắc nghiệm</option>
+                        <option value="typing">Typing</option>
+                    </select>
+                    <ChevronDownIcon width={21} height={21} aria-hidden="true" />
+                </label>
+            </header>
+            <div className="vocabulary-test-content">
+                <div className="vocabulary-test-progress">
+                    <span className="vocabulary-test-total">
+                        <Square3Stack3DIcon width={29} height={29} aria-hidden="true" />
+                        {total} câu
+                    </span>
+                    <progress max={total || 1} value={answeredCount} aria-label="Số câu đã trả lời" />
+                    <span className="vocabulary-test-answered" aria-live="polite" aria-atomic="true">
+                        Đã trả lời {answeredCount} / {total}
+                    </span>
+                </div>
+                {!questions.length ? (
+                    <div className="vocabulary-test-ready">
+                        <h3>Sẵn sàng kiểm tra?</h3>
                         <p>
-                            {Math.round(((result.score ?? 0) / result.total) * 100)}% ·{' '}
-                            {Math.ceil(result.durationMs / 1000)} giây
+                            {format === 'typing'
+                                ? 'Nhập từ hoặc nghĩa phù hợp cho từng câu hỏi.'
+                                : 'Chọn một đáp án đúng cho mỗi câu hỏi.'}
                         </p>
-                        <p>
-                            {wrong.length
-                                ? `${wrong.length} từ cần ôn lại bên dưới.`
-                                : 'Bạn đã trả lời đúng tất cả các câu!'}
+                        <WordFamiliesOption
+                            value={includeWordFamilies}
+                            onChange={setIncludeWordFamilies}
+                            count={familyCount}
+                        />
+                        <p className="vocabulary-test-scope">
+                            {total} câu · {includeWordFamilies ? 'Từ vựng + Word Families' : 'Từ vựng trong bài'}
                         </p>
-                        <div className="study-rating">
-                            {!!wrong.length && (
-                                <button className="study-button primary" onClick={() => start(wrong)}>
-                                    Làm lại {wrong.length} câu sai
-                                </button>
-                            )}
-                            <button className="study-button" onClick={() => start()}>
-                                Tạo đề mới
-                            </button>
-                            <button className="study-button" onClick={chooseFormat}>
-                                Chọn loại bài khác
-                            </button>
+                        <ImageButton onClick={() => start()} disabled={!words.length}>
+                            Bắt đầu Test
+                        </ImageButton>
+                    </div>
+                ) : result ? (
+                    <>
+                        <div className="vocabulary-test-result">
+                            <h3>
+                                {result.score} / {result.total} câu đúng
+                            </h3>
+                            <RewardNotice result={result} />
+                            <p>
+                                {Math.round(((result.score ?? 0) / result.total) * 100)}% ·{' '}
+                                {Math.ceil(result.durationMs / 1000)} giây
+                            </p>
+                            <p>
+                                {wrong.length
+                                    ? `${wrong.length} từ cần ôn lại bên dưới.`
+                                    : 'Bạn đã trả lời đúng tất cả các câu!'}
+                            </p>
+                            <div className="vocabulary-test-actions">
+                                {!!wrong.length && (
+                                    <ImageButton onClick={() => start(wrong)}>
+                                        Làm lại {wrong.length} câu sai
+                                    </ImageButton>
+                                )}
+                                <ImageButton onClick={() => start()}>Tạo đề mới</ImageButton>
+                                <ImageButton onClick={chooseFormat} icon={null}>
+                                    Chọn loại bài khác
+                                </ImageButton>
+                            </div>
                         </div>
-                    </div>
-                    <p className="study-hint">
-                        {result.includeWordFamilies ? 'Từ vựng + Word Families' : 'Từ vựng trong bài'}
-                    </p>
-                    <AnswerReview session={result} />
-                </>
-            ) : (
-                <>
-                    <div className="study-counter">
-                        <span>
-                            {includeWordFamilies ? 'Từ vựng + Word Families · ' : ''}
-                            {format === 'typing' ? 'Typing' : 'Trắc nghiệm'} · {questions.length} câu
-                        </span>
-                        <span>
-                            Đã trả lời {answeredCount} / {questions.length}
-                        </span>
-                    </div>
-                    <div className="study-testQuestions">
-                        {questions.map((question, index) => (
-                            <fieldset key={question.wordId} className="study-question" disabled={record.blocked}>
-                                <legend>
-                                    <span className="study-eyebrow">
-                                        Câu {index + 1} · {format === 'typing' ? 'NHẬP' : 'CHỌN'}{' '}
-                                        {question.direction === 'en-vi' ? 'NGHĨA TIẾNG VIỆT' : 'TỪ TIẾNG ANH'}
-                                    </span>
-                                    <strong lang={question.direction === 'en-vi' ? 'en' : 'vi'}>
-                                        {question.prompt}
-                                    </strong>
-                                </legend>
-                                {format === 'typing' ? (
-                                    <div className="study-testTyping">
-                                        <input
-                                            key={question.wordId}
-                                            aria-label="Câu trả lời"
-                                            value={answers[question.wordId] ?? ''}
-                                            onChange={(event) =>
-                                                setAnswers((current) => ({
-                                                    ...current,
-                                                    [question.wordId]: event.target.value,
-                                                }))
-                                            }
-                                            autoComplete="off"
-                                            spellCheck={false}
-                                            maxLength={2000}
-                                            placeholder={
-                                                question.direction === 'en-vi'
-                                                    ? 'Nhập một nghĩa tiếng Việt…'
-                                                    : 'Nhập từ tiếng Anh…'
-                                            }
-                                        />
-                                        <p className="study-hint">
-                                            {question.direction === 'en-vi'
-                                                ? 'Nhập một nghĩa trong bài, có dấu tiếng Việt.'
-                                                : 'Nhập đầy đủ từ hoặc cụm từ; không phân biệt chữ hoa/thường.'}
-                                        </p>
-                                    </div>
-                                ) : (
-                                    <div className="study-choices">
-                                        {question.choices.map((choice, i) => (
-                                            <label
-                                                className={answers[question.wordId] === choice ? 'selected' : ''}
-                                                key={choice}
-                                            >
+                        <p className="vocabulary-test-scope">
+                            {result.includeWordFamilies ? 'Từ vựng + Word Families' : 'Từ vựng trong bài'}
+                        </p>
+                        <AnswerReview session={result} />
+                    </>
+                ) : (
+                    <>
+                        {includeWordFamilies && <p className="vocabulary-test-scope">Từ vựng + Word Families</p>}
+                        <div className="vocabulary-test-questions">
+                            {questions.map((question, index) => {
+                                const directionLabel =
+                                    question.direction === 'en-vi' ? 'nghĩa tiếng Việt' : 'từ tiếng Anh';
+                                return (
+                                    <fieldset
+                                        key={question.wordId}
+                                        className="vocabulary-test-question"
+                                        disabled={record.blocked}
+                                    >
+                                        <legend className="sr-only">
+                                            Câu {index + 1}: {question.prompt} · {format === 'typing' ? 'Nhập' : 'Chọn'}{' '}
+                                            {directionLabel}
+                                        </legend>
+                                        <div className="vocabulary-test-question-layout">
+                                            <div className="vocabulary-test-prompt" aria-hidden="true">
+                                                <span className="vocabulary-test-question-number">Câu {index + 1}</span>
+                                                <h3 lang={question.direction === 'en-vi' ? 'en' : 'vi'}>
+                                                    {question.prompt}
+                                                </h3>
+                                            </div>
+                                            {format === 'typing' ? (
                                                 <input
-                                                    type="radio"
-                                                    name={`question-${question.wordId}`}
-                                                    value={choice}
-                                                    checked={answers[question.wordId] === choice}
-                                                    onChange={() =>
-                                                        setAnswers({ ...answers, [question.wordId]: choice })
+                                                    className="vocabulary-test-typing"
+                                                    aria-label={`Câu ${index + 1}: ${question.prompt}`}
+                                                    value={answers[question.wordId] ?? ''}
+                                                    onChange={(event) =>
+                                                        setAnswers((current) => ({
+                                                            ...current,
+                                                            [question.wordId]: event.target.value,
+                                                        }))
+                                                    }
+                                                    autoComplete="off"
+                                                    spellCheck={false}
+                                                    maxLength={2000}
+                                                    placeholder={
+                                                        question.direction === 'en-vi'
+                                                            ? 'Nhập một nghĩa tiếng Việt…'
+                                                            : 'Nhập từ tiếng Anh…'
                                                     }
                                                 />
-                                                <span className="study-choiceLetter">
-                                                    {String.fromCharCode(65 + i)}
-                                                </span>
-                                                <span>{choice}</span>
-                                            </label>
-                                        ))}
-                                    </div>
-                                )}
-                            </fieldset>
-                        ))}
-                    </div>
-                    <button
-                        className="study-button primary study-submit"
-                        disabled={answeredCount !== questions.length || record.blocked}
-                        onClick={submit}
-                    >
-                        Nộp bài · {answeredCount}/{questions.length}
-                    </button>
-                    <p className="study-hint">Trả lời đủ các câu để nộp bài.</p>
-                </>
-            )}
-            {result && <RewardPopup result={result} />}
-            {error && <p role="alert">{error}</p>}
-            <SaveNotice {...record} />
+                                            ) : (
+                                                <div className="vocabulary-test-choices">
+                                                    {question.choices.map((choice, i) => (
+                                                        <label
+                                                            className={
+                                                                answers[question.wordId] === choice ? 'is-selected' : ''
+                                                            }
+                                                            key={choice}
+                                                        >
+                                                            <input
+                                                                type="radio"
+                                                                name={`question-${question.wordId}`}
+                                                                value={choice}
+                                                                checked={answers[question.wordId] === choice}
+                                                                onChange={() =>
+                                                                    setAnswers((current) => ({
+                                                                        ...current,
+                                                                        [question.wordId]: choice,
+                                                                    }))
+                                                                }
+                                                            />
+                                                            <span className="vocabulary-test-choice-letter">
+                                                                {String.fromCharCode(65 + i)}
+                                                            </span>
+                                                            <span lang={question.direction === 'en-vi' ? 'vi' : 'en'}>
+                                                                {choice}
+                                                            </span>
+                                                        </label>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
+                                    </fieldset>
+                                );
+                            })}
+                        </div>
+                        <div className="vocabulary-test-submit">
+                            <ImageButton
+                                disabled={answeredCount !== questions.length || record.blocked}
+                                busy={record.saving}
+                                onClick={submit}
+                            >
+                                {record.saving ? 'Đang nộp bài…' : 'Nộp bài'}
+                            </ImageButton>
+                            {answeredCount !== questions.length && <p>Trả lời đủ {questions.length} câu để nộp bài.</p>}
+                        </div>
+                    </>
+                )}
+                {result && <RewardPopup result={result} />}
+                {error && (
+                    <p className="vocabulary-test-error" role="alert">
+                        {error}
+                    </p>
+                )}
+                <SaveNotice {...record} retryButton={<ImageButton onClick={record.retry}>Thử lưu lại</ImageButton>} />
+            </div>
         </section>
     );
 }

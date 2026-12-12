@@ -276,86 +276,152 @@
         }
     }
 
-    .essential-wordBank {
+    .study-panel.essential-section.essential-contextPanel {
+        padding: 17px clamp(14px, 2.1vw, 32px) 19px;
+        border-color: #89877b45;
+        border-radius: 17px;
+        background: #fffcf55c;
+        box-shadow: 0 2px 5px #4d44330a;
+    }
+    .essential-contextHeader {
         display: flex;
         flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px 20px;
+        font-family: var(--font-serif);
+    }
+    .essential-contextHeader h2 {
+        display: flex;
+        align-items: center;
         gap: 8px;
-        margin: 20px 0;
-        padding: 16px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--hero);
+        margin: 0 0 4px;
+        color: #18211c;
+        font: 700 clamp(21px, 1.45vw, 24px)/1.25 var(--font-serif);
+    }
+    .essential-contextHeader img {
+        width: 42px;
+        height: auto;
+    }
+    .essential-contextHeader p {
+        margin: 0;
+        color: #263f32;
+        font-size: 16px;
+        line-height: 1.45;
+    }
+    .essential-contextCount {
+        padding: 8px 19px;
+        border: 1px solid #b7bea87d;
+        border-radius: 13px;
+        background: #e6ead16e;
+        color: #204e36;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+    .essential-context .essential-wordBank {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px 10px;
+        margin: 16px 0 10px;
+        padding: 10px 12px;
+        border-radius: 11px;
+        background: #dce2cbcc;
+        color: #18211c;
     }
     .essential-wordBank > span {
-        padding: 5px 11px;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 5px;
-        font-size: 14px;
+        padding: 5px 12px;
+        background: #fffaf2;
+        border: 1px solid #c1c4aeaa;
+        border-radius: 7px;
+        font-size: clamp(15px, 1.08vw, 18px);
+        line-height: 1.25;
     }
     .essential-wordBank > span.is-selected {
-        color: var(--muted);
-        background: var(--panel-hover);
-        opacity: 0.55;
+        color: #455c4a;
+        background: #e8ebdf;
+        text-decoration: line-through;
     }
     .essential-passage {
-        width: 100%;
-        text-align: justify;
-        font-size: 17px;
-        line-height: 2.8;
+        padding-inline: 4px;
+        color: #18211c;
+        overflow-wrap: anywhere;
+        font-size: clamp(17px, 1.21vw, 20px);
+        line-height: 1.7;
     }
     .essential-passage p {
-        margin: 0 0 20px;
+        margin: 0;
+    }
+    .essential-passage p + p {
+        margin-top: 0.8em;
     }
     .essential-inlineBlank {
         display: inline-flex;
         align-items: baseline;
-        gap: 5px;
+        gap: 8px;
         max-width: 100%;
-        margin: 3px 4px;
+        margin-inline: 0.3em;
         vertical-align: baseline;
-        line-height: 1.5;
     }
     .essential-inlineBlank > span {
-        font-size: 11px;
-        color: var(--muted);
+        min-width: 1.2em;
+        color: #29372d;
+        font-size: 0.7em;
+        text-align: end;
+        font-variant-numeric: tabular-nums;
     }
-    .essential-inlineBlank input {
-        width: 160px;
-        max-width: 100%;
-        min-width: 0;
-        padding: 6px 9px;
-        border: 1px solid var(--accent);
-        border-bottom-width: 2px;
-        border-radius: 5px;
+    .essential-section .essential-inlineBlank input {
+        width: clamp(118px, 10vw, 168px);
+        padding: 2px 8px;
+        border: 1px solid #608568;
+        border-radius: 6px;
         color: var(--text);
-        background: var(--panel);
+        background: #fffcf776;
         font: inherit;
+        line-height: 1.25;
     }
-    .essential-inlineBlank input:read-only {
+    .essential-section .essential-inlineBlank input:read-only {
         background: var(--hero);
     }
-    .essential-section .essential-inlineBlank input:focus {
-        outline: none;
+    .essential-section .essential-inlineBlank.is-correct input {
         border-color: var(--primary);
+        background: var(--success-bg, #e6efdd);
     }
-    .essential-inlineBlank.is-correct input {
-        border-color: var(--primary);
-        background: var(--success-bg);
-    }
-    .essential-inlineBlank.is-wrong input {
+    .essential-section .essential-inlineBlank.is-wrong input {
         border-color: var(--danger);
-        background: var(--danger-bg);
+        background: var(--danger-bg, #f7e7de);
+    }
+    .essential-contextPanel .essential-contextAnswerArea .study-button.study-submit {
+        min-height: 40px;
+        margin-top: 20px;
+        padding-block: 5px;
+        border-color: transparent;
+        background: #3b694b;
+        font: 700 19px/1.35 var(--font-serif);
+    }
+    .essential-contextPanel .essential-contextAnswerArea .study-submit:hover:not(:disabled) {
+        background: var(--primary-hover);
+    }
+    .essential-contextPanel .essential-contextAnswerArea .study-submit:disabled {
+        background: #7d9678;
+        opacity: 1;
     }
     @media (max-width: 600px) {
-        .essential-passage {
-            font-size: 16px;
+        .essential-contextHeader p {
+            font-size: 15px;
         }
-        .essential-inlineBlank input {
-            width: 135px;
+        .essential-contextCount {
+            padding: 5px 12px;
         }
-        .essential-wordBank {
-            padding: 12px;
+        .essential-context .essential-wordBank {
+            justify-content: flex-start;
+            padding: 9px;
+        }
+        .essential-wordBank > span {
+            padding-inline: 8px;
+        }
+        .essential-section .essential-inlineBlank input {
+            padding-block: 5px;
         }
     }
 
@@ -411,6 +477,68 @@
     .essential-readingQuestions .essential-choices strong {
         flex-shrink: 0;
         color: var(--accent);
+    }
+    .essential-readingUnit > .essential-readingPassage {
+        padding: clamp(14px, 2.5vw, 32px);
+        border-color: #d9c69b;
+        border-radius: 16px;
+        background:
+            linear-gradient(to bottom, #faf7ee90, #faf7ee 10rem),
+            url('../../../../../public/vocabulary-history/assets/lesson-landscape.webp') top right / 100% auto no-repeat,
+            #faf7ee;
+        font-family: var(--font-serif);
+    }
+    .essential-readingUnit > .essential-readingPassage .study-eyebrow,
+    .essential-readingUnit .study-counter strong,
+    .essential-readingUnit .essential-question legend {
+        padding: 4px 12px;
+        border-radius: 8px;
+        background: var(--hero);
+        color: var(--accent);
+    }
+    .essential-readingUnit > .essential-readingPassage .study-eyebrow {
+        display: inline-block;
+        margin: 0;
+        background: var(--primary);
+        color: white;
+        font-family: var(--font-sans);
+    }
+    .essential-readingUnit > .essential-readingPassage p {
+        font-size: clamp(16px, 1.25vw, 20px);
+        line-height: 1.6;
+        margin-top: 12px;
+    }
+    .essential-readingUnit .essential-answerArea {
+        margin-top: 22px;
+        padding-top: 0;
+        border-top: 0;
+    }
+    .essential-readingUnit .study-counter {
+        margin: 0;
+    }
+    .essential-readingUnit .study-counter strong {
+        font: 700 18px/1.5 var(--font-serif);
+    }
+    .essential-readingUnit .essential-readingQuestions {
+        gap: 16px;
+        margin-top: 14px;
+    }
+    .essential-readingUnit .essential-readingQuestions .essential-question {
+        border-color: #e0d2b0;
+        border-radius: 14px;
+        background: #faf7ee66;
+    }
+    .essential-readingUnit .essential-readingPrompt,
+    .essential-readingUnit .essential-choices label > span {
+        font-family: var(--font-serif);
+        font-size: 16px;
+    }
+    .essential-readingUnit .essential-question > .essential-readingPrompt {
+        margin-bottom: 12px;
+        line-height: 1.5;
+    }
+    .essential-readingUnit .essential-choices label {
+        padding-block: 8px;
     }
     .essential-explanation {
         margin-top: 16px;

@@ -111,7 +111,7 @@ export default function Badge({
                     textAnchor="middle"
                     fill="#142740"
                     fontSize={value >= 1000 ? '23' : '28'}
-                    fontWeight="800"
+                    fontWeight="500"
                     fontFamily="Arial, sans-serif"
                 >
                     {value}

@@ -9,6 +9,13 @@
             "generatedSource": "exec-f8381f43-f064-4a6e-a49b-1fdf786ad63b.png",
             "prompt": "Use case: stylized-concept. Asset type: clean panoramic lesson banner background for an existing Vietnamese English learning app. Reference image: attached screenshot, ONLY the pale landscape inside the top Lesson 1 banner is visual reference. Generate ONLY that landscape as a standalone panoramic painting, roughly 8:1 horizontal aspect ratio. Misty pale jade green mountains, a small elegant traditional Vietnamese pavilion centered on a tall rocky peak, tiny waterfall running down the center, ivory mist filling valleys, low sage mountain silhouettes across the bottom and delicate ivory/gold cloud curls in the lower corners. Warm off-white parchment sky. Keep left third very pale and almost empty for dark text overlay; right quarter also quiet for a large number added by code. Restrained flat atmospheric watercolor and fine polished illustration, closely matching reference. NO letters, NO words, NO numbers, NO logo, NO UI, NO frame, NO border, NO controls. Edge to edge landscape image.",
             "processing": "PNG source 2172×724; WebP quality 88. Aspect ratio preserved; crop and edge fade handled in page CSS."
+        },
+        {
+            "file": "review-target.png",
+            "reference": "Attached Lịch sử & Ôn tập design, Test review card",
+            "generatedSource": "exec-49acfd7e-676e-4c6d-bdb0-146a02a99178.png",
+            "prompt": "Create one isolated hand-painted game UI item, for a small Vietnamese xianxia vocabulary test card: front-facing jade-green and creamy ivory concentric-ring archery bullseye on a short, lightly angled wooden stand, one muted antique-gold arrow lodged exactly at its center and pointing there from the upper right. Thin warm dark olive ink contours, watercolor paper shading, softly painted beveled edges, simple strong silhouette readable at 100 pixels. Pale gold wisps of cloud and a warm light orbit just around the base, matching the current English Space watercolor study screen reference. Centered, all subject edges fully visible within a small 5 percent safety margin. Actual transparent alpha background. Only the archery target illustration, no words, no interface, no panel, no scenery, no bounding shape, no white fill outside the object.",
+            "processing": "Resized proportionally to 360×337 with the transparent alpha channel preserved."
         }
     ],
     "reusedAssets": {

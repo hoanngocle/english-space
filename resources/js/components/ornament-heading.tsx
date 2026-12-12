@@ -11,7 +11,7 @@ export function OrnamentHeading({ children, id, count }: { children: ReactNode; 
                 <>
                     <span className="section-rule" aria-hidden="true" />
                     <span className="section-count">{count}</span>
-                    <img className="section-end" src={assetPath + 'ornament-cloud.webp'} alt="" />
+                    <img className="section-end" src="/ui/assets/section-rule-cloud.png" alt="" />
                 </>
             )}
         </div>

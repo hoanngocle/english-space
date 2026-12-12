@@ -2,7 +2,7 @@ use laravel::head::{self, Head};
 use laravel::inertia::{self, Page, props};
 
 pub async fn show() -> Page {
-    head::merge(Head::new().exact_title("E. SPACE — Con đường tu luyện tiếng Anh"));
+    head::merge(Head::new().title("Con đường tu luyện tiếng Anh"));
 
     let lessons = crate::content::lesson_summaries();
     let tests = crate::content::ets_summaries();

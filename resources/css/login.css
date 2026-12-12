@@ -1,4 +1,5 @@
 .login-page {
+    --login-unit: 0.8px;
     --login-ink: #104b29;
     --login-gold: #cda54f;
     min-height: 100svh;
@@ -29,8 +30,8 @@
     }
     button:focus-visible,
     a:focus-visible {
-        outline: 3px solid #627b3b;
-        outline-offset: 5px;
+        outline: calc(3 * var(--login-unit)) solid #627b3b;
+        outline-offset: calc(5 * var(--login-unit));
     }
     h1,
     p {
@@ -40,28 +41,37 @@
     .login-panel {
         position: relative;
         isolation: isolate;
-        width: min(660px, 100%);
-        min-height: 784px;
-        padding: 42px 64px 142px;
-        border-radius: 42px;
+        width: min(calc(660 * var(--login-unit)), 100%);
+        min-height: calc(784 * var(--login-unit));
+        padding: calc(42 * var(--login-unit)) calc(64 * var(--login-unit)) calc(142 * var(--login-unit));
+        border-radius: calc(42 * var(--login-unit));
         background: #fdf9efeb;
-        box-shadow: 0 19px 30px -7px #55552f40;
+        box-shadow: 0 calc(19 * var(--login-unit)) calc(30 * var(--login-unit)) calc(-7 * var(--login-unit)) #55552f40;
     }
     .login-panel-frame {
+        --frame-corner: calc(100 * var(--login-unit));
+
         position: absolute;
         z-index: 3;
-        inset: -34px -46px;
+        inset: calc(-34 * var(--login-unit)) calc(-46 * var(--login-unit));
+        display: grid;
+        grid-template-columns: var(--frame-corner) 1fr calc(var(--frame-corner) / 2) 1fr var(--frame-corner);
+        grid-template-rows: var(--frame-corner) 1fr var(--frame-corner);
         pointer-events: none;
-        border: 100px solid transparent;
-        border-image: url('../../public/login/assets/frame.png') 200 200 / 100px 100px stretch;
+    }
+    .login-panel-frame svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
     }
     .login-panel-cloud {
         position: absolute;
         z-index: -1;
-        width: 190px;
+        width: calc(190 * var(--login-unit));
         height: auto;
-        top: 48px;
-        right: 8px;
+        top: calc(48 * var(--login-unit));
+        right: calc(8 * var(--login-unit));
         opacity: 0.65;
         pointer-events: none;
     }
@@ -71,92 +81,68 @@
     }
     .auth-brand {
         display: flex;
-        align-items: center;
-        gap: 20px;
         width: fit-content;
+        margin-inline: auto;
         color: #23551e;
+        text-align: center;
         text-decoration: none;
-    }
-    .auth-brand-mark {
-        display: grid;
-        place-items: center;
-        width: 68px;
-        height: 68px;
-        padding-bottom: 7px;
-        border-radius: 18px;
-        background: linear-gradient(135deg, #f6f4de, #dce2c6 65%, #f6f1dd);
-        font: 64px/1 var(--font-serif);
-        letter-spacing: -5px;
     }
     .auth-brand-name {
         position: relative;
-        padding-bottom: 18px;
-        font: 700 25px/1.1 var(--font-serif);
+        padding-bottom: calc(18 * var(--login-unit));
+        font: 500 calc(25 * var(--login-unit))/1.1 var(--font-serif);
     }
     .auth-brand-rule {
         position: absolute;
         display: grid;
         place-items: center;
-        bottom: -5px;
+        bottom: calc(-5 * var(--login-unit));
         inset-inline: 0;
-        height: 22px;
-        background: linear-gradient(90deg, transparent, #94a451 40%, #94a451 60%, transparent) center / 100% 1px
-            no-repeat;
+        height: calc(22 * var(--login-unit));
+        background: linear-gradient(90deg, transparent, #94a451 40%, #94a451 60%, transparent) center / 100%
+            calc(1 * var(--login-unit)) no-repeat;
     }
     .auth-brand-rule svg {
-        width: 36px;
-        height: 22px;
+        width: calc(36 * var(--login-unit));
+        height: calc(22 * var(--login-unit));
         stroke: #7b9234;
         stroke-width: 1.6;
         fill: #fdf9ef;
     }
     .login-intro {
-        margin-top: 34px;
-    }
-    .login-intro .login-tagline {
-        margin: 0 0 14px;
-        color: #466524;
-        font-size: 17px;
-        font-weight: 600;
-        line-height: 1.3;
-        letter-spacing: 3px;
+        margin-top: calc(34 * var(--login-unit));
     }
     .login-intro h1 {
-        font: 700 46px/1.15 var(--font-serif);
-        letter-spacing: -1px;
+        font: 500 calc(46 * var(--login-unit))/1.15 var(--font-serif);
+        letter-spacing: calc(-1 * var(--login-unit));
         text-wrap: balance;
-    }
-    .login-intro p {
-        margin-top: 15px;
-        color: #666e5e;
-        font-size: 22px;
-        line-height: 1.4;
     }
     .login-form {
         display: grid;
-        gap: 26px;
-        margin-top: 28px;
+        gap: calc(26 * var(--login-unit));
+        margin-top: calc(28 * var(--login-unit));
     }
     .login-field {
         display: grid;
-        gap: 4px;
+        gap: calc(4 * var(--login-unit));
     }
     .login-field label {
         width: fit-content;
-        font-size: 22px;
+        font-family: var(--font-serif);
+        font-size: calc(22 * var(--login-unit));
         font-weight: 600;
         line-height: 1.2;
     }
     .login-field input {
         display: block;
         width: 100%;
-        height: 64px;
-        padding: 12px 20px;
-        border: 1.5px solid #dcd8c4;
-        border-radius: 13px;
+        height: calc(64 * var(--login-unit));
+        padding: calc(12 * var(--login-unit)) calc(20 * var(--login-unit));
+        border: calc(1.5 * var(--login-unit)) solid #dcd8c4;
+        border-radius: calc(13 * var(--login-unit));
         background: #fffdf633;
         color: #172519;
-        font: 23px/1.4 var(--font-sans);
+        font: calc(23 * var(--login-unit))/1.4 var(--font-sans);
         caret-color: #175b35;
         transition:
             border-color 160ms,
@@ -164,15 +150,15 @@
     }
     .login-field input::placeholder {
         color: #78816e;
-        font-size: 19px;
+        font-size: calc(19 * var(--login-unit));
         opacity: 1;
     }
     .login-field input:focus {
         outline: none;
         border-color: #8cbf92;
         box-shadow:
-            inset 0 0 8px #a1c69533,
-            0 0 0 2px #89b78b24;
+            inset 0 0 calc(8 * var(--login-unit)) #a1c69533,
+            0 0 0 calc(2 * var(--login-unit)) #89b78b24;
     }
     .login-field input:user-invalid {
         border-color: #a14e36;
@@ -181,18 +167,18 @@
         position: relative;
     }
     .login-password input {
-        padding-right: 62px;
+        padding-right: calc(62 * var(--login-unit));
     }
     .login-password-toggle {
         position: absolute;
-        right: 12px;
-        top: 10px;
+        right: calc(12 * var(--login-unit));
+        top: calc(10 * var(--login-unit));
         display: grid;
         place-items: center;
-        width: 44px;
-        height: 44px;
+        width: calc(44 * var(--login-unit));
+        height: calc(44 * var(--login-unit));
         border: 0;
-        border-radius: 8px;
+        border-radius: calc(8 * var(--login-unit));
         color: #476c24;
         background: transparent;
     }
@@ -200,56 +186,59 @@
         background: #e2e8d466;
     }
     .login-password-toggle svg {
-        width: 28px;
-        height: 28px;
+        width: calc(28 * var(--login-unit));
+        height: calc(28 * var(--login-unit));
         stroke: currentColor;
         stroke-width: 1.7;
         stroke-linecap: round;
         stroke-linejoin: round;
     }
     .login-submit {
-        display: flex;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
         align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        margin-top: 12px;
-        min-height: 76px;
-        padding: 16px 30px;
+        margin-top: calc(12 * var(--login-unit));
+        min-height: calc(76 * var(--login-unit));
+        padding: calc(16 * var(--login-unit)) calc(30 * var(--login-unit));
         border: 0 solid transparent;
-        border-image: url('../../public/login/assets/button-jade.png') 40 80 fill / 20px 40px;
+        border-image: url('../../public/login/assets/button-jade.png') 40 80 fill / calc(20 * var(--login-unit))
+            calc(40 * var(--login-unit));
         background: transparent;
         color: #fff9de;
-        font: 700 29px/1.2 var(--font-serif);
-        filter: drop-shadow(0 7px 6px #51512a35);
+        font: 500 calc(29 * var(--login-unit))/1.2 var(--font-serif);
+        filter: drop-shadow(0 calc(7 * var(--login-unit)) calc(6 * var(--login-unit)) #51512a35);
         transition:
             filter 180ms,
             transform 180ms;
     }
     .login-submit:hover {
-        filter: brightness(1.12) drop-shadow(0 9px 7px #51512a3d);
-        transform: translateY(-1px);
+        filter: brightness(1.12) drop-shadow(0 calc(9 * var(--login-unit)) calc(7 * var(--login-unit)) #51512a3d);
+        transform: translateY(calc(-1 * var(--login-unit)));
     }
     .login-submit:active {
-        transform: translateY(1px);
+        transform: translateY(calc(1 * var(--login-unit)));
     }
     .login-submit:disabled {
         cursor: wait;
         opacity: 0.65;
     }
     .login-submit svg {
-        width: 34px;
-        height: 26px;
+        grid-column: 3;
+        justify-self: end;
+        width: calc(34 * var(--login-unit));
+        height: calc(26 * var(--login-unit));
         stroke: currentColor;
         stroke-width: 2;
         stroke-linecap: round;
         stroke-linejoin: round;
     }
     .login-submit span {
+        grid-column: 2;
         white-space: nowrap;
     }
     .login-notice {
         color: #7d442a;
-        font-size: 15px;
+        font-size: calc(15 * var(--login-unit));
         line-height: 1.5;
     }
     .login-notice:empty {
@@ -259,13 +248,14 @@
         position: absolute;
         z-index: 0;
         pointer-events: none;
-        bottom: 10px;
+        bottom: calc(10 * var(--login-unit));
         left: 0;
         width: 100%;
-        height: 140px;
+        height: auto;
+        max-height: calc(140 * var(--login-unit));
         object-fit: cover;
         object-position: bottom;
-        border-radius: 0 0 42px 42px;
+        border-radius: 0 0 calc(42 * var(--login-unit)) calc(42 * var(--login-unit));
     }
 }
 
@@ -274,43 +264,39 @@
         padding-block: 38px;
     }
     .login-page .login-panel {
-        width: 590px;
-        min-height: 700px;
-        padding: 44px 56px 112px;
+        width: calc(590 * var(--login-unit));
+        min-height: calc(700 * var(--login-unit));
+        padding: calc(44 * var(--login-unit)) calc(56 * var(--login-unit)) calc(112 * var(--login-unit));
     }
     .login-page .login-intro {
-        margin-top: 28px;
-    }
-    .login-page .login-intro .login-tagline {
-        font-size: 14px;
+        margin-top: calc(28 * var(--login-unit));
     }
     .login-page .login-intro h1 {
-        font-size: 41px;
-    }
-    .login-page .login-intro p {
-        font-size: 19px;
+        font-size: calc(41 * var(--login-unit));
     }
     .login-page .login-form {
-        gap: 20px;
-        margin-top: 24px;
+        gap: calc(20 * var(--login-unit));
+        margin-top: calc(24 * var(--login-unit));
     }
     .login-page .login-field input {
-        height: 58px;
-        font-size: 21px;
+        height: calc(58 * var(--login-unit));
+        font-size: calc(21 * var(--login-unit));
     }
     .login-page .login-password-toggle {
-        top: 7px;
+        top: calc(7 * var(--login-unit));
     }
     .login-page .login-submit {
-        min-height: 70px;
+        min-height: calc(70 * var(--login-unit));
     }
     .login-page .login-footer-art {
-        height: 116px;
+        max-height: calc(116 * var(--login-unit));
     }
 }
 
 @media (max-width: 600px) {
     .login-page {
+        --login-unit: 1px;
+
         padding: 36px 22px;
         background-position: 57% center;
     }
@@ -320,22 +306,14 @@
         border-radius: 28px;
     }
     .login-page .login-panel-frame {
+        --frame-corner: 68px;
+
         inset: -22px -30px;
-        border-image-width: 68px;
     }
     .login-page .login-panel-cloud {
         top: 35px;
         width: 130px;
         opacity: 0.4;
-    }
-    .login-page .auth-brand {
-        gap: 12px;
-    }
-    .login-page .auth-brand-mark {
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-        font-size: 50px;
     }
     .login-page .auth-brand-name {
         font-size: clamp(17px, 4.8vw, 23px);
@@ -343,18 +321,9 @@
     .login-page .login-intro {
         margin-top: 48px;
     }
-    .login-page .login-intro .login-tagline {
-        font-size: 11px;
-        letter-spacing: 1.8px;
-    }
     .login-page .login-intro h1 {
         font-size: clamp(29px, 7.8vw, 40px);
         letter-spacing: -0.6px;
-    }
-    .login-page .login-intro p {
-        margin-top: 12px;
-        font-size: 17px;
-        line-height: 1.55;
     }
     .login-page .login-form {
         gap: 22px;
@@ -380,10 +349,9 @@
         padding-inline: 22px;
         margin-top: 4px;
         font-size: clamp(22px, 6.4vw, 25px);
-        border-image-width: 20px 38px;
     }
     .login-page .login-footer-art {
-        height: 110px;
+        max-height: 110px;
         border-radius: 0 0 28px 28px;
     }
 }

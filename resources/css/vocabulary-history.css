@@ -1,5 +1,4 @@
 .cultivation-home.vocabulary-history-page {
-    --rail: clamp(170px, 11.85vw, 218px);
     --gutter: clamp(28px, 3.9vw, 78px);
     --lesson-gold: #c79b4a;
     --lesson-green: #18552b;
@@ -20,13 +19,11 @@
     h2 {
         font-family: var(--font-serif);
     }
-    .brand > span:not(.brand-rule) {
-        font-family: var(--font-serif);
-    }
-    .nav-item {
-        font-weight: 400;
-        font-size: 22px;
-        min-height: 54px;
+    @media (width > 600px) {
+        .nav-item {
+            font-size: 18px;
+            min-height: 54px;
+        }
     }
     .brand {
         margin-bottom: 17px;
@@ -39,38 +36,6 @@
         height: 30px;
         object-fit: contain;
         flex-shrink: 0;
-    }
-    .lesson-breadcrumb {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        width: fit-content;
-        min-height: 40px;
-        padding: 5px 23px;
-        margin-bottom: 16px;
-        border: 1px solid #c6a464;
-        border-radius: 17px 12px;
-        background: #fffdf6;
-        box-shadow:
-            inset 0 0 0 3px #fffdf4,
-            inset 0 0 0 4px #ebd8ad;
-        font-size: 18px;
-        a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        img {
-            width: 25px;
-            height: 25px;
-            object-fit: contain;
-        }
-        > span[aria-hidden] {
-            color: #71552b;
-        }
     }
     .lesson-banner {
         position: relative;
@@ -87,7 +52,7 @@
             position: absolute;
             inset: -1px;
             border: 0 solid transparent;
-            border-image: url('../../public/cultivation-home/assets/hero-frame.webp') 100 110 / 23px 25px;
+            border-image: url('../../public/cultivation-home/assets/hero-frame.webp') 100 110 / 23px 25.3px;
             pointer-events: none;
         }
     }
@@ -105,7 +70,7 @@
     }
     .lesson-banner-copy p {
         color: var(--lesson-green);
-        font: 700 15px/1.5 var(--font-sans);
+        font: 500 15px/1.5 var(--font-sans);
     }
     .lesson-banner h1 {
         display: flex;
@@ -113,7 +78,7 @@
         gap: 17px;
         color: #0b3520;
         font-size: clamp(48px, 3.65vw, 70px);
-        font-weight: 700;
+        font-weight: 500;
         line-height: 1.15;
         text-shadow: 0 1px 0 #fffced;
         .lesson-cloud {
@@ -158,7 +123,7 @@
         gap: 8px;
         margin-left: -17px;
         color: var(--lesson-green);
-        font: 700 14px/1.5 var(--font-sans);
+        font: 500 14px/1.5 var(--font-sans);
         .lesson-cloud {
             width: 39px;
             height: 22px;
@@ -172,7 +137,7 @@
         align-items: center;
         gap: 10px;
         font-size: 23px;
-        font-weight: 700;
+        font-weight: 500;
     }
     .lesson-progress-ring {
         width: 20px;
@@ -223,7 +188,7 @@
     .lesson-tabs .is-current {
         background: #e6ead8;
         color: var(--lesson-green);
-        font-weight: 700;
+        font-weight: 500;
         box-shadow: 0 3px 0 #2a602e;
     }
     .lesson-tabs-flourish {
@@ -251,7 +216,7 @@
         align-items: center;
         gap: 13px;
         font-size: 34px;
-        font-weight: 700;
+        font-weight: 500;
         line-height: 1.2;
     }
     .lesson-history-button {
@@ -320,11 +285,7 @@
         }
     }
     @media (max-width: 850px) {
-        --rail: 145px;
         --gutter: 20px;
-        .nav-item {
-            font-size: 18px;
-        }
         .lesson-tabs-flourish {
             display: none;
         }
@@ -366,27 +327,20 @@
             width: 42px;
         }
     }
+    @media (600px < width <= 850px) {
+        .nav-item {
+            font-size: 16px;
+        }
+    }
     @media (max-width: 600px) {
-        --rail: 0px;
         --gutter: 16px;
         .main {
             padding-top: 16px;
-            padding-bottom: 106px;
+            padding-bottom: 37px;
             padding-right: var(--gutter);
         }
         .mobile-preview {
             display: none;
-        }
-        .lesson-breadcrumb {
-            min-height: 39px;
-            gap: 10px;
-            padding: 5px 15px;
-            font-size: 16px;
-            margin-bottom: 15px;
-        }
-        .lesson-breadcrumb img {
-            width: 21px;
-            height: 21px;
         }
         .lesson-banner {
             height: 151px;

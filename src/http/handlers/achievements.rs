@@ -1,3 +1,4 @@
+use laravel::head::{self, Head};
 use laravel::inertia::{self, Page, props};
 
 pub async fn index() -> Page {
@@ -6,5 +7,6 @@ pub async fn index() -> Page {
         .expect("valid activity timezone")
         .date()
         .to_string();
+    head::merge(Head::new().title("Thành tích"));
     inertia::render("Achievements/Index", props! { today })
 }
