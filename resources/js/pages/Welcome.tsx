@@ -15,7 +15,7 @@ export default function Welcome({
     progression: ProgressionSummary | null;
 }) {
     return (
-        <AppLayout>
+        <AppLayout className="home-page">
             <Head>
                 <meta name="theme-color" content="#153e34" />
                 <meta name="color-scheme" content="light" />

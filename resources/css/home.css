@@ -950,6 +950,213 @@
             gap: 12px;
         }
     }
+    @media (width > 900px) {
+        --rail: 193px;
+
+        .sidebar {
+            padding: 13px 6px;
+        }
+        .brand {
+            margin-bottom: 18px;
+        }
+        .brand-emblem {
+            width: 80px;
+            height: 50px;
+        }
+        .brand > span:not(.brand-rule) {
+            font-size: 1.1875rem;
+        }
+        .brand-rule {
+            width: 52px;
+            margin-top: 5px;
+        }
+        .main-nav {
+            gap: 8px;
+        }
+        .nav-item {
+            justify-content: flex-start;
+            gap: 8px;
+            min-height: 37px;
+            padding: 5px 4px 5px 32px;
+            font-size: 1rem;
+        }
+        .nav-item img {
+            width: 19px;
+            height: 19px;
+        }
+        .nav-item::before {
+            border-image-width: 0 32px;
+            padding-inline: 8px;
+        }
+
+        &.home-page {
+            --gutter: clamp(16px, 1.65vw, 24px);
+            --hero-height: clamp(164px, 13vw, 208px);
+            --home-section-gap: clamp(12px, 1.2vw, 18px);
+
+            .main {
+                padding-top: 12px;
+            }
+            .skills {
+                padding-top: var(--home-section-gap);
+            }
+            .hero-landscape {
+                border-radius: 16px;
+            }
+            .hero-frame {
+                border-image-width: 22px;
+            }
+            .hero-character {
+                width: min(42%, 35rem);
+                height: calc(100% + 38px);
+                border-bottom-right-radius: 14px;
+            }
+            .hero-copy {
+                width: 72%;
+                padding: clamp(18px, 1.5vw, 25px) clamp(24px, 3.6vw, 54px);
+            }
+            .hero h1 {
+                font-size: clamp(1.75rem, 2.45vw, 2.375rem);
+            }
+            .hero-button {
+                min-height: 35px;
+                min-width: 0;
+                margin-top: 13px;
+                padding: 5px 23px;
+                gap: 14px;
+                font-size: 1rem;
+            }
+            .jade-button::before {
+                border-image-width: 0 30px;
+            }
+            .jade-button .arrow {
+                width: 16px;
+                height: 8px;
+            }
+            .progression .panel-background {
+                border-image-width: 20px;
+            }
+            .skill-card .panel-background {
+                border-image-width: 64px 96px 44px 20px;
+            }
+            .progression {
+                --progression-gap: clamp(18px, 2.8vw, 46px);
+
+                grid-template-columns: 38% minmax(0, 1fr);
+                gap: var(--progression-gap);
+                min-height: clamp(92px, 7vw, 112px);
+                margin-top: var(--home-section-gap);
+                padding: 9px 4.1% 9px 3%;
+            }
+            .realm {
+                gap: 12px;
+            }
+            .realm-emblem {
+                width: clamp(56px, 6vw, 95px);
+                height: auto;
+            }
+            .realm-copy {
+                margin-inline-start: 0;
+            }
+            .realm-copy > p {
+                font-size: 0.875rem;
+            }
+            .realm h2 {
+                gap: 8px;
+                font-size: clamp(1.25rem, 1.85vw, 1.75rem);
+                white-space: normal;
+            }
+            .realm h2 img {
+                width: clamp(20px, 3vw, 42px);
+                height: 18px;
+            }
+            .experience::before {
+                left: calc(var(--progression-gap) / -2);
+            }
+            .experience-top {
+                margin-bottom: 7px;
+            }
+            .experience-top h3 {
+                font-size: 1.1875rem;
+            }
+            .experience-track {
+                height: 14px;
+            }
+            .experience-top > span,
+            .experience-bottom {
+                font-size: 0.875rem;
+            }
+            .experience-bottom {
+                margin-top: 7px;
+            }
+            .section-title {
+                gap: 7px;
+                margin-bottom: var(--home-section-gap);
+            }
+            .section-title h2 {
+                font-size: clamp(1.375rem, 1.7vw, 1.625rem);
+            }
+            .section-title > img:first-child {
+                width: 29px;
+                height: 17px;
+            }
+            .section-title .title-flourish {
+                width: 55px;
+                height: 16px;
+            }
+            .skill-grid {
+                gap: clamp(10px, 1vw, 14px);
+            }
+            .skill-card {
+                min-height: clamp(158px, 12vw, 194px);
+                padding: clamp(12px, 1.15vw, 19px) 10px 42px;
+            }
+            .skill-art {
+                top: 8px;
+                left: 6px;
+                width: 37%;
+                height: calc(100% - 48px);
+            }
+            .skill-copy {
+                margin-left: 39%;
+            }
+            .skill-copy h3 {
+                font-size: clamp(1.125rem, 1.55vw, 1.5rem);
+                white-space: normal;
+            }
+            .skill-copy .english {
+                font-size: clamp(0.8125rem, 1.05vw, 1rem);
+                white-space: normal;
+            }
+            .badges {
+                gap: 5px;
+                margin-top: 7px;
+            }
+            .badges > span {
+                gap: 4px;
+                min-height: 22px;
+                padding: 3px 5px;
+                border-radius: 8px;
+                font-size: 0.75rem;
+                white-space: normal;
+            }
+            .badges img {
+                width: 13px;
+                height: 13px;
+            }
+            .card-button {
+                min-height: 32px;
+                inset: auto 6px 6px;
+                width: auto;
+                padding: 4px 24px;
+                font-size: 0.875rem;
+                text-align: center;
+            }
+            .card-button .arrow {
+                right: 12px;
+            }
+        }
+    }
     @media (max-width: 900px) {
         & {
             --rail: 180px;
