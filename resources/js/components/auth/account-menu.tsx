@@ -52,6 +52,7 @@ export function AccountMenu() {
             </button>
             <div className="account-dropdown" hidden={!open} id={id}>
                 <p>{user.email}</p>
+                <Link href="/tu-tien">Tu tiên</Link>
                 {user.role === 'admin' && <Link href="/admin/users">Quản lý tài khoản</Link>}
                 <Form action="/logout" method="post">
                     {({ processing }) => (

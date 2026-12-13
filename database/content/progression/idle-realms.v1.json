@@ -1,0 +1,150 @@
+{
+  "version": "idle-realms-v1",
+  "layers": ["Tầng 1", "Tầng 2", "Tầng 3", "Tầng 4", "Tầng 5", "Tầng 6", "Tầng 7", "Tầng 8", "Tầng 9"],
+  "stages": ["Sơ Kỳ", "Trung Kỳ", "Hậu Kỳ", "Viên Mãn"],
+  "cumulative_exp": [
+    0, 32, 108, 256, 500, 864, 1372, 2048, 2916, 4000,
+    5324, 6912, 8788, 10976, 13500, 16384, 19652, 23328, 27436, 32000,
+    37044, 42592, 48668, 55296, 62500, 70304, 78732, 87808, 97556, 108000,
+    119164, 131072, 143748, 157216, 171500, 186624, 202612, 219488, 237276, 256000,
+    275684, 296352, 318028, 340736, 364500, 389344, 415292, 442368, 470596, 500000,
+    530604, 562432, 595508, 629856, 665500, 702464, 740772, 780448, 821516, 864000,
+    907924, 953312, 1000188, 1048576, 1098500, 1149984, 1203052, 1257728, 1314036, 1372000,
+    1431644, 1492992, 1556068, 1620896, 1687500, 1755904, 1826132, 1898208, 1972156, 2048000,
+    2125764, 2205472, 2287148, 2370816, 2456500, 2544224, 2634012, 2725888, 2819876, 2916000,
+    3014284, 3114752, 3217428, 3322336, 3429500, 3538944, 3650692, 3764768, 3881196, 4000000,
+    4121204, 4244832, 4370908, 4499456, 4630500, 4764064, 4900172, 5038848, 5180116, 5324000,
+    5470524, 5619712, 5771588, 5926176, 6083500, 6243584, 6406452, 6572128, 6740636, 6912000,
+    7086244, 7263392, 7443468, 7626496, 7812500, 8001504, 8193532
+  ],
+  "realms": [
+    {
+      "id": 1, "key": "mortal", "name": "Phàm Nhân", "group": "Phàm Cảnh", "level_from": 1, "level_to": 1,
+      "icons": null
+    },
+    {
+      "id": 2, "key": "qi_refining", "name": "Luyện Khí", "group": "Phàm Cảnh", "level_from": 2, "level_to": 10,
+      "icons": {"webp80": "/realm-icons/webp-80/qi_refining.webp", "webp256": "/realm-icons/webp-256/qi_refining.webp", "png": "/realm-icons/png-256/qi_refining.png"}
+    },
+    {
+      "id": 3, "key": "foundation_establishment", "name": "Trúc Cơ", "group": "Phàm Cảnh", "level_from": 11, "level_to": 14,
+      "icons": {"webp80": "/realm-icons/webp-80/foundation_establishment.webp", "webp256": "/realm-icons/webp-256/foundation_establishment.webp", "png": "/realm-icons/png-256/foundation_establishment.png"}
+    },
+    {
+      "id": 4, "key": "golden_core", "name": "Kim Đan", "group": "Phàm Cảnh", "level_from": 15, "level_to": 18,
+      "icons": {"webp80": "/realm-icons/webp-80/golden_core.webp", "webp256": "/realm-icons/webp-256/golden_core.webp", "png": "/realm-icons/png-256/golden_core.png"}
+    },
+    {
+      "id": 5, "key": "nascent_soul", "name": "Nguyên Anh", "group": "Phàm Cảnh", "level_from": 19, "level_to": 22,
+      "icons": {"webp80": "/realm-icons/webp-80/nascent_soul.webp", "webp256": "/realm-icons/webp-256/nascent_soul.webp", "png": "/realm-icons/png-256/nascent_soul.png"}
+    },
+    {
+      "id": 6, "key": "spirit_transformation", "name": "Hóa Thần", "group": "Phàm Cảnh", "level_from": 23, "level_to": 26,
+      "icons": {"webp80": "/realm-icons/webp-80/spirit_transformation.webp", "webp256": "/realm-icons/webp-256/spirit_transformation.webp", "png": "/realm-icons/png-256/spirit_transformation.png"}
+    },
+    {
+      "id": 7, "key": "void_refinement", "name": "Luyện Hư", "group": "Phàm Cảnh", "level_from": 27, "level_to": 30,
+      "icons": {"webp80": "/realm-icons/webp-80/void_refinement.webp", "webp256": "/realm-icons/webp-256/void_refinement.webp", "png": "/realm-icons/png-256/void_refinement.png"}
+    },
+    {
+      "id": 8, "key": "body_integration", "name": "Hợp Thể", "group": "Phàm Cảnh", "level_from": 31, "level_to": 34,
+      "icons": {"webp80": "/realm-icons/webp-80/body_integration.webp", "webp256": "/realm-icons/webp-256/body_integration.webp", "png": "/realm-icons/png-256/body_integration.png"}
+    },
+    {
+      "id": 9, "key": "mahayana", "name": "Đại Thừa", "group": "Phàm Cảnh", "level_from": 35, "level_to": 38,
+      "icons": {"webp80": "/realm-icons/webp-80/mahayana.webp", "webp256": "/realm-icons/webp-256/mahayana.webp", "png": "/realm-icons/png-256/mahayana.png"}
+    },
+    {
+      "id": 10, "key": "tribulation_transcendence", "name": "Độ Kiếp", "group": "Phàm Cảnh", "level_from": 39, "level_to": 42,
+      "icons": {"webp80": "/realm-icons/webp-80/tribulation_transcendence.webp", "webp256": "/realm-icons/webp-256/tribulation_transcendence.webp", "png": "/realm-icons/png-256/tribulation_transcendence.png"}
+    },
+    {
+      "id": 11, "key": "human_immortal", "name": "Tán Tiên", "group": "Tiên Cảnh", "level_from": 43, "level_to": 46,
+      "icons": {"webp80": "/realm-icons/webp-80/human_immortal.webp", "webp256": "/realm-icons/webp-256/human_immortal.webp", "png": "/realm-icons/png-256/human_immortal.png"}
+    },
+    {
+      "id": 12, "key": "earth_immortal", "name": "Địa Tiên", "group": "Tiên Cảnh", "level_from": 47, "level_to": 50,
+      "icons": {"webp80": "/realm-icons/webp-80/earth_immortal.webp", "webp256": "/realm-icons/webp-256/earth_immortal.webp", "png": "/realm-icons/png-256/earth_immortal.png"}
+    },
+    {
+      "id": 13, "key": "heaven_immortal", "name": "Thiên Tiên", "group": "Tiên Cảnh", "level_from": 51, "level_to": 54,
+      "icons": {"webp80": "/realm-icons/webp-80/heaven_immortal.webp", "webp256": "/realm-icons/webp-256/heaven_immortal.webp", "png": "/realm-icons/png-256/heaven_immortal.png"}
+    },
+    {
+      "id": 14, "key": "true_immortal", "name": "Chân Tiên", "group": "Tiên Cảnh", "level_from": 55, "level_to": 58,
+      "icons": {"webp80": "/realm-icons/webp-80/true_immortal.webp", "webp256": "/realm-icons/webp-256/true_immortal.webp", "png": "/realm-icons/png-256/true_immortal.png"}
+    },
+    {
+      "id": 15, "key": "mystic_immortal", "name": "Huyền Tiên", "group": "Tiên Cảnh", "level_from": 59, "level_to": 62,
+      "icons": {"webp80": "/realm-icons/webp-80/mystic_immortal.webp", "webp256": "/realm-icons/webp-256/mystic_immortal.webp", "png": "/realm-icons/png-256/mystic_immortal.png"}
+    },
+    {
+      "id": 16, "key": "golden_immortal", "name": "Kim Tiên", "group": "Tiên Cảnh", "level_from": 63, "level_to": 66,
+      "icons": {"webp80": "/realm-icons/webp-80/golden_immortal.webp", "webp256": "/realm-icons/webp-256/golden_immortal.webp", "png": "/realm-icons/png-256/golden_immortal.png"}
+    },
+    {
+      "id": 17, "key": "taiyi_golden_immortal", "name": "Thái Ất Kim Tiên", "group": "Tiên Cảnh", "level_from": 67, "level_to": 70,
+      "icons": {"webp80": "/realm-icons/webp-80/taiyi_golden_immortal.webp", "webp256": "/realm-icons/webp-256/taiyi_golden_immortal.webp", "png": "/realm-icons/png-256/taiyi_golden_immortal.png"}
+    },
+    {
+      "id": 18, "key": "daluo_golden_immortal", "name": "Đại La Kim Tiên", "group": "Tiên Cảnh", "level_from": 71, "level_to": 74,
+      "icons": {"webp80": "/realm-icons/webp-80/daluo_golden_immortal.webp", "webp256": "/realm-icons/webp-256/daluo_golden_immortal.webp", "png": "/realm-icons/png-256/daluo_golden_immortal.png"}
+    },
+    {
+      "id": 19, "key": "xian_venerable", "name": "Tiên Tôn", "group": "Tiên Cảnh", "level_from": 75, "level_to": 78,
+      "icons": {"webp80": "/realm-icons/webp-80/xian_venerable.webp", "webp256": "/realm-icons/webp-256/xian_venerable.webp", "png": "/realm-icons/png-256/xian_venerable.png"}
+    },
+    {
+      "id": 20, "key": "xian_king", "name": "Tiên Vương", "group": "Tiên Cảnh", "level_from": 79, "level_to": 82,
+      "icons": {"webp80": "/realm-icons/webp-80/xian_king.webp", "webp256": "/realm-icons/webp-256/xian_king.webp", "png": "/realm-icons/png-256/xian_king.png"}
+    },
+    {
+      "id": 21, "key": "xian_emperor", "name": "Tiên Đế", "group": "Tiên Cảnh", "level_from": 83, "level_to": 86,
+      "icons": {"webp80": "/realm-icons/webp-80/xian_emperor.webp", "webp256": "/realm-icons/webp-256/xian_emperor.webp", "png": "/realm-icons/png-256/xian_emperor.png"}
+    },
+    {
+      "id": 22, "key": "lower_god", "name": "Hạ Vị Thần", "group": "Thần Cảnh", "level_from": 87, "level_to": 90,
+      "icons": {"webp80": "/realm-icons/webp-80/lower_god.webp", "webp256": "/realm-icons/webp-256/lower_god.webp", "png": "/realm-icons/png-256/lower_god.png"}
+    },
+    {
+      "id": 23, "key": "middle_god", "name": "Trung Vị Thần", "group": "Thần Cảnh", "level_from": 91, "level_to": 94,
+      "icons": {"webp80": "/realm-icons/webp-80/middle_god.webp", "webp256": "/realm-icons/webp-256/middle_god.webp", "png": "/realm-icons/png-256/middle_god.png"}
+    },
+    {
+      "id": 24, "key": "upper_god", "name": "Thượng Vị Thần", "group": "Thần Cảnh", "level_from": 95, "level_to": 98,
+      "icons": {"webp80": "/realm-icons/webp-80/upper_god.webp", "webp256": "/realm-icons/webp-256/upper_god.webp", "png": "/realm-icons/png-256/upper_god.png"}
+    },
+    {
+      "id": 25, "key": "true_god", "name": "Chân Thần", "group": "Thần Cảnh", "level_from": 99, "level_to": 102,
+      "icons": {"webp80": "/realm-icons/webp-80/true_god.webp", "webp256": "/realm-icons/webp-256/true_god.webp", "png": "/realm-icons/png-256/true_god.png"}
+    },
+    {
+      "id": 26, "key": "god_king", "name": "Thần Vương", "group": "Thần Cảnh", "level_from": 103, "level_to": 106,
+      "icons": {"webp80": "/realm-icons/webp-80/god_king.webp", "webp256": "/realm-icons/webp-256/god_king.webp", "png": "/realm-icons/png-256/god_king.png"}
+    },
+    {
+      "id": 27, "key": "god_emperor", "name": "Thần Đế", "group": "Thần Cảnh", "level_from": 107, "level_to": 110,
+      "icons": {"webp80": "/realm-icons/webp-80/god_emperor.webp", "webp256": "/realm-icons/webp-256/god_emperor.webp", "png": "/realm-icons/png-256/god_emperor.png"}
+    },
+    {
+      "id": 28, "key": "dao_ancestor", "name": "Đạo Tổ", "group": "Thần Cảnh", "level_from": 111, "level_to": 114,
+      "icons": {"webp80": "/realm-icons/webp-80/dao_ancestor.webp", "webp256": "/realm-icons/webp-256/dao_ancestor.webp", "png": "/realm-icons/png-256/dao_ancestor.png"}
+    },
+    {
+      "id": 29, "key": "void_true_god", "name": "Hư Không Chân Thần", "group": "Hỗn Độn Cảnh", "level_from": 115, "level_to": 118,
+      "icons": {"webp80": "/realm-icons/webp-80/void_true_god.webp", "webp256": "/realm-icons/webp-256/void_true_god.webp", "png": "/realm-icons/png-256/void_true_god.png"}
+    },
+    {
+      "id": 30, "key": "eternal_true_god", "name": "Vĩnh Hằng Chân Thần", "group": "Hỗn Độn Cảnh", "level_from": 119, "level_to": 122,
+      "icons": {"webp80": "/realm-icons/webp-80/eternal_true_god.webp", "webp256": "/realm-icons/webp-256/eternal_true_god.webp", "png": "/realm-icons/png-256/eternal_true_god.png"}
+    },
+    {
+      "id": 31, "key": "chaos_sovereign", "name": "Hỗn Độn Chúa Tể", "group": "Hỗn Độn Cảnh", "level_from": 123, "level_to": 126,
+      "icons": {"webp80": "/realm-icons/webp-80/chaos_sovereign.webp", "webp256": "/realm-icons/webp-256/chaos_sovereign.webp", "png": "/realm-icons/png-256/chaos_sovereign.png"}
+    },
+    {
+      "id": 32, "key": "hunyuan_controller", "name": "Hồng Mông Chưởng Khống Giả", "group": "Hồng Mông Cảnh", "level_from": 127, "level_to": 127,
+      "icons": {"webp80": "/realm-icons/webp-80/hunyuan_controller.webp", "webp256": "/realm-icons/webp-256/hunyuan_controller.webp", "png": "/realm-icons/png-256/hunyuan_controller.png"}
+    }
+  ]
+}

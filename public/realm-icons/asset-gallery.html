@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="vi">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>English Space · 32 cảnh giới</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        html {
+            color-scheme: dark;
+            background: #090d15;
+            color: #eeeae1;
+            font:
+                16px/1.55 'Segoe UI',
+                sans-serif;
+        }
+        body {
+            margin: 0 auto;
+            padding: 28px max(4vw, 16px) 56px;
+            max-width: 1520px;
+        }
+        h1,
+        h2,
+        h3 {
+            font:
+                normal 34px/1.16 'Times New Roman',
+                serif;
+            margin: 0.25em 0;
+            color: #ffedce;
+        }
+        h1 {
+            font-size: clamp(34px, 4.2vw, 62px);
+        }
+        h3 {
+            font-size: 26px;
+        }
+        p {
+            margin: 0.65em auto;
+            color: #c6cfdf;
+        }
+        small {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #dab983;
+            text-transform: uppercase;
+        }
+        header,
+        nav,
+        footer,
+        .switch {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        header {
+            border-bottom: 1px solid #323440;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+        }
+        button,
+        a {
+            font: inherit;
+            color: inherit;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            padding: 6px 11px;
+            font-size: 14px;
+        }
+        nav {
+            justify-content: flex-start;
+            gap: 5px;
+        }
+        nav button {
+            color: #b1bfd1;
+        }
+        button[aria-pressed='true'],
+        a:hover,
+        button:hover {
+            background: #272421;
+            border-color: #876a40;
+            color: #ffde9e;
+        }
+        main {
+            display: grid;
+            grid-template-columns: minmax(280px, 360px) 1fr;
+            gap: clamp(22px, 4vw, 58px);
+            margin-top: 26px;
+            align-items: start;
+        }
+        aside {
+            position: sticky;
+            top: 22px;
+            text-align: center;
+            padding: 14px 18px 22px;
+            border: 1px solid #373745;
+            border-radius: 14px;
+            background: radial-gradient(ellipse at 50% 22%, #202c44, #111723 60%, #0f141e);
+        }
+        #stage {
+            margin: 8px auto 18px;
+            display: grid;
+            place-items: center;
+            min-height: 256px;
+            border-radius: 10px;
+        }
+        #stage img {
+            max-width: 100%;
+            height: auto;
+        }
+        #stage.pale {
+            background: #e3e5eb;
+            color: #151925;
+        }
+        #stage.grid {
+            background: repeating-conic-gradient(#434853 0 25%, #292d37 0 50%) 0/20px 20px;
+        }
+        #stage:empty:after {
+            content: 'Chưa có linh khí';
+            opacity: 0.75;
+            font-style: italic;
+        }
+        aside p {
+            min-height: 76px;
+        }
+        aside a,
+        .switch button,
+        footer button {
+            border: 1px solid #43495b;
+            color: #ebce99;
+        }
+        #files {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        #files a {
+            font-size: 13px;
+            padding: 6px 8px;
+        }
+        section {
+            margin-bottom: 33px;
+        }
+        .icons {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
+            gap: 9px;
+        }
+        section h3 {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 0 0 15px;
+        }
+        h3:after {
+            content: '';
+            height: 1px;
+            background: #2d3444;
+            flex: 1;
+        }
+        .icons button {
+            padding: 10px 5px 14px;
+            border-radius: 10px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            background-color: #101622;
+            border-color: #1c2532;
+        }
+        .icons button:hover,
+        .icons [aria-pressed='true'] {
+            background: #1e2025;
+            border-color: #a18958;
+        }
+        .icons button small {
+            display: block;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #94a1b6;
+        }
+        .icons button span {
+            display: block;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            color: #8e98aa;
+        }
+        .icons img {
+            object-fit: contain;
+            display: block;
+            width: 80px;
+            height: 80px;
+        }
+        .tiny .icons span,
+        .tiny .icons img {
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+        }
+        .tiny .icons {
+            grid-template-columns: repeat(auto-fill, minmax(111px, 1fr));
+        }
+        footer {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #303748;
+        }
+        footer button {
+            font-size: 18px;
+            padding: 3px 14px;
+        }
+        @media (max-width: 760px) {
+            main {
+                display: block;
+            }
+            aside {
+                position: relative;
+                top: 0;
+                margin: 0 auto 28px;
+            }
+            aside p {
+                min-height: 0;
+            }
+            #stage {
+                min-height: 210px;
+            }
+            #stage img {
+                width: 210px;
+            }
+            .icons {
+                grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+            }
+            h1 {
+                font-size: 39px;
+            }
+            .switch {
+                gap: 6px;
+            }
+            .switch button {
+                padding: 5px 9px;
+            }
+        }
+    </style>
+    <header>
+        <div>
+            <small>English Space &nbsp; / &nbsp; Tu luyện</small>
+            <h1>32 cảnh giới</h1>
+        </div>
+        <div class="switch">
+            <button id="size">Xem ở 40 px</button><button id="still"></button><button id="tone">Nền tối</button>
+        </div>
+    </header>
+    <nav id="filters" aria-label="Nhóm cảnh giới"></nav>
+    <main>
+        <aside id="detail">
+            <div id="stage"></div>
+            <div aria-live="polite">
+                <small id="tag"></small>
+                <h2 id="title"></h2>
+                <p id="text"></p>
+            </div>
+            <div id="files"></div>
+            <footer>
+                <button aria-label="Cảnh giới trước" id="prev">←</button><small id="index"></small
+                ><button aria-label="Cảnh giới sau" id="next">→</button>
+            </footer>
+        </aside>
+        <div id="list"></div>
+    </main>
+    <script>
+        const data = [
+            {
+                id: 1,
+                name: 'Phàm Nhân',
+                group: 'Phàm Cảnh',
+                description: 'Chưa có linh khí. Để trống cả vị trí khung, chỉ hiện tên ở bảng đối chiếu này.',
+                webp256: null,
+                webp80: null,
+                png: null,
+                key: 'mortal',
+            },
+            {
+                id: 2,
+                name: 'Luyện Khí',
+                group: 'Phàm Cảnh',
+                description: 'Sương bạc trôi rời rạc, đôi lúc cuộn vào giữa rồi lại tản ra.',
+                webp256: 'webp-256/qi_refining.webp',
+                webp80: 'webp-80/qi_refining.webp',
+                png: 'png-256/qi_refining.png',
+                key: 'qi_refining',
+            },
+            {
+                id: 3,
+                name: 'Trúc Cơ',
+                group: 'Phàm Cảnh',
+                description: 'Sương tụ thành đài sen. Lần đầu tiên một ngọn lửa nhỏ có thể cháy mãi.',
+                webp256: 'webp-256/foundation_establishment.webp',
+                webp80: 'webp-80/foundation_establishment.webp',
+                png: 'png-256/foundation_establishment.png',
+                key: 'foundation_establishment',
+            },
+            {
+                id: 4,
+                name: 'Kim Đan',
+                group: 'Phàm Cảnh',
+                description: 'Lửa cuộn tròn và nén lại, thành một mặt trời vàng.',
+                webp256: 'webp-256/golden_core.webp',
+                webp80: 'webp-80/golden_core.webp',
+                png: 'png-256/golden_core.png',
+                key: 'golden_core',
+            },
+            {
+                id: 5,
+                name: 'Nguyên Anh',
+                group: 'Phàm Cảnh',
+                description: 'Trong vầng sáng hiện ra một người ngồi thiền. Mặt trời thu nhỏ ở đan điền.',
+                webp256: 'webp-256/nascent_soul.webp',
+                webp80: 'webp-80/nascent_soul.webp',
+                png: 'png-256/nascent_soul.png',
+                key: 'nascent_soul',
+            },
+            {
+                id: 6,
+                name: 'Hóa Thần',
+                group: 'Phàm Cảnh',
+                description: 'Một bóng người lớn hơn vươn lên từ cơ thể đang ngồi. Thần thức đã bước ra ngoài.',
+                webp256: 'webp-256/spirit_transformation.webp',
+                webp80: 'webp-80/spirit_transformation.webp',
+                png: 'png-256/spirit_transformation.png',
+                key: 'spirit_transformation',
+            },
+            {
+                id: 7,
+                name: 'Luyện Hư',
+                group: 'Phàm Cảnh',
+                description: 'Hai bóng người tan đi, để lại khoảng trời sao hình người. Kim Đan vẫn sáng.',
+                webp256: 'webp-256/void_refinement.webp',
+                webp80: 'webp-80/void_refinement.webp',
+                png: 'png-256/void_refinement.png',
+                key: 'void_refinement',
+            },
+            {
+                id: 8,
+                name: 'Hợp Thể',
+                group: 'Phàm Cảnh',
+                description: 'Người và trời sao nhập làm một. Pháp thân đứng dậy, dang hai tay.',
+                webp256: 'webp-256/body_integration.webp',
+                webp80: 'webp-80/body_integration.webp',
+                png: 'png-256/body_integration.png',
+                key: 'body_integration',
+            },
+            {
+                id: 9,
+                name: 'Đại Thừa',
+                group: 'Phàm Cảnh',
+                description: 'Đường viền thân người mở rộng thành một bầu trời tròn khép kín, ôm lấy mặt trời.',
+                webp256: 'webp-256/mahayana.webp',
+                webp80: 'webp-80/mahayana.webp',
+                png: 'png-256/mahayana.png',
+                key: 'mahayana',
+            },
+            {
+                id: 10,
+                name: 'Độ Kiếp',
+                group: 'Phàm Cảnh',
+                description: 'Một tia sét đánh vỡ vỏ trời. Mặt trời vẫn nguyên vẹn giữa những mảnh vỡ.',
+                webp256: 'webp-256/tribulation_transcendence.webp',
+                webp80: 'webp-80/tribulation_transcendence.webp',
+                png: 'png-256/tribulation_transcendence.png',
+                key: 'tribulation_transcendence',
+            },
+            {
+                id: 11,
+                name: 'Tán Tiên',
+                group: 'Tiên Cảnh',
+                description: 'Những mảnh vỡ tản thành bụi và đá, cuốn thành một vòng quanh mặt trời.',
+                webp256: 'webp-256/human_immortal.webp',
+                webp80: 'webp-80/human_immortal.webp',
+                png: 'png-256/human_immortal.png',
+                key: 'human_immortal',
+            },
+            {
+                id: 12,
+                name: 'Địa Tiên',
+                group: 'Tiên Cảnh',
+                description: 'Đá vụn hút lấy nhau, kết thành một miền đất trơ trọi giữa khoảng không.',
+                webp256: 'webp-256/earth_immortal.webp',
+                webp80: 'webp-80/earth_immortal.webp',
+                png: 'png-256/earth_immortal.png',
+                key: 'earth_immortal',
+            },
+            {
+                id: 13,
+                name: 'Thiên Tiên',
+                group: 'Tiên Cảnh',
+                description: 'Một vòm trời xanh bọc lấy miền đất. Mây bắt đầu tụ lại.',
+                webp256: 'webp-256/heaven_immortal.webp',
+                webp80: 'webp-80/heaven_immortal.webp',
+                png: 'png-256/heaven_immortal.png',
+                key: 'heaven_immortal',
+            },
+            {
+                id: 14,
+                name: 'Chân Tiên',
+                group: 'Tiên Cảnh',
+                description: 'Từ mây đổ xuống trận mưa đầu tiên. Dòng thác nối đỉnh núi với mặt hồ.',
+                webp256: 'webp-256/true_immortal.webp',
+                webp80: 'webp-80/true_immortal.webp',
+                png: 'png-256/true_immortal.png',
+                key: 'true_immortal',
+            },
+            {
+                id: 15,
+                name: 'Huyền Tiên',
+                group: 'Tiên Cảnh',
+                description: 'Bên hồ nhú lên hai lá mầm. Thế giới đã tự sinh ra sự sống.',
+                webp256: 'webp-256/mystic_immortal.webp',
+                webp80: 'webp-80/mystic_immortal.webp',
+                png: 'png-256/mystic_immortal.png',
+                key: 'mystic_immortal',
+            },
+            {
+                id: 16,
+                name: 'Kim Tiên',
+                group: 'Tiên Cảnh',
+                description: 'Mầm nhỏ lớn thành cây vàng, rễ ôm lấy cả vùng đất đã sinh ra nó.',
+                webp256: 'webp-256/golden_immortal.webp',
+                webp80: 'webp-80/golden_immortal.webp',
+                png: 'png-256/golden_immortal.png',
+                key: 'golden_immortal',
+            },
+            {
+                id: 17,
+                name: 'Thái Ất Kim Tiên',
+                group: 'Tiên Cảnh',
+                description: 'Trên ba nhánh cây nở ba đóa sen, cùng dáng với đài sen Trúc Cơ.',
+                webp256: 'webp-256/taiyi_golden_immortal.webp',
+                webp80: 'webp-80/taiyi_golden_immortal.webp',
+                png: 'png-256/taiyi_golden_immortal.png',
+                key: 'taiyi_golden_immortal',
+            },
+            {
+                id: 18,
+                name: 'Đại La Kim Tiên',
+                group: 'Tiên Cảnh',
+                description: 'Ba đóa sen kết thành ba quả trong suốt. Trong mỗi quả lại có một bầu trời và mặt đất.',
+                webp256: 'webp-256/daluo_golden_immortal.webp',
+                webp80: 'webp-80/daluo_golden_immortal.webp',
+                png: 'png-256/daluo_golden_immortal.png',
+                key: 'daluo_golden_immortal',
+            },
+            {
+                id: 19,
+                name: 'Tiên Tôn',
+                group: 'Tiên Cảnh',
+                description:
+                    'Nhìn vào một quả, ta gặp một người đang ngồi luyện Kim Đan dưới gốc cây. Giống hệt ta ngày trước.',
+                webp256: 'webp-256/xian_venerable.webp',
+                webp80: 'webp-80/xian_venerable.webp',
+                png: 'png-256/xian_venerable.png',
+                key: 'xian_venerable',
+            },
+            {
+                id: 20,
+                name: 'Tiên Vương',
+                group: 'Tiên Cảnh',
+                description: 'Một người truyền đạo cho nhiều người. Dưới tán cây sáng lên cả một thành tiên.',
+                webp256: 'webp-256/xian_king.webp',
+                webp80: 'webp-80/xian_king.webp',
+                png: 'png-256/xian_king.png',
+                key: 'xian_king',
+            },
+            {
+                id: 21,
+                name: 'Tiên Đế',
+                group: 'Tiên Cảnh',
+                description: 'Góc nhìn lùi xa. Cả bầu trời, tán cây và thành tiên cùng nằm gọn trong một bàn tay.',
+                webp256: 'webp-256/xian_emperor.webp',
+                webp80: 'webp-80/xian_emperor.webp',
+                png: 'png-256/xian_emperor.png',
+                key: 'xian_emperor',
+            },
+            {
+                id: 22,
+                name: 'Hạ Vị Thần',
+                group: 'Thần Cảnh',
+                description: 'Bàn tay mở ra. Thế giới vừa rồi là một hành tinh nhỏ quay quanh mặt trời Kim Đan.',
+                webp256: 'webp-256/lower_god.webp',
+                webp80: 'webp-80/lower_god.webp',
+                png: 'png-256/lower_god.png',
+                key: 'lower_god',
+            },
+            {
+                id: 23,
+                name: 'Trung Vị Thần',
+                group: 'Thần Cảnh',
+                description: 'Thêm những hành tinh với các quỹ đạo riêng. Một hệ sao hoàn chỉnh hiện ra.',
+                webp256: 'webp-256/middle_god.webp',
+                webp80: 'webp-80/middle_god.webp',
+                png: 'png-256/middle_god.png',
+                key: 'middle_god',
+            },
+            {
+                id: 24,
+                name: 'Thượng Vị Thần',
+                group: 'Thần Cảnh',
+                description: 'Lùi xa hơn, cả hệ sao thu còn một chấm. Quanh nó là những mặt trời khác.',
+                webp256: 'webp-256/upper_god.webp',
+                webp80: 'webp-80/upper_god.webp',
+                png: 'png-256/upper_god.png',
+                key: 'upper_god',
+            },
+            {
+                id: 25,
+                name: 'Chân Thần',
+                group: 'Thần Cảnh',
+                description: 'Hàng tỉ điểm sáng cùng vẽ thành hai cánh tay xoắn của một thiên hà.',
+                webp256: 'webp-256/true_god.webp',
+                webp80: 'webp-80/true_god.webp',
+                png: 'png-256/true_god.png',
+                key: 'true_god',
+            },
+            {
+                id: 26,
+                name: 'Thần Vương',
+                group: 'Thần Cảnh',
+                description: 'Thiên hà ấy chỉ là một trong ba vòng xoáy đang cùng trôi giữa khoảng không.',
+                webp256: 'webp-256/god_king.webp',
+                webp80: 'webp-80/god_king.webp',
+                png: 'png-256/god_king.png',
+                key: 'god_king',
+            },
+            {
+                id: 27,
+                name: 'Thần Đế',
+                group: 'Thần Cảnh',
+                description: 'Mỗi cụm thiên hà hóa thành một nút sáng. Những sợi sáng nối chúng lại thành mạng.',
+                webp256: 'webp-256/god_emperor.webp',
+                webp80: 'webp-80/god_emperor.webp',
+                png: 'png-256/god_emperor.png',
+                key: 'god_emperor',
+            },
+            {
+                id: 28,
+                name: 'Đạo Tổ',
+                group: 'Thần Cảnh',
+                description:
+                    'Các sợi sáng hiện thành kinh mạch của người ngồi thiền năm xưa. Nơi từng có Kim Đan giờ là một điểm đen.',
+                webp256: 'webp-256/dao_ancestor.webp',
+                webp80: 'webp-80/dao_ancestor.webp',
+                png: 'png-256/dao_ancestor.png',
+                key: 'dao_ancestor',
+            },
+            {
+                id: 29,
+                name: 'Hư Không Chân Thần',
+                group: 'Hỗn Độn Cảnh',
+                description: 'Nhìn sâu vào đan điền. Điểm đen mở thành hố đen, kéo ánh sáng thành một vành cong.',
+                webp256: 'webp-256/void_true_god.webp',
+                webp80: 'webp-80/void_true_god.webp',
+                png: 'png-256/void_true_god.png',
+                key: 'void_true_god',
+            },
+            {
+                id: 30,
+                name: 'Vĩnh Hằng Chân Thần',
+                group: 'Hỗn Độn Cảnh',
+                description: 'Vành sáng vặn mình thành dấu vô cực. Một đốm sáng đi mãi qua hai nửa của vòng lặp.',
+                webp256: 'webp-256/eternal_true_god.webp',
+                webp80: 'webp-80/eternal_true_god.webp',
+                png: 'png-256/eternal_true_god.png',
+                key: 'eternal_true_god',
+            },
+            {
+                id: 31,
+                name: 'Hỗn Độn Chúa Tể',
+                group: 'Hỗn Độn Cảnh',
+                description: 'Hai nửa bung ra thành hai thiên hà đỏ và lam. Chúng va vào nhau, sinh ra một hạt sáng.',
+                webp256: 'webp-256/chaos_sovereign.webp',
+                webp80: 'webp-80/chaos_sovereign.webp',
+                png: 'png-256/chaos_sovereign.png',
+                key: 'chaos_sovereign',
+            },
+            {
+                id: 32,
+                name: 'Hồng Mông Chưởng Khống Giả',
+                group: 'Hồng Mông Cảnh',
+                description:
+                    'Tất cả lắng xuống. Hạt sáng thở ra một làn sương bạc giống hệt Luyện Khí. Lần này, chính bạn là người tạo ra nó.',
+                webp256: 'webp-256/hunyuan_controller.webp',
+                webp80: 'webp-80/hunyuan_controller.webp',
+                png: 'png-256/hunyuan_controller.png',
+                key: 'hunyuan_controller',
+            },
+        ];
+        const groups = [...new Set(data.map((x) => x.group))],
+            el = (id) => document.getElementById(id);
+        let current = 2,
+            paused = matchMedia('(prefers-reduced-motion: reduce)').matches,
+            filter = '',
+            theme = 0,
+            compact = false;
+        const number = (x) => String(x).padStart(2, '0');
+        function select(n, scroll = false) {
+            current = n;
+            let e = data[n - 1];
+            el('stage').innerHTML =
+                n === 1
+                    ? ''
+                    : '<img width="256" height="256" alt="' + e.name + '" src="' + (paused ? e.png : e.webp256) + '">';
+            el('tag').textContent = e.group + ' · ' + number(n);
+            el('title').textContent = e.name;
+            el('text').textContent = e.description;
+            el('files').innerHTML =
+                n === 1
+                    ? ''
+                    : [
+                          [e.webp256, 'WebP 256'],
+                          [e.webp80, 'WebP 80'],
+                          [e.png, 'PNG 256'],
+                      ]
+                          .map(([url, label]) => '<a download href="' + url + '">↓ ' + label + '</a>')
+                          .join('');
+            el('index').textContent = number(n) + ' / 32';
+            for (const b of document.querySelectorAll('[data-id]')) b.setAttribute('aria-pressed', +b.dataset.id === n);
+            if (scroll && innerWidth <= 760) el('detail').scrollIntoView({ block: 'start' });
+        }
+        function paint() {
+            el('still').textContent = paused ? 'Xem ảnh động' : 'Xem ảnh tĩnh';
+            el('list').innerHTML = groups
+                .filter((g) => !filter || filter === g)
+                .map(
+                    (g) =>
+                        '<section><h3>' +
+                        g +
+                        '</h3><div class="icons">' +
+                        data
+                            .filter((e) => e.group === g)
+                            .map(
+                                (e) =>
+                                    '<button data-id="' +
+                                    e.id +
+                                    '"><small>' +
+                                    number(e.id) +
+                                    '</small><span>' +
+                                    (e.id === 1
+                                        ? ''
+                                        : '<img loading="lazy" alt="" src="' + (paused ? e.png : e.webp80) + '">') +
+                                    '</span>' +
+                                    e.name +
+                                    '</button>',
+                            )
+                            .join('') +
+                        '</div></section>',
+                )
+                .join('');
+            for (const b of el('list').querySelectorAll('button')) b.onclick = () => select(+b.dataset.id, true);
+            for (const b of el('filters').children) b.setAttribute('aria-pressed', b.value === filter);
+            select(current);
+        }
+        for (const g of ['', ...groups]) {
+            const b = document.createElement('button');
+            b.textContent = g || 'Tất cả';
+            b.value = g;
+            b.onclick = () => {
+                filter = g;
+                if (g && data[current - 1].group !== g) current = data.find((x) => x.group === g).id;
+                paint();
+            };
+            el('filters').append(b);
+        }
+        function advance(step) {
+            const items = data.filter((x) => !filter || x.group === filter);
+            select(items[(items.findIndex((x) => x.id === current) + step + items.length) % items.length].id);
+        }
+        el('prev').onclick = () => advance(-1);
+        el('next').onclick = () => advance(1);
+        window.onkeydown = (e) => {
+            if (e.key === 'ArrowRight') advance(1);
+            if (e.key === 'ArrowLeft') advance(-1);
+        };
+        el('still').onclick = () => {
+            paused = !paused;
+            paint();
+        };
+        el('tone').onclick = () => {
+            theme = (theme + 1) % 3;
+            el('stage').className = ['', 'pale', 'grid'][theme];
+            el('tone').textContent = ['Nền tối', 'Nền sáng', 'Nền ô vuông'][theme];
+        };
+        el('size').onclick = () => {
+            compact = !compact;
+            document.body.classList.toggle('tiny', compact);
+            el('size').textContent = compact ? 'Xem ở 80 px' : 'Xem ở 40 px';
+        };
+        paint();
+    </script>
+</html>

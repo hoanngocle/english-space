@@ -1,0 +1,226 @@
+.idle-inventory {
+    .inventory-sheet {
+        max-width: 1120px;
+        min-width: 0;
+        margin-inline: auto;
+        color: #173e35;
+        overflow-wrap: anywhere;
+    }
+    .inventory-profile,
+    .inventory-line,
+    .inventory-stats,
+    .bag-tabs,
+    .inventory-line nav,
+    .bag-feedback {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .inventory-profile {
+        padding: clamp(16px, 3vw, 30px);
+        background:
+            linear-gradient(90deg, #faf3dded 30%, #faf3dde0),
+            url('/cultivation-home/assets/hero-landscape.webp') center/cover;
+        gap: 18px;
+    }
+    .inventory-profile img {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: 50% 12%;
+        background: #326857;
+        border: 2px solid #c3a365;
+    }
+    .inventory-profile h1 {
+        font-size: clamp(24px, 3vw, 34px);
+        margin: 2px 0;
+    }
+    .inventory-profile p {
+        margin: 0;
+    }
+    .inventory-balance {
+        margin-left: auto;
+        display: grid;
+        gap: 6px;
+    }
+    .inventory-balance strong {
+        font-size: 1.15rem;
+        color: #80470d;
+    }
+    .inventory-line {
+        justify-content: space-between;
+    }
+    .inventory-sheet > .inventory-line {
+        margin: 18px 0;
+    }
+    .inventory-stats {
+        gap: clamp(10px, 2vw, 26px);
+        font-size: 0.94rem;
+    }
+    .inventory-stats b {
+        margin-left: 4px;
+    }
+    .inventory-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(242px, 30%);
+        gap: 16px;
+        align-items: start;
+    }
+    .inventory-pack,
+    .inventory-tools section,
+    .bag-warning {
+        padding: clamp(14px, 2vw, 22px);
+        border: 1px solid #cebd8d;
+        border-radius: 12px;
+        background: #fffbedf7;
+        min-width: 0;
+    }
+    .inventory-tools {
+        display: grid;
+        gap: 14px;
+        min-width: 0;
+    }
+    .inventory-sheet h2 {
+        font-size: 1.18rem;
+        margin: 0;
+    }
+    .inventory-sheet h2 small {
+        margin-left: 8px;
+        font-weight: 400;
+        font-size: 0.88rem;
+    }
+    .inventory-sheet progress {
+        display: block;
+        accent-color: #286a54;
+        height: 9px;
+        width: 100%;
+        margin: 10px 0 18px;
+    }
+    .inventory-sheet :is(button, select),
+    .inventory-line a {
+        border: 1px solid #b1bfaa;
+        border-radius: 7px;
+        color: inherit;
+        background: #fffcf3;
+        padding: 8px 12px;
+        font: inherit;
+        font-size: 0.91rem;
+        text-decoration: none;
+        cursor: pointer;
+        min-width: 0;
+    }
+    .inventory-sheet :is(button, a, select):focus-visible {
+        outline: 3px solid #378d70;
+        outline-offset: 2px;
+    }
+    .inventory-sheet button:disabled {
+        opacity: 0.55;
+        cursor: default;
+    }
+    .inventory-line a:hover,
+    .inventory-sheet button:enabled:hover {
+        border-color: #236652;
+        background: #edeedb;
+    }
+    .inventory-sheet .bag-primary,
+    .bag-tabs [aria-pressed='true'] {
+        background: #195b47;
+        color: #fffae7;
+        border-color: #195b47;
+    }
+    .inventory-sheet .bag-primary:enabled:hover,
+    .bag-tabs button[aria-pressed='true']:enabled:hover {
+        background: #26735d;
+    }
+    .inventory-tools :is(select, button:not(.bag-tile)) {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+    }
+    .bag-tabs {
+        gap: 6px;
+    }
+    .bag-grid {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 98px), 1fr));
+        gap: 8px;
+        max-height: 56vh;
+        overflow: auto;
+        padding: 4px;
+    }
+    .bag-grid .bag-tile {
+        display: grid;
+        justify-items: center;
+        align-content: start;
+        gap: 6px;
+        padding: 10px 5px;
+        font-size: 0.8rem;
+        position: relative;
+    }
+    .bag-tile[aria-pressed='true'] {
+        background: #e9f1df;
+        box-shadow: inset 0 0 0 2px #30765a;
+    }
+    .bag-tile img,
+    .bag-detail img,
+    .bag-grid svg,
+    .bag-detail svg {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+    }
+    .bag-grid .bag-lock {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        right: 4px;
+        top: 5px;
+        color: #8b4a0d;
+    }
+    .bag-empty {
+        padding: 42px 8px;
+        text-align: center;
+        color: #506356;
+    }
+    .bag-empty svg {
+        width: 54px;
+        margin: auto;
+        color: #79927a;
+    }
+    .bag-empty h3 {
+        margin: 8px 0;
+    }
+    .inventory-tools p,
+    .bag-empty p {
+        margin: 6px 0 0;
+        font-size: 0.92rem;
+        line-height: 1.45;
+    }
+    .bag-warning {
+        color: #794008;
+        background: #fff1ce;
+    }
+    .bag-feedback:not(:empty) {
+        margin: 10px 0;
+        font-weight: 600;
+    }
+    @media (max-width: 900px) {
+        .inventory-layout {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .inventory-balance {
+            margin-left: 0;
+        }
+        .inventory-profile img {
+            width: 58px;
+            height: 58px;
+        }
+        .bag-grid {
+            max-height: 36vh;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 84px), 1fr));
+        }
+    }
+}

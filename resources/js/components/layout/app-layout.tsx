@@ -21,8 +21,10 @@ export function AppLayout({
     const sidebarId = useId();
     const [collapsed, setCollapsed] = useState(false);
     const [animateSidebar, setAnimateSidebar] = useState(false);
+    const [inGame, setInGame] = useState(false);
 
     useEffect(() => {
+        setInGame(window.frameElement?.id === 'idle-window');
         try {
             setCollapsed(window.localStorage.getItem(sidebarPreference) === 'true');
         } catch {
@@ -41,6 +43,16 @@ export function AppLayout({
         }
     }
 
+    if (inGame && activePage === 'idle') {
+        return (
+            <div
+                className={`cultivation-home ${className}`}
+                style={{ display: 'block', minHeight: '100dvh', padding: 14 }}
+            >
+                {children}
+            </div>
+        );
+    }
     return (
         <div
             className={`cultivation-home ${className}`.trim()}

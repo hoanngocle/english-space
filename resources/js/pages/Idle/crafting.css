@@ -1,0 +1,261 @@
+.idle-crafting {
+    .craft-sheet {
+        width: min(1160px, 100%);
+        margin: auto;
+        color: var(--jade);
+        overflow-wrap: anywhere;
+        font-variant-numeric: tabular-nums;
+    }
+    .craft-sheet a,
+    .craft-sheet [role='alert'] button {
+        text-decoration: underline;
+        font-weight: 600;
+    }
+    .craft-top,
+    .craft-title,
+    .craft-bottles,
+    .craft-bottles button,
+    .craft-line,
+    .craft-list button,
+    .craft-step {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .craft-top,
+    .craft-catalog,
+    .craft-detail {
+        padding: clamp(20px, 2.2vw, 34px);
+    }
+    .craft-top {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+        gap: 18px;
+    }
+    .craft-title > img {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+    }
+    .craft-title h1,
+    .craft-title h2 {
+        line-height: 1.25;
+        font-size: clamp(24px, 2.1vw, 34px);
+    }
+    .craft-title p,
+    .craft-sheet small,
+    .craft-energy p,
+    .craft-bill p {
+        display: block;
+        font-size: 0.88em;
+        color: var(--muted);
+        font-weight: 400;
+    }
+    .craft-energy b {
+        font-size: 1.55em;
+        color: #785111;
+    }
+    .craft-bottles {
+        flex-wrap: wrap;
+    }
+    .craft-bottles button,
+    .craft-list button {
+        padding: 7px 10px;
+        text-align: left;
+        border: 1px solid #bcad78;
+        border-radius: 8px;
+        background: #fffcf0;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+    .craft-icon {
+        display: grid;
+        place-items: center;
+        flex: none;
+        height: 42px;
+        width: 42px;
+        background: linear-gradient(145deg, #2f5949, #102823);
+        box-shadow: inset 0 0 0 2px #caae63;
+        border-radius: 8px;
+        color: #fff7d8;
+        padding: 3px;
+    }
+    .craft-icon img {
+        object-fit: contain;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+    }
+    .craft-detail .craft-title .craft-icon {
+        width: 60px;
+        height: 60px;
+    }
+    .craft-columns {
+        display: grid;
+        grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+        gap: 16px;
+        align-items: start;
+    }
+    .craft-sheet input:not([type='checkbox']),
+    .craft-sheet select {
+        padding: 8px;
+        background: #fffdf6;
+        min-width: 0;
+        width: 100%;
+        border-radius: 6px;
+        border: 1px solid #9a9878;
+        color: var(--jade);
+        font: inherit;
+    }
+    .craft-filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(132px, 34%);
+        gap: 8px;
+    }
+    .craft-sheet input[type='checkbox'] {
+        accent-color: var(--jade);
+    }
+    .craft-sheet :is(input, select, button):focus-visible {
+        outline: 2px solid #956400;
+        outline-offset: 1px;
+    }
+    .craft-line {
+        justify-content: space-between;
+        margin-block: 10px;
+    }
+    .craft-line span:not(.craft-icon),
+    .craft-list button span:nth-child(2) {
+        flex: 1;
+    }
+    .craft-line strong,
+    .craft-bill strong,
+    .craft-alert,
+    .craft-list .craft-locked {
+        display: block;
+        color: #963917;
+    }
+    .craft-alert,
+    .craft-result {
+        margin-block: 10px;
+        padding: 12px;
+        background: #f8efd3;
+        border-left: 3px solid #b29951;
+    }
+    .craft-list {
+        max-height: clamp(360px, 56vh, 700px);
+        overflow: auto;
+        padding: 3px 7px 3px 3px;
+    }
+    .craft-list button {
+        width: 100%;
+        border-color: transparent;
+        background: transparent;
+        margin-bottom: 4px;
+    }
+    .craft-list button:hover,
+    .craft-bottles button:hover,
+    .craft-step button:hover {
+        background: #e9edd7;
+    }
+    .craft-list button[aria-pressed='true'] {
+        background: #dcead6;
+        border-color: #658465;
+    }
+    .craft-detail h3 {
+        font-size: 1.12em;
+        border-bottom: 1px solid #cdbf91;
+        padding-bottom: 5px;
+        margin-top: 16px;
+    }
+    .craft-step {
+        gap: 5px;
+    }
+    .craft-step button {
+        font-size: 20px;
+        border-radius: 5px;
+        background: #e3e9d6;
+        width: 36px;
+        height: 38px;
+    }
+    .craft-step #craft-qty {
+        width: 80px;
+        text-align: center;
+        appearance: textfield;
+    }
+    #craft-qty::-webkit-inner-spin-button {
+        appearance: none;
+    }
+    .craft-bill {
+        padding: 13px 0;
+        border-block: 1px solid #cdbf91;
+        margin: 18px 0 10px;
+    }
+    .craft-bill .craft-line {
+        margin: 0;
+        font-size: 1.1em;
+    }
+    .craft-detail [data-image-button] {
+        display: flex;
+        margin: 14px auto;
+        min-width: min(230px, 100%);
+    }
+    .craft-detail > a {
+        display: block;
+        text-align: center;
+    }
+    @media (width <= 960px) {
+        .craft-columns {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .craft-list {
+            max-height: 205px;
+        }
+        .craft-top {
+            gap: 10px;
+        }
+        .craft-bottles {
+            gap: 8px;
+        }
+    }
+    @media (width <= 520px) {
+        .craft-sheet {
+            font-size: 15px;
+        }
+        .craft-title > img {
+            width: 42px;
+            height: 42px;
+        }
+        .craft-top,
+        .craft-catalog,
+        .craft-detail {
+            padding: 22px 16px;
+        }
+        .craft-line,
+        .craft-list button {
+            gap: 7px;
+        }
+        .craft-list button {
+            padding: 5px;
+        }
+        .craft-filters {
+            grid-template-columns: minmax(0, 1fr) 132px;
+        }
+        .craft-step button {
+            width: 31px;
+        }
+        .craft-step #craft-qty {
+            width: 66px;
+        }
+        .craft-step {
+            gap: 3px;
+        }
+        .craft-icon {
+            width: 36px;
+            height: 36px;
+        }
+        .craft-line strong {
+            max-width: 32%;
+        }
+    }
+}

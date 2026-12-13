@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Ngọa Hổ Lĩnh · Bản thử bố cục Tu tiên</title>
+        <link rel="stylesheet" href="../../public/fonts/svn-georgia.css" />
+        <link rel="stylesheet" href="scene.css" />
+        <link rel="stylesheet" href="windows.css" />
+        <script defer src="scene.js"></script>
+    </head>
+    <body>
+        <main>
+            <img class="world" src="../../public/idle/assets/ngoa-ho-linh.webp" alt="" fetchpriority="high" />
+            <header>
+                <button class="profile" data-panel="hero" aria-label="Mở nhân vật Vân Du, cấp 1">
+                    <span class="face"><i class="icon portrait"></i><b>1</b></span>
+                    <span class="vitals">
+                        <span class="row"><strong>Vân Du</strong>Phàm Nhân</span>
+                        <span class="meter hp">Sinh lực &nbsp; 627 / 627</span>
+                        <span class="meter exp">EXP &nbsp; 18 / 32</span>
+                    </span>
+                </button>
+                <div class="wealth">
+                    <span>Lực chiến <b>253</b></span
+                    ><span title="Linh Thạch"><i class="icon stones" role="img" aria-label="Linh Thạch"></i>36</span>
+                </div>
+            </header>
+
+            <button class="location" data-panel="map">
+                <span>Phàm Cảnh</span>
+                <strong>Ngọa Hổ Lĩnh</strong>
+            </button>
+            <button class="compass" data-panel="map" aria-label="Mở bản đồ (M)">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <path
+                        d="M0 99 Q38 90 36 67 T49 30 L70 0 M34 72 Q77 42 91 55 T124 45"
+                        fill="none"
+                        stroke="#ffe495"
+                        stroke-width="3"
+                        stroke-dasharray="5 3"
+                    />
+                    <g stroke="#471f11" stroke-width="2" fill="#ff6841">
+                        <circle cx="82" cy="52" r="4" />
+                        <circle cx="45" cy="35" r="4" />
+                        <circle cx="71" cy="78" r="4" />
+                    </g>
+                    <path d="M52 66 66 52 62 71 58 64Z" fill="#74fff4" stroke="#072732" stroke-width="2" />
+                </svg>
+                <span>Bản đồ <kbd>M</kbd></span>
+            </button>
+
+            <div class="actor player">
+                <b>Vân Du</b>
+                <img src="../../public/idle/assets/kiem-khach.webp" alt="Kiếm khách" />
+            </div>
+            <div class="actor tiger">
+                <b>Hổ Vàng <small>· Cấp 1</small></b>
+                <div class="life"></div>
+                <img src="../../public/idle/assets/ho-vang.webp" alt="" />
+                <span class="damage" aria-hidden="true">−46</span>
+            </div>
+
+            <aside class="tracker">
+                <h2><i class="icon scroll"></i><span id="status">Bãi săn</span><time>00:00</time></h2>
+                <div class="details">
+                    <p>Thắng quái thường cấp 1</p>
+                    <p class="reward"><b>+1 EXP</b> <i class="icon stones"></i>+2 Linh Thạch</p>
+                    <label><input type="checkbox" id="elite" /> Săn tinh anh <b>5%</b></label>
+                </div>
+                <button class="boss" data-panel="boss">Khiêu chiến Boss</button>
+            </aside>
+
+            <section class="journal" aria-label="Nhật ký bãi săn">
+                <div>
+                    <button data-log="all" aria-pressed="true">Nhật ký</button
+                    ><button data-log="battle" aria-pressed="false">Chiến đấu</button>
+                </div>
+                <ol aria-live="polite"></ol>
+            </section>
+            <nav aria-label="Thanh thao tác">
+                <button data-panel="hero"><i class="icon portrait"></i>Nhân vật<kbd>F1</kbd></button>
+                <button data-panel="bag"><i class="icon bag"></i>Túi đồ<kbd>B</kbd></button>
+                <button data-panel="realm"><i class="icon lotus"></i>Đột phá<kbd>T</kbd></button>
+                <button id="hunt" class="jade"><i class="icon swords"></i><span>Treo săn</span></button>
+                <button data-panel="forge"><i class="icon hammer"></i>Cường hóa<kbd>C</kbd></button>
+                <button data-panel="craft"><i class="icon furnace"></i>Chế tạo<kbd>V</kbd></button>
+                <button data-panel="shop"><i class="icon shop"></i>Cửa hàng<kbd>P</kbd></button>
+            </nav>
+        </main>
+
+        <dialog id="hero" aria-label="Thuộc tính nhân vật">
+            <h2>Thuộc tính nhân vật</h2>
+            <div class="tabs">
+                <button aria-pressed="true" data-view="attributes">Thuộc tính</button>
+                <button data-view="sets">Đồ bộ</button>
+                <button data-view="grounds">Tu luyện</button>
+                <button class="metal" data-panel="power">Lực chiến</button>
+            </div>
+            <div id="attributes">
+                <div class="stats">
+                    <section>Sinh lực <b>627 / 627</b>EXP <b>18 / 32</b>Tinh Hoạt Lực <b>100</b></section>
+                    <section>Tấn công <b>63</b>Phòng thủ <b>31</b></section>
+                    <section>Trang bị <b>10 / 10</b>Đồ bộ <b>0 bộ</b></section>
+                    <strong>Lực chiến 253</strong>
+                </div>
+                <div class="outfit">
+                    <div class="identity">
+                        <i class="icon portrait"></i>
+                        <div><b>Vân Du</b><br />Phàm Nhân · Cấp 1<br />Ngọa Hổ Lĩnh</div>
+                    </div>
+                    <div class="gear">
+                        <div class="equipped" id="left-gear"></div>
+                        <img src="../../public/idle/assets/kiem-khach.webp" alt="Vân Du" />
+                        <div class="equipped" id="right-gear"></div>
+                    </div>
+                    <div class="actions">
+                        <button class="metal" data-panel="forge">Cường hóa</button>
+                        <button class="metal" data-panel="bag">Hành trang</button>
+                    </div>
+                </div>
+            </div>
+            <section id="sets" hidden>
+                <details open>
+                    <summary>Bộ Tiêu Dao · 0/3 đang mặc</summary>
+                    <div class="set-list"></div>
+                    <p>2 món · Phòng thủ +4%</p>
+                    <p>3 món · Tấn công +4%</p>
+                </details>
+                <p>Chọn một món để xem điều kiện mặc.</p>
+            </section>
+            <section id="grounds" hidden>
+                <details open>
+                    <summary>Phàm Cảnh</summary>
+                    <div class="row">Phàm Nhân<b>Cấp 1</b></div>
+                    <div class="row">EXP tích lũy<b>18 / 32</b></div>
+                    <div class="row">Luyện Khí<b>Thiếu 14 EXP</b></div>
+                </details>
+                <button class="metal" data-panel="realm">Xem đột phá</button>
+            </section>
+        </dialog>
+        <dialog id="power" aria-label="Bảng lực chiến">
+            <h2>Bảng lực chiến</h2>
+            <div class="row">Cơ bản 194 <b>Hiện tại 253 (+59)</b></div>
+            <details open>
+                <summary>Trang bị hiện tại</summary>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tên</th>
+                            <th>Thuộc tính</th>
+                            <th>(+)</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </details>
+            <details>
+                <summary>Chỉ số trước và sau khi mặc</summary>
+                <div class="row">Sinh lực <b>500 → 627</b></div>
+                <div class="row">Tấn công <b>50 → 63</b></div>
+                <div class="row">Phòng thủ <b>25 → 31</b></div>
+            </details>
+            <button class="metal" data-panel="hero">Nhân vật</button>
+        </dialog>
+        <dialog id="bag" aria-label="Hành trang">
+            <h2>Túi <small id="used"></small></h2>
+            <div class="categories">
+                <button aria-pressed="true">Tất cả</button><button>Trang bị</button><button>Nguyên liệu</button
+                ><button>Tiêu hao</button><button>Rương</button><button>Khác</button>
+            </div>
+            <div class="slots"></div>
+            <div class="row">
+                <span class="item" aria-live="polite"></span><b title="Linh Thạch">36 <i class="icon stones"></i></b>
+            </div>
+            <div class="actions">
+                <button class="metal" id="sort">Sắp xếp</button>
+                <button class="metal" data-panel="hero">Nhân vật</button>
+                <button class="metal" data-panel="shop">Cửa hàng</button>
+            </div>
+        </dialog>
+        <div id="tooltip" role="tooltip" popover="manual"></div>
+
+        <dialog id="map" aria-label="Bản đồ">
+            <h2>Bản đồ · Phàm Cảnh</h2>
+            <strong>Ngọa Hổ Lĩnh · Cấp 1</strong>
+            <p>Khỉ Xám, Hổ Vàng</p>
+            <p>Tinh anh · Hổ Đầu Đàn</p>
+            <p>Boss · Bạch Hổ Một Mắt</p>
+            <div class="row">Vọng Tinh Thôn <b>Làng an toàn</b></div>
+            <div class="row">Ngọa Hổ Lĩnh <b>Đang ở đây</b></div>
+            <div class="row">Dẫn Linh Khê <span>Cần Luyện Khí</span></div>
+            <div class="row">Linh Mạch Cốc <span>Cần Trúc Cơ</span></div>
+            <div class="row">Tiềm Long Đàm <span>Cần Kim Đan</span></div>
+            <button class="jade" data-panel="realm">Xem đột phá</button>
+        </dialog>
+        <dialog id="boss" aria-label="Khiêu chiến Boss">
+            <h2>Bạch Hổ Một Mắt</h2>
+            <p>Boss cấp 1 · Ngọa Hổ Lĩnh</p>
+            <p>Chỉ xuất hiện khi khiêu chiến. Không cần hạ Boss để mở bãi mới.</p>
+            <div class="row">Mỗi lần thắng <b>4 EXP · 8 Linh Thạch</b></div>
+            <h3>Thắng lần đầu trong ngày</h3>
+            <p><i class="icon armor"></i> 1 trang bị ngẫu nhiên</p>
+            <p><i class="icon gem"></i> 1 Huyền Tinh</p>
+            <button class="jade" disabled>Khiêu chiến</button>
+        </dialog>
+        <dialog id="realm" aria-label="Đột phá">
+            <h2>Đột phá</h2>
+            <i class="icon lotus large"></i>
+            <h3>Phàm Nhân → Luyện Khí</h3>
+            <div class="row">EXP tích lũy <b>18 / 32</b></div>
+            <div class="row">Đan Đột Phá <b>1 / 1</b></div>
+            <p>Thiếu 14 EXP. Đột phá để mở Dẫn Linh Khê.</p>
+            <button class="jade" disabled>Đột phá</button>
+        </dialog>
+        <dialog id="forge" aria-label="Cường hóa">
+            <h2>Cường hóa</h2>
+            <i class="icon armor large"></i>
+            <h3>Khinh Giáp +0 → +1</h3>
+            <div class="row">Huyền Tinh cấp 1 <b>3 / 1</b></div>
+            <div class="row">Linh Thạch <b>36 / 20</b></div>
+            <button class="jade" disabled>Cường hóa</button>
+        </dialog>
+        <dialog id="craft" aria-label="Chế tạo">
+            <h2>Chế tạo</h2>
+            <i class="icon furnace large"></i>
+            <h3>Gia công · Thỏi đồng</h3>
+            <div class="row">Số lượng <input type="number" value="1" min="1" max="99" aria-label="Số lượng" /></div>
+            <div class="row">Đồng khoáng thạch cấp 1 <b id="ore">0 / 1</b></div>
+            <div class="row">Tinh Hoạt Lực <b id="cost">5</b></div>
+            <button class="jade" disabled>Thiếu nguyên liệu</button>
+        </dialog>
+        <dialog id="shop" aria-label="Cửa hàng">
+            <h2>Kỳ Trân Các</h2>
+            <div class="row">
+                Linh Thạch <b><i class="icon stones"></i>36</b>
+            </div>
+            <div class="wares"><button aria-pressed="true">Nguyên liệu</button><button>Tiêu hao</button></div>
+            <p>Danh mục và giá bán đang được cân bằng.</p>
+            <button class="jade" disabled>Mua</button>
+        </dialog>
+        <dialog id="summary" aria-label="Tổng kết treo săn">
+            <h2>Tổng kết treo săn</h2>
+            <h3>Ngọa Hổ Lĩnh</h3>
+            <div class="row">Thời gian <b id="duration"></b></div>
+            <table class="totals">
+                <thead>
+                    <tr>
+                        <th>Nguồn</th>
+                        <th>Trận</th>
+                        <th>EXP</th>
+                        <th>Linh Thạch</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Hổ Vàng</td>
+                        <td id="count"></td>
+                        <td id="xp"></td>
+                        <td id="income"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Phiên minh họa không ghi thưởng vào tài khoản.</p>
+            <button class="jade" id="restart">Treo lại</button>
+        </dialog>
+    </body>
+</html>

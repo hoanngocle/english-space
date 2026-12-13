@@ -1,0 +1,180 @@
+.idle-cultivation {
+    .cultivation-sheet {
+        display: grid;
+        gap: 20px;
+        max-width: 1120px;
+        margin-inline: auto;
+        color: var(--jade);
+        overflow-wrap: anywhere;
+    }
+    .cultivation-scenery {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 250px;
+        padding: 32px clamp(24px, 5vw, 68px);
+        color: #fffbea;
+        text-shadow: 0 1px 4px #123529;
+    }
+    .cultivation-rank {
+        width: 60%;
+        z-index: 3;
+    }
+    .cultivation-rank h1 {
+        font-size: var(--type-stat);
+        line-height: 1.2;
+        margin: 4px 0 14px;
+        color: #ffe49c;
+    }
+    .cultivation-scenery .hero-character {
+        height: 105%;
+    }
+    .cultivation-emblem {
+        width: min(33%, 220px);
+        margin-block: -22px;
+    }
+    .experience-track {
+        height: 14px;
+        max-width: 420px;
+        margin-block: 8px;
+    }
+    .experience-glint {
+        display: none;
+    }
+    .cultivation-gate {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 24px;
+        padding: 30px clamp(22px, 4vw, 54px);
+    }
+    .cultivation-target {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+    .cultivation-target img {
+        width: min(35%, 128px);
+    }
+    .cultivation-target h2 {
+        font-size: var(--type-page);
+        line-height: 1.3;
+        margin-block: 6px;
+    }
+    .cultivation-cost {
+        display: grid;
+        gap: 10px;
+        padding-left: clamp(20px, 3vw, 38px);
+        border-left: 1px solid #b7aa79;
+    }
+    .cultivation-cost p {
+        color: var(--muted);
+        font-size: var(--type-control);
+    }
+    .cultivation-cost [role='alert'],
+    .cultivation-condition strong {
+        color: #913b19;
+    }
+    .cultivation-cost button {
+        min-width: 0;
+        width: 100%;
+    }
+    .cultivation-condition,
+    .cultivation-met {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .cultivation-condition {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        border-bottom: 1px solid #b7aa796b;
+        padding-bottom: 8px;
+    }
+    .cultivation-result {
+        text-align: center;
+        font: 500 var(--type-card)/1.5 var(--font-heading);
+    }
+    .cultivation-result:empty {
+        display: none;
+    }
+    .cultivation-grounds {
+        padding-inline: 12px;
+    }
+    .cultivation-grounds h2 {
+        font-size: var(--type-section);
+    }
+    .cultivation-grounds ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+        gap: 8px 20px;
+        margin-top: 12px;
+        list-style: '✦  ' inside;
+    }
+    .cultivation-grounds li::marker {
+        color: #916725;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        [data-advanced='true'] .cultivation-emblem {
+            animation: idle-breakthrough 950ms ease-out;
+        }
+    }
+    @media (max-width: 1100px) {
+        .cultivation-gate {
+            grid-template-columns: 1fr;
+        }
+        .cultivation-cost {
+            border: 0;
+            padding: 0;
+        }
+        .cultivation-target img {
+            width: min(27%, 88px);
+        }
+    }
+    @media (max-width: 760px) {
+        .cultivation-scenery {
+            min-height: 215px;
+            padding-block: 25px;
+        }
+        .cultivation-scenery .hero-landscape {
+            background-image:
+                linear-gradient(90deg, #123a30d9, #123a304f), url('/cultivation-home/assets/hero-landscape.webp');
+        }
+        .cultivation-scenery .hero-character {
+            display: none;
+        }
+        .cultivation-rank {
+            width: auto;
+        }
+        .cultivation-rank h1 {
+            font-size: var(--type-hero);
+        }
+        .cultivation-emblem {
+            max-width: 26%;
+        }
+    }
+    @media (max-width: 600px) {
+        .sidebar .main-nav {
+            grid-template-columns: none;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+        }
+    }
+    @media (max-width: 480px) {
+        .sidebar .nav-item > span {
+            display: none;
+        }
+    }
+}
+
+@keyframes idle-breakthrough {
+    from {
+        transform: scale(0.72);
+    }
+    45% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 24px #ffe28c);
+    }
+}

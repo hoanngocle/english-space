@@ -1,0 +1,336 @@
+{
+    "version": 2,
+    "loopMs": 4000,
+    "frames": {
+        "webp256": 100,
+        "webp80": 50
+    },
+    "realms": [
+        {
+            "id": 1,
+            "name": "Phàm Nhân",
+            "group": "Phàm Cảnh",
+            "description": "Chưa có linh khí. Để trống cả vị trí khung, chỉ hiện tên ở bảng đối chiếu này.",
+            "webp256": null,
+            "webp80": null,
+            "png": null,
+            "key": "mortal"
+        },
+        {
+            "id": 2,
+            "name": "Luyện Khí",
+            "group": "Phàm Cảnh",
+            "description": "Sương bạc trôi rời rạc, đôi lúc cuộn vào giữa rồi lại tản ra.",
+            "webp256": "webp-256/qi_refining.webp",
+            "webp80": "webp-80/qi_refining.webp",
+            "png": "png-256/qi_refining.png",
+            "key": "qi_refining"
+        },
+        {
+            "id": 3,
+            "name": "Trúc Cơ",
+            "group": "Phàm Cảnh",
+            "description": "Sương tụ thành đài sen. Lần đầu tiên một ngọn lửa nhỏ có thể cháy mãi.",
+            "webp256": "webp-256/foundation_establishment.webp",
+            "webp80": "webp-80/foundation_establishment.webp",
+            "png": "png-256/foundation_establishment.png",
+            "key": "foundation_establishment"
+        },
+        {
+            "id": 4,
+            "name": "Kim Đan",
+            "group": "Phàm Cảnh",
+            "description": "Lửa cuộn tròn và nén lại, thành một mặt trời vàng.",
+            "webp256": "webp-256/golden_core.webp",
+            "webp80": "webp-80/golden_core.webp",
+            "png": "png-256/golden_core.png",
+            "key": "golden_core"
+        },
+        {
+            "id": 5,
+            "name": "Nguyên Anh",
+            "group": "Phàm Cảnh",
+            "description": "Trong vầng sáng hiện ra một người ngồi thiền. Mặt trời thu nhỏ ở đan điền.",
+            "webp256": "webp-256/nascent_soul.webp",
+            "webp80": "webp-80/nascent_soul.webp",
+            "png": "png-256/nascent_soul.png",
+            "key": "nascent_soul"
+        },
+        {
+            "id": 6,
+            "name": "Hóa Thần",
+            "group": "Phàm Cảnh",
+            "description": "Một bóng người lớn hơn vươn lên từ cơ thể đang ngồi. Thần thức đã bước ra ngoài.",
+            "webp256": "webp-256/spirit_transformation.webp",
+            "webp80": "webp-80/spirit_transformation.webp",
+            "png": "png-256/spirit_transformation.png",
+            "key": "spirit_transformation"
+        },
+        {
+            "id": 7,
+            "name": "Luyện Hư",
+            "group": "Phàm Cảnh",
+            "description": "Hai bóng người tan đi, để lại khoảng trời sao hình người. Kim Đan vẫn sáng.",
+            "webp256": "webp-256/void_refinement.webp",
+            "webp80": "webp-80/void_refinement.webp",
+            "png": "png-256/void_refinement.png",
+            "key": "void_refinement"
+        },
+        {
+            "id": 8,
+            "name": "Hợp Thể",
+            "group": "Phàm Cảnh",
+            "description": "Người và trời sao nhập làm một. Pháp thân đứng dậy, dang hai tay.",
+            "webp256": "webp-256/body_integration.webp",
+            "webp80": "webp-80/body_integration.webp",
+            "png": "png-256/body_integration.png",
+            "key": "body_integration"
+        },
+        {
+            "id": 9,
+            "name": "Đại Thừa",
+            "group": "Phàm Cảnh",
+            "description": "Đường viền thân người mở rộng thành một bầu trời tròn khép kín, ôm lấy mặt trời.",
+            "webp256": "webp-256/mahayana.webp",
+            "webp80": "webp-80/mahayana.webp",
+            "png": "png-256/mahayana.png",
+            "key": "mahayana"
+        },
+        {
+            "id": 10,
+            "name": "Độ Kiếp",
+            "group": "Phàm Cảnh",
+            "description": "Một tia sét đánh vỡ vỏ trời. Mặt trời vẫn nguyên vẹn giữa những mảnh vỡ.",
+            "webp256": "webp-256/tribulation_transcendence.webp",
+            "webp80": "webp-80/tribulation_transcendence.webp",
+            "png": "png-256/tribulation_transcendence.png",
+            "key": "tribulation_transcendence"
+        },
+        {
+            "id": 11,
+            "name": "Tán Tiên",
+            "group": "Tiên Cảnh",
+            "description": "Những mảnh vỡ tản thành bụi và đá, cuốn thành một vòng quanh mặt trời.",
+            "webp256": "webp-256/human_immortal.webp",
+            "webp80": "webp-80/human_immortal.webp",
+            "png": "png-256/human_immortal.png",
+            "key": "human_immortal"
+        },
+        {
+            "id": 12,
+            "name": "Địa Tiên",
+            "group": "Tiên Cảnh",
+            "description": "Đá vụn hút lấy nhau, kết thành một miền đất trơ trọi giữa khoảng không.",
+            "webp256": "webp-256/earth_immortal.webp",
+            "webp80": "webp-80/earth_immortal.webp",
+            "png": "png-256/earth_immortal.png",
+            "key": "earth_immortal"
+        },
+        {
+            "id": 13,
+            "name": "Thiên Tiên",
+            "group": "Tiên Cảnh",
+            "description": "Một vòm trời xanh bọc lấy miền đất. Mây bắt đầu tụ lại.",
+            "webp256": "webp-256/heaven_immortal.webp",
+            "webp80": "webp-80/heaven_immortal.webp",
+            "png": "png-256/heaven_immortal.png",
+            "key": "heaven_immortal"
+        },
+        {
+            "id": 14,
+            "name": "Chân Tiên",
+            "group": "Tiên Cảnh",
+            "description": "Từ mây đổ xuống trận mưa đầu tiên. Dòng thác nối đỉnh núi với mặt hồ.",
+            "webp256": "webp-256/true_immortal.webp",
+            "webp80": "webp-80/true_immortal.webp",
+            "png": "png-256/true_immortal.png",
+            "key": "true_immortal"
+        },
+        {
+            "id": 15,
+            "name": "Huyền Tiên",
+            "group": "Tiên Cảnh",
+            "description": "Bên hồ nhú lên hai lá mầm. Thế giới đã tự sinh ra sự sống.",
+            "webp256": "webp-256/mystic_immortal.webp",
+            "webp80": "webp-80/mystic_immortal.webp",
+            "png": "png-256/mystic_immortal.png",
+            "key": "mystic_immortal"
+        },
+        {
+            "id": 16,
+            "name": "Kim Tiên",
+            "group": "Tiên Cảnh",
+            "description": "Mầm nhỏ lớn thành cây vàng, rễ ôm lấy cả vùng đất đã sinh ra nó.",
+            "webp256": "webp-256/golden_immortal.webp",
+            "webp80": "webp-80/golden_immortal.webp",
+            "png": "png-256/golden_immortal.png",
+            "key": "golden_immortal"
+        },
+        {
+            "id": 17,
+            "name": "Thái Ất Kim Tiên",
+            "group": "Tiên Cảnh",
+            "description": "Trên ba nhánh cây nở ba đóa sen, cùng dáng với đài sen Trúc Cơ.",
+            "webp256": "webp-256/taiyi_golden_immortal.webp",
+            "webp80": "webp-80/taiyi_golden_immortal.webp",
+            "png": "png-256/taiyi_golden_immortal.png",
+            "key": "taiyi_golden_immortal"
+        },
+        {
+            "id": 18,
+            "name": "Đại La Kim Tiên",
+            "group": "Tiên Cảnh",
+            "description": "Ba đóa sen kết thành ba quả trong suốt. Trong mỗi quả lại có một bầu trời và mặt đất.",
+            "webp256": "webp-256/daluo_golden_immortal.webp",
+            "webp80": "webp-80/daluo_golden_immortal.webp",
+            "png": "png-256/daluo_golden_immortal.png",
+            "key": "daluo_golden_immortal"
+        },
+        {
+            "id": 19,
+            "name": "Tiên Tôn",
+            "group": "Tiên Cảnh",
+            "description": "Nhìn vào một quả, ta gặp một người đang ngồi luyện Kim Đan dưới gốc cây. Giống hệt ta ngày trước.",
+            "webp256": "webp-256/xian_venerable.webp",
+            "webp80": "webp-80/xian_venerable.webp",
+            "png": "png-256/xian_venerable.png",
+            "key": "xian_venerable"
+        },
+        {
+            "id": 20,
+            "name": "Tiên Vương",
+            "group": "Tiên Cảnh",
+            "description": "Một người truyền đạo cho nhiều người. Dưới tán cây sáng lên cả một thành tiên.",
+            "webp256": "webp-256/xian_king.webp",
+            "webp80": "webp-80/xian_king.webp",
+            "png": "png-256/xian_king.png",
+            "key": "xian_king"
+        },
+        {
+            "id": 21,
+            "name": "Tiên Đế",
+            "group": "Tiên Cảnh",
+            "description": "Góc nhìn lùi xa. Cả bầu trời, tán cây và thành tiên cùng nằm gọn trong một bàn tay.",
+            "webp256": "webp-256/xian_emperor.webp",
+            "webp80": "webp-80/xian_emperor.webp",
+            "png": "png-256/xian_emperor.png",
+            "key": "xian_emperor"
+        },
+        {
+            "id": 22,
+            "name": "Hạ Vị Thần",
+            "group": "Thần Cảnh",
+            "description": "Bàn tay mở ra. Thế giới vừa rồi là một hành tinh nhỏ quay quanh mặt trời Kim Đan.",
+            "webp256": "webp-256/lower_god.webp",
+            "webp80": "webp-80/lower_god.webp",
+            "png": "png-256/lower_god.png",
+            "key": "lower_god"
+        },
+        {
+            "id": 23,
+            "name": "Trung Vị Thần",
+            "group": "Thần Cảnh",
+            "description": "Thêm những hành tinh với các quỹ đạo riêng. Một hệ sao hoàn chỉnh hiện ra.",
+            "webp256": "webp-256/middle_god.webp",
+            "webp80": "webp-80/middle_god.webp",
+            "png": "png-256/middle_god.png",
+            "key": "middle_god"
+        },
+        {
+            "id": 24,
+            "name": "Thượng Vị Thần",
+            "group": "Thần Cảnh",
+            "description": "Lùi xa hơn, cả hệ sao thu còn một chấm. Quanh nó là những mặt trời khác.",
+            "webp256": "webp-256/upper_god.webp",
+            "webp80": "webp-80/upper_god.webp",
+            "png": "png-256/upper_god.png",
+            "key": "upper_god"
+        },
+        {
+            "id": 25,
+            "name": "Chân Thần",
+            "group": "Thần Cảnh",
+            "description": "Hàng tỉ điểm sáng cùng vẽ thành hai cánh tay xoắn của một thiên hà.",
+            "webp256": "webp-256/true_god.webp",
+            "webp80": "webp-80/true_god.webp",
+            "png": "png-256/true_god.png",
+            "key": "true_god"
+        },
+        {
+            "id": 26,
+            "name": "Thần Vương",
+            "group": "Thần Cảnh",
+            "description": "Thiên hà ấy chỉ là một trong ba vòng xoáy đang cùng trôi giữa khoảng không.",
+            "webp256": "webp-256/god_king.webp",
+            "webp80": "webp-80/god_king.webp",
+            "png": "png-256/god_king.png",
+            "key": "god_king"
+        },
+        {
+            "id": 27,
+            "name": "Thần Đế",
+            "group": "Thần Cảnh",
+            "description": "Mỗi cụm thiên hà hóa thành một nút sáng. Những sợi sáng nối chúng lại thành mạng.",
+            "webp256": "webp-256/god_emperor.webp",
+            "webp80": "webp-80/god_emperor.webp",
+            "png": "png-256/god_emperor.png",
+            "key": "god_emperor"
+        },
+        {
+            "id": 28,
+            "name": "Đạo Tổ",
+            "group": "Thần Cảnh",
+            "description": "Các sợi sáng hiện thành kinh mạch của người ngồi thiền năm xưa. Nơi từng có Kim Đan giờ là một điểm đen.",
+            "webp256": "webp-256/dao_ancestor.webp",
+            "webp80": "webp-80/dao_ancestor.webp",
+            "png": "png-256/dao_ancestor.png",
+            "key": "dao_ancestor"
+        },
+        {
+            "id": 29,
+            "name": "Hư Không Chân Thần",
+            "group": "Hỗn Độn Cảnh",
+            "description": "Nhìn sâu vào đan điền. Điểm đen mở thành hố đen, kéo ánh sáng thành một vành cong.",
+            "webp256": "webp-256/void_true_god.webp",
+            "webp80": "webp-80/void_true_god.webp",
+            "png": "png-256/void_true_god.png",
+            "key": "void_true_god"
+        },
+        {
+            "id": 30,
+            "name": "Vĩnh Hằng Chân Thần",
+            "group": "Hỗn Độn Cảnh",
+            "description": "Vành sáng vặn mình thành dấu vô cực. Một đốm sáng đi mãi qua hai nửa của vòng lặp.",
+            "webp256": "webp-256/eternal_true_god.webp",
+            "webp80": "webp-80/eternal_true_god.webp",
+            "png": "png-256/eternal_true_god.png",
+            "key": "eternal_true_god"
+        },
+        {
+            "id": 31,
+            "name": "Hỗn Độn Chúa Tể",
+            "group": "Hỗn Độn Cảnh",
+            "description": "Hai nửa bung ra thành hai thiên hà đỏ và lam. Chúng va vào nhau, sinh ra một hạt sáng.",
+            "webp256": "webp-256/chaos_sovereign.webp",
+            "webp80": "webp-80/chaos_sovereign.webp",
+            "png": "png-256/chaos_sovereign.png",
+            "key": "chaos_sovereign"
+        },
+        {
+            "id": 32,
+            "name": "Hồng Mông Chưởng Khống Giả",
+            "group": "Hồng Mông Cảnh",
+            "description": "Tất cả lắng xuống. Hạt sáng thở ra một làn sương bạc giống hệt Luyện Khí. Lần này, chính bạn là người tạo ra nó.",
+            "webp256": "webp-256/hunyuan_controller.webp",
+            "webp80": "webp-80/hunyuan_controller.webp",
+            "png": "png-256/hunyuan_controller.png",
+            "key": "hunyuan_controller"
+        }
+    ],
+    "source": {
+        "collection": "Nova · 32 cảnh giới V2",
+        "reference": "/cultivation-home/assets/realm-emblem.png",
+        "artwork": "ImageGen",
+        "prompt": "Xianxia cultivation game icons. One large legible luminous silhouette on polished jade inside a circular gold rim with four compass points. Tell the story of the same golden sun growing from a spark to a universe across consecutive scenes. Follow each realm description. No lettering. Preserve a transparent outer edge and keep the gold rim still during animation."
+    }
+}

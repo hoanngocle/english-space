@@ -5,6 +5,7 @@ use crate::http::handlers::{
     achievements, admin_users, exam_practice, exams, grammar, grammar_lessons, pronunciations, sessions, vocabulary,
     vocabulary_history, vocabulary_lessons, welcome,
 };
+use crate::http::handlers::{idle_crafting, idle_cultivation, idle_equipment, idle_inventory, idle_shop};
 
 pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
@@ -16,6 +17,21 @@ pub fn routes(route: &mut Router) {
 
     route.middleware(Authenticate).group(|route| {
         route.get("/", welcome::show);
+        route.get("/tu-tien", crate::http::handlers::idle_farming::index);
+        route.get("/tu-tien/tui-do", idle_inventory::index);
+        route.get("/tu-tien/treo-may", crate::http::handlers::idle_farming::index);
+        route.post("/api/tu-tien/treo-may", crate::http::handlers::idle_farming::store);
+        route.get("/tu-tien/cua-hang", idle_shop::index);
+        route.post("/tu-tien/cua-hang", idle_shop::store);
+        route.get("/tu-tien/che-tao", idle_crafting::index);
+        route.post("/tu-tien/che-tao", idle_crafting::store);
+        route.post("/tu-tien/che-tao/dung-binh", idle_crafting::tonics::store);
+        route.get("/api/tu-tien/che-tao", idle_crafting::show);
+        route.get("/tu-tien/tu-luyen", idle_cultivation::show);
+        route.post("/tu-tien/dot-pha", idle_cultivation::store);
+        route.get("/tu-tien/trang-bi", idle_equipment::index);
+        route.post("/tu-tien/trang-bi", idle_equipment::store);
+        route.post("/api/tu-tien/tui-do", idle_inventory::store);
         route.get("/api/tts", pronunciations::show);
         route.get("/api/learning", vocabulary_history::show);
         route.get("/tu-vung", vocabulary::index);

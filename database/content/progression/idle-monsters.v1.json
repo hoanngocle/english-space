@@ -1,0 +1,162 @@
+{
+  "33": {
+    "normal": [{ "id": 3301, "name": "Khỉ Xám" }, { "id": 3302, "name": "Hổ Vàng" }],
+    "elite": { "id": 3303, "name": "Hổ Đầu Đàn" },
+    "boss": { "id": 3304, "name": "Bạch Hổ Một Mắt" }
+  },
+  "41": {
+    "normal": [{ "id": 4101, "name": "Thủy Xà" }, { "id": 4102, "name": "Mộc Giáp Thú" }],
+    "elite": { "id": 4103, "name": "Cự Giải Đồng Giáp" },
+    "boss": { "id": 4104, "name": "Lão Quy Nuốt Ngọc" }
+  },
+  "52": {
+    "normal": [{ "id": 5201, "name": "Thạch Thử" }, { "id": 5202, "name": "Tầm Bảo Tu Sĩ" }],
+    "elite": { "id": 5203, "name": "Đoạt Mạch Kiếm Tu" },
+    "boss": { "id": 5204, "name": "Địa Long Giữ Mạch" }
+  },
+  "53": {
+    "normal": [{ "id": 5301, "name": "Hắc Lân Xà" }, { "id": 5302, "name": "Thủy Viên" }],
+    "elite": { "id": 5303, "name": "Độc Giác Giao" },
+    "boss": { "id": 5304, "name": "Hắc Long Độc Nhãn" }
+  },
+  "51": {
+    "normal": [{ "id": 5101, "name": "Vân Viên" }, { "id": 5102, "name": "Tử Dực Ưng" }],
+    "elite": { "id": 5103, "name": "Đạo Anh Tà Tu" },
+    "boss": { "id": 5104, "name": "Tử Hà Yêu Bằng" }
+  },
+  "56": {
+    "normal": [{ "id": 5601, "name": "Cơ Quan Lang" }, { "id": 5602, "name": "Phược Hồn Quỷ" }],
+    "elite": { "id": 5603, "name": "Đồng Nhân Trấn Tháp" },
+    "boss": { "id": 5604, "name": "Cửu Diện Quỷ Vương" }
+  },
+  "58": {
+    "normal": [{ "id": 5801, "name": "Tuyết Viên" }, { "id": 5802, "name": "Băng Phách" }],
+    "elite": { "id": 5803, "name": "Kính Ảnh Thú" },
+    "boss": { "id": 5804, "name": "Hàn Hư Viên Vương" }
+  },
+  "63": {
+    "normal": [{ "id": 6301, "name": "Âm Trúc Kiếm Linh" }, { "id": 6302, "name": "Dương Trúc Kiếm Linh" }],
+    "elite": { "id": 6303, "name": "Hộ Pháp Càn Khôn" },
+    "boss": { "id": 6304, "name": "Song Sinh Trúc Yêu" }
+  },
+  "72": {
+    "normal": [{ "id": 7201, "name": "Mê Điệp" }, { "id": 7202, "name": "Mộc Ngẫu Hoa Linh" }],
+    "elite": { "id": 7203, "name": "Hồng Y Trận Sư" },
+    "boss": { "id": 7204, "name": "Thiên Diện Hoa Mẫu" }
+  },
+  "69": {
+    "normal": [{ "id": 6901, "name": "Lôi Điểu" }, { "id": 6902, "name": "Điện Xà" }],
+    "elite": { "id": 6903, "name": "Chấp Kiếp Kiếm Sứ" },
+    "boss": { "id": 6904, "name": "Cửu Tiêu Lôi Long" }
+  },
+  "89": {
+    "normal": [{ "id": 8901, "name": "Vân Hạc" }, { "id": 8902, "name": "Thủ Đài Tiên Binh" }],
+    "elite": { "id": 8903, "name": "Tiếp Dẫn Sứ" },
+    "boss": { "id": 8904, "name": "Vô Danh Trích Tiên" }
+  },
+  "91": {
+    "normal": [{ "id": 9101, "name": "Ngọc Giác Lộc" }, { "id": 9102, "name": "Nham Linh" }],
+    "elite": { "id": 9103, "name": "Địa Mạch Vu Sư" },
+    "boss": { "id": 9104, "name": "Phụ Sơn Huyền Quy" }
+  },
+  "93": {
+    "normal": [{ "id": 9301, "name": "Vân Hồ" }, { "id": 9302, "name": "Thanh Loan" }],
+    "elite": { "id": 9303, "name": "Ngự Thú Tiên Sư" },
+    "boss": { "id": 9304, "name": "Thôn Vân Bạch Trạch" }
+  },
+  "96": {
+    "normal": [{ "id": 9601, "name": "Tàn Kiếm Linh" }, { "id": 9602, "name": "Kiếm Trì Thủ Vệ" }],
+    "elite": { "id": 9603, "name": "Ngự Kiếm Thiết Kỵ" },
+    "boss": { "id": 9604, "name": "Vô Phong Kiếm Tiên" }
+  },
+  "98": {
+    "normal": [{ "id": 9801, "name": "Băng Hồ" }, { "id": 9802, "name": "Tuyết Kỵ" }],
+    "elite": { "id": 9803, "name": "Huyền Sương Kỵ Tướng" },
+    "boss": { "id": 9804, "name": "Bạch Dạ Băng Hoàng" }
+  },
+  "100": {
+    "normal": [{ "id": 10001, "name": "Ngân Lân Ngư" }, { "id": 10002, "name": "Vong Hồn Lữ Khách" }],
+    "elite": { "id": 10003, "name": "Người Lái Đò Mù" },
+    "boss": { "id": 10004, "name": "Thiên Hà Cự Côn" }
+  },
+  "104": {
+    "normal": [{ "id": 10401, "name": "Phi Kiếm Đồng Tử" }, { "id": 10402, "name": "Tuần Lộ Kiếm Vệ" }],
+    "elite": { "id": 10403, "name": "Thần Hành Kiếm Sứ" },
+    "boss": { "id": 10404, "name": "Vấn Thiên Kiếm Tổ" }
+  },
+  "107": {
+    "normal": [{ "id": 10701, "name": "Phù Văn Thạch Nhân" }, { "id": 10702, "name": "Bích Họa Linh" }],
+    "elite": { "id": 10703, "name": "Thiết Dực Đạo Nhân" },
+    "boss": { "id": 10704, "name": "Vạn Pháp Chân Quân" }
+  },
+  "109": {
+    "normal": [{ "id": 10901, "name": "Tinh Hỏa Trùng" }, { "id": 10902, "name": "Tuần Tinh Vệ" }],
+    "elite": { "id": 10903, "name": "Thủ Lâu Đao Tướng" },
+    "boss": { "id": 10904, "name": "Trích Tinh Lão Nhân" }
+  },
+  "111": {
+    "normal": [{ "id": 11101, "name": "Giới Môn Thú" }, { "id": 11102, "name": "Hắc Giáp Tiên Binh" }],
+    "elite": { "id": 11103, "name": "Phá Giới Thiết Kỵ" },
+    "boss": { "id": 11104, "name": "Bất Động Tiên Vương" }
+  },
+  "112": {
+    "normal": [{ "id": 11201, "name": "Bạch Ngọc Vệ" }, { "id": 11202, "name": "Kim Ô" }],
+    "elite": { "id": 11203, "name": "Hộ Điện La Hán" },
+    "boss": { "id": 11204, "name": "Tàn Hồn Tiên Đế" }
+  },
+  "116": {
+    "normal": [{ "id": 11601, "name": "Đoạn Kiếm Thần Hồn" }, { "id": 11602, "name": "Thực Thần Ưng" }],
+    "elite": { "id": 11603, "name": "Vô Chủ Kiếm Thần" },
+    "boss": { "id": 11604, "name": "Thần Tướng Không Đầu" }
+  },
+  "117": {
+    "normal": [{ "id": 11701, "name": "Tinh Tủy Trùng" }, { "id": 11702, "name": "Xích Tinh Thú" }],
+    "elite": { "id": 11703, "name": "Tinh Hạch Thần Vệ" },
+    "boss": { "id": 11704, "name": "Dung Tinh Cự Nhân" }
+  },
+  "118": {
+    "normal": [{ "id": 11801, "name": "Mai Cốt Binh" }, { "id": 11802, "name": "Dẫn Hồn Đăng" }],
+    "elite": { "id": 11803, "name": "Câu Hồn Quỷ Sứ" },
+    "boss": { "id": 11804, "name": "U Đô Minh Chủ" }
+  },
+  "123": {
+    "normal": [{ "id": 12301, "name": "Xích Sa Lang" }, { "id": 12302, "name": "Sa Ảnh Binh" }],
+    "elite": { "id": 12303, "name": "Hoàng Kim Thánh Vệ" },
+    "boss": { "id": 12304, "name": "Liệt Nhật Thần Quân" }
+  },
+  "124": {
+    "normal": [{ "id": 12401, "name": "Thần Cốt Binh" }, { "id": 12402, "name": "Ma Nhãn" }],
+    "elite": { "id": 12403, "name": "Thủ Lăng Thần Tướng" },
+    "boss": { "id": 12404, "name": "Bất Hủ Thi Vương" }
+  },
+  "127": {
+    "normal": [{ "id": 12701, "name": "Ma Cổ Trùng" }, { "id": 12702, "name": "Vực Sâu Ma Nhãn" }],
+    "elite": { "id": 12703, "name": "Chú Mệnh Cổ Sư" },
+    "boss": { "id": 12704, "name": "Thái Cổ Ma Đế" }
+  },
+  "128": {
+    "normal": [{ "id": 12801, "name": "Tinh Sa Linh" }, { "id": 12802, "name": "Du Tinh Kình" }],
+    "elite": { "id": 12803, "name": "Chấp Đạo Linh Đồng" },
+    "boss": { "id": 12804, "name": "Vạn Đạo Cự Long" }
+  },
+  "131": {
+    "normal": [{ "id": 13101, "name": "Hư Không Thủy Mẫu" }, { "id": 13102, "name": "Phệ Giới Ngư" }],
+    "elite": { "id": 13103, "name": "Liệt Không Hành Giả" },
+    "boss": { "id": 13104, "name": "Vô Tướng Uyên Chủ" }
+  },
+  "132": {
+    "normal": [{ "id": 13201, "name": "Tàn Binh Viễn Cổ" }, { "id": 13202, "name": "Mọt Thời Gian" }],
+    "elite": { "id": 13203, "name": "Quỷ Diện Sử Quan" },
+    "boss": { "id": 13204, "name": "Kẻ Chôn Vùi Kỷ Nguyên" }
+  },
+  "134": {
+    "normal": [{ "id": 13401, "name": "Hỗn Độn Thạch Thai" }, { "id": 13402, "name": "Hỗn Nguyên Lôi Thú" }],
+    "elite": { "id": 13403, "name": "Phân Thiên Ma Ảnh" },
+    "boss": { "id": 13404, "name": "Khai Thiên Cự Thần" }
+  },
+  "137": {
+    "normal": [{ "id": 13701, "name": "Đào Hoa Linh" }, { "id": 13702, "name": "Vô Tâm Thú" }],
+    "elite": { "id": 13703, "name": "Người Giữ Gốc Đào" },
+    "boss": { "id": 13704, "name": "Bản Ngã Hồng Mông" }
+  }
+}

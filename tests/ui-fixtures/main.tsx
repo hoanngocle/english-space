@@ -8,6 +8,11 @@ import AdminUsers from '../../resources/js/pages/Admin/Users';
 import AchievementsIndex from '../../resources/js/pages/Achievements/Index';
 import ExamPractice from '../../resources/js/pages/Exams/Practice';
 import Welcome from '../../resources/js/pages/Welcome';
+import Shop from '../../resources/js/pages/Idle/Shop';
+import offers from '../../database/content/progression/idle-shop.v1.json';
+import Cultivation from '../../resources/js/pages/Idle/Cultivation';
+import Equipment from '../../resources/js/pages/Idle/Equipment';
+import Crafting from '../../resources/js/pages/Idle/Crafting';
 
 const screen = new URLSearchParams(location.search).get('screen') ?? 'vocabulary';
 const pages = {
@@ -19,13 +24,17 @@ const pages = {
     exam: ExamPractice,
     expired: ExamPractice,
     home: Welcome,
+    market: Shop,
+    cultivation: Cultivation,
+    equipment: Equipment,
+    crafting: Crafting,
 };
 const component = screen in pages ? (screen as keyof typeof pages) : 'vocabulary';
 const progression = {
     level: 12,
     totalExp: 3700,
     realmName: 'Trúc Cơ',
-    realmKey: 'fixture',
+    realmKey: 'foundation_establishment',
     stageName: 'Sơ Kỳ',
     currentLevelExp: 130,
     expToNextLevel: 300,
@@ -34,6 +43,18 @@ const progression = {
 };
 const props = {
     ...fixture,
+    shop: {
+        offers,
+        level: 1,
+        used: 8,
+        capacity: 100,
+        pending: false,
+        stacks: [],
+        stoneTenths: 1505,
+        history: [
+            { id: 1, at: '2026-12-13T08:30:00Z', order: { name: offers[0].name, quantity: 1, total: offers[0].price } },
+        ],
+    },
     navigation: fixture.lessons.filter((lesson) => lesson.source === 'essential'),
     ...(screen === 'history' && {
         lesson: fixture.firstLesson,
@@ -46,6 +67,24 @@ const props = {
     today: '2026-12-11',
     part: 5,
     progression,
+    cultivation: {
+        level: 1,
+        stage: null,
+        totalExp: 24,
+        levelExp: 0,
+        nextLevelExp: 32,
+        realm: { id: 1, name: 'Phàm Nhân', key: 'mortal' },
+        pills: 0,
+        locked: false,
+        grounds: ['Ngọa Hổ Lĩnh'],
+        target: {
+            realm: { id: 2, name: 'Luyện Khí', key: 'qi_refining' },
+            exp: 32,
+            ground: 'Dẫn Linh Khê',
+            pill: 'Dẫn Khí Đan',
+            recipe: 10002,
+        },
+    },
     data: {
         current: 3,
         longest: 7,

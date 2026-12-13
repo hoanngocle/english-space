@@ -1,0 +1,961 @@
+* {
+    box-sizing: border-box;
+}
+:root {
+    --gold: #ffdf91;
+    --rim: #bd914e;
+    --ink: #0a1c22;
+    --jade: #83ffe0;
+    --shadow: 0 2px 3px #020706, 0 0 4px #020706;
+    --frame: inset 0 0 0 2px #291d11, inset 0 0 0 3px #cbb58077, 0 3px 12px #00141598;
+}
+body {
+    margin: 0;
+    background: var(--ink);
+    color: #fff6db;
+    font:
+        15px/1.4 'Segoe UI',
+        sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+button,
+input {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+button {
+    padding: 0;
+    background: none;
+    border: 0;
+    text-shadow: var(--shadow);
+}
+button:hover:enabled {
+    color: #fff;
+    filter: brightness(1.2);
+}
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #ffec9c;
+    outline-offset: 3px;
+}
+button:disabled {
+    cursor: default;
+    filter: grayscale(0.85);
+    opacity: 0.7;
+}
+b,
+strong {
+    color: var(--gold);
+}
+strong,
+h2,
+h3,
+.jade,
+.location,
+nav {
+    font-family: var(--font-georgia);
+}
+h2,
+h3 {
+    text-align: center;
+    margin: 0 0 16px;
+    color: var(--gold);
+}
+kbd {
+    font:
+        12px 'Segoe UI',
+        sans-serif;
+    color: #ffedbe;
+}
+.row,
+.wealth,
+.wealth span,
+.reward,
+.tracker h2,
+label,
+nav,
+.jade {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.row {
+    justify-content: space-between;
+}
+main {
+    position: relative;
+    isolation: isolate;
+    height: 100dvh;
+    min-height: 540px;
+    overflow: hidden;
+    text-shadow: var(--shadow);
+}
+.world,
+main::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+main::before {
+    content: '';
+    background:
+        linear-gradient(#02151db3, transparent 20%, transparent 68%, #021518b0 92%, #041218),
+        radial-gradient(ellipse, transparent 48%, #00161c55);
+    z-index: -1;
+}
+.icon {
+    display: inline-block;
+    vertical-align: middle;
+    width: 1.65em;
+    aspect-ratio: 1;
+    background: url('../../public/idle/assets/hud.webp') 0 0/400% 300%;
+    flex: none;
+    filter: drop-shadow(0 2px 2px #080b0d);
+}
+.bag {
+    background-position: 33.333% 0;
+}
+.lotus {
+    background-position: 66.667% 0;
+}
+.furnace {
+    background-position: 100% 0;
+}
+.shop {
+    background-position: 0 50%;
+}
+.hammer {
+    background-position: 33.333% 50%;
+}
+.scroll {
+    background-position: 66.667% 50%;
+}
+.swords {
+    background-position: 100% 50%;
+}
+.stones {
+    background-position: 0 100%;
+}
+.gem {
+    background-position: 33.333% 100%;
+}
+.pill {
+    background-position: 66.667% 100%;
+}
+.armor {
+    background-position: 100% 100%;
+}
+header,
+.location,
+.compass,
+.tracker,
+.journal,
+nav,
+.actor {
+    position: absolute;
+}
+header {
+    top: 20px;
+    left: 22px;
+}
+.profile {
+    display: flex;
+    align-items: center;
+}
+.face,
+.compass {
+    border: 3px ridge #f9d586;
+    border-radius: 50%;
+    background: radial-gradient(#308084, #101619);
+    box-shadow:
+        0 0 0 2px #452f19,
+        0 0 0 3px #cda765,
+        0 3px 9px #000;
+}
+.face {
+    width: 90px;
+    height: 90px;
+    position: relative;
+}
+.face i {
+    width: 100%;
+    border-radius: 50%;
+    transform: scale(1.03);
+}
+.face b {
+    position: absolute;
+    bottom: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 2px ridge #f6d188;
+    background: #182325;
+    border-radius: 50%;
+    width: 29px;
+    line-height: 25px;
+    font: bold 17px/25px var(--font-georgia);
+}
+.vitals {
+    width: 234px;
+    margin-left: -14px;
+    padding: 5px 13px 9px 22px;
+    border-block: 1px solid var(--rim);
+    background: linear-gradient(95deg, #07181c, #081c22eb 88%, transparent);
+    font-size: 14px;
+    color: #fbe1a9;
+}
+.vitals strong {
+    font-size: 19px;
+}
+.meter,
+.life {
+    display: block;
+    border-radius: 1px 10px 10px 1px;
+    border: 1px solid #d3ae69;
+    background: #191716;
+    margin-top: 4px;
+    box-shadow: 0 1px 3px black;
+}
+.meter {
+    font:
+        bold 12px/16px 'Segoe UI',
+        sans-serif;
+    color: white;
+}
+.hp,
+.life {
+    background: linear-gradient(#f5684c, #bc261d 50%, #711016 85%, #b72d18);
+}
+.exp {
+    background:
+        linear-gradient(#6bf4e1, #0c948e 55%, #095c63) left/56.25% 100% no-repeat,
+        #07161e;
+}
+.wealth {
+    margin: 8px 0 0 69px;
+    justify-content: center;
+    gap: 22px;
+    background: linear-gradient(90deg, transparent, #08161fed 18% 78%, transparent);
+    font-weight: 600;
+    font-size: 14px;
+}
+.wealth i {
+    width: 20px;
+}
+.location {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 300px;
+    padding: 10px 25px 19px;
+    background: linear-gradient(90deg, transparent, #061d21e8 28% 72%, transparent);
+    mask-image: linear-gradient(black 80%, transparent);
+}
+.location span {
+    display: block;
+    font:
+        600 13px 'Segoe UI',
+        sans-serif;
+    letter-spacing: 2px;
+    color: #fff2cd;
+}
+.location strong {
+    display: block;
+    font-size: 25px;
+    padding: 3px 0 6px;
+    background: linear-gradient(90deg, transparent, #ddb86b, transparent) bottom/100% 1px no-repeat;
+}
+.location strong::before,
+.location strong::after {
+    content: '✧';
+    margin: 0 12px;
+    font-size: 0.8em;
+}
+.compass {
+    top: 22px;
+    right: 32px;
+    width: clamp(110px, 16vh, 162px);
+    aspect-ratio: 1;
+}
+.compass svg {
+    display: block;
+    border-radius: 50%;
+    background:
+        linear-gradient(#19362d59, #19362d59),
+        url('../../public/idle/assets/ngoa-ho-linh.webp') center/cover;
+    box-shadow: inset 0 0 12px 4px #071513;
+}
+.compass span {
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 4px 14px;
+    border: 1px solid var(--rim);
+    background: var(--ink);
+    color: var(--gold);
+    box-shadow: var(--frame);
+}
+.actor {
+    bottom: 33%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+}
+.player {
+    left: 40%;
+    width: min(17vw, 29vh);
+}
+.tiger {
+    left: 59%;
+    width: min(19vw, 33vh);
+    bottom: 35%;
+}
+.actor img {
+    width: 100%;
+    display: block;
+    filter: drop-shadow(0 2px 1px #3819007d);
+}
+.actor::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 6% -4%;
+    height: 19%;
+    background: radial-gradient(ellipse, #2e1d12b0, transparent 70%);
+}
+.actor b {
+    display: block;
+    color: #84ffb6;
+    font-size: 17px;
+    line-height: 1.7;
+    text-shadow:
+        0 1px 2px black,
+        0 0 2px black,
+        0 0 4px black,
+        0 0 5px black;
+}
+.tiger b {
+    color: #ffdf7a;
+}
+.life {
+    width: 48%;
+    height: 7px;
+    margin: 0 auto 7px;
+    border-radius: 4px;
+}
+.damage {
+    position: absolute;
+    top: 5%;
+    left: 63%;
+    font: bold 32px var(--font-georgia);
+    color: #fff2a2;
+    opacity: 0;
+}
+.hunting .damage {
+    animation: hit 1s ease-out infinite;
+}
+.hunting .tiger::after {
+    content: '';
+    position: absolute;
+    left: 5%;
+    top: 55%;
+    width: 53%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    transform: rotate(-36deg);
+    box-shadow: 0 0 9px #6ffded;
+    animation: flash 1s ease-out infinite;
+}
+@keyframes flash {
+    0% {
+        opacity: 1;
+    }
+    28%,
+    100% {
+        opacity: 0;
+    }
+}
+.hunting .life {
+    transform-origin: left;
+    animation: health 5s steps(5) infinite;
+}
+@keyframes hit {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-56px);
+    }
+}
+@keyframes health {
+    to {
+        transform: scaleX(0);
+    }
+}
+.tracker {
+    right: 0;
+    top: 32%;
+    width: 242px;
+    padding: 0 16px 20px 26px;
+    background: linear-gradient(90deg, transparent, #041921bd 15%, #03141ccd);
+    font-size: 15px;
+}
+.tracker h2 {
+    margin: 0 -16px 8px -26px;
+    padding: 6px 16px 6px 22px;
+    background: linear-gradient(90deg, transparent, #0e3437 18%, #0c2127);
+    border-block: 1px solid #dec27a99;
+    font-size: 17px;
+}
+time {
+    margin-left: auto;
+    font:
+        600 15px 'Segoe UI',
+        sans-serif;
+    color: var(--jade);
+}
+p {
+    margin: 6px 0;
+}
+.reward {
+    font-size: 14px;
+    color: var(--jade);
+    margin-bottom: 12px;
+    gap: 5px;
+}
+.reward i {
+    width: 19px;
+}
+label {
+    cursor: pointer;
+    font-size: 14px;
+}
+input[type='checkbox'] {
+    accent-color: #077a67;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+.boss {
+    margin-top: 15px;
+    width: 100%;
+    padding: 8px;
+    background: linear-gradient(#953828, #541919);
+    border: 1px solid #d5ad6b;
+    box-shadow: var(--frame);
+    font-weight: bold;
+    color: #ffe7ac;
+}
+.journal {
+    left: 0;
+    bottom: 96px;
+    width: min(365px, 36vw);
+    padding: 0 12px 13px 20px;
+    background: linear-gradient(90deg, #04141cda, #04141ca6 74%, transparent);
+    font-size: 14px;
+}
+.journal div {
+    display: flex;
+    border-bottom: 1px solid #ffe3986e;
+}
+.journal button,
+.categories button,
+.wares button {
+    padding: 7px 12px;
+    border-bottom: 2px solid transparent;
+}
+button[aria-pressed='true'] {
+    color: var(--gold);
+    background: linear-gradient(transparent, #af833450);
+    border-color: var(--rim);
+}
+ol {
+    padding: 0;
+    margin: 6px 0 0;
+    list-style: none;
+    min-height: 65px;
+    line-height: 1.6;
+}
+li span {
+    color: var(--jade);
+}
+nav {
+    bottom: 0;
+    width: 100%;
+    justify-content: center;
+    padding: 8px 0;
+    gap: clamp(6px, 1vw, 20px);
+    background: linear-gradient(90deg, transparent, #04181eef 27% 73%, transparent);
+    border-top: 1px solid #b08e5569;
+}
+nav button:not(.jade) {
+    width: 82px;
+    position: relative;
+    font-size: 14px;
+    color: #ffedbf;
+    white-space: nowrap;
+}
+nav button:not(.jade) .icon {
+    display: block;
+    width: 48px;
+    margin: 0 auto 4px;
+    border-radius: 6px;
+    border: 1px solid #e2bd7c;
+    background-color: #102729;
+    box-shadow: var(--frame);
+}
+nav kbd {
+    position: absolute;
+    top: -4px;
+    right: 8px;
+    background: #101817;
+    border: 1px solid var(--rim);
+    padding: 0 3px;
+    border-radius: 3px;
+}
+.jade {
+    justify-content: center;
+    min-height: 54px;
+    padding: 8px 30px;
+    margin: 0 auto;
+    font-weight: bold;
+    font-size: 17px;
+    border-image: url('../../public/ui/assets/jade-button.png') 64 160 fill / 20px 48px;
+    filter: drop-shadow(0 2px 5px #0008);
+}
+#hunt {
+    width: 220px;
+    min-height: 66px;
+    font-size: 21px;
+    margin: 0 10px;
+    border-image-width: 24px 55px;
+}
+dialog {
+    position: fixed;
+    inset: 0;
+    width: min(386px, 94vw);
+    max-height: 90dvh;
+    margin: auto;
+    padding: 22px;
+    background: radial-gradient(ellipse at top, #254548, #0d2228 60%, #08161e);
+    border: 2px ridge #ffe0a0;
+    box-shadow:
+        var(--frame),
+        0 5px 45px #0007;
+    color: inherit;
+    text-shadow: var(--shadow);
+    scrollbar-width: thin;
+}
+dialog::backdrop {
+    background: #03111970;
+}
+dialog h2 {
+    padding: 0 16px 10px;
+    font-size: 20px;
+    border-bottom: 1px solid #968051;
+}
+dialog h3 {
+    margin: 12px 0;
+}
+dialog .row {
+    padding: 8px 0;
+    border-bottom: 1px solid #ceac6240;
+}
+dialog .jade {
+    margin: 16px auto 0;
+}
+.close {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 34px;
+    height: 34px;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--gold);
+}
+.wares {
+    display: flex;
+    margin: 14px 0;
+}
+.large {
+    display: block;
+    width: 80px;
+    margin: 14px auto;
+}
+input[type='number'] {
+    width: 68px;
+    color: var(--ink);
+    padding: 4px;
+}
+@media (max-width: 1000px) {
+    .location {
+        min-width: 210px;
+        left: 58%;
+        padding-inline: 0;
+    }
+    .location strong {
+        font-size: 18px;
+    }
+    .tracker {
+        width: 209px;
+        font-size: 14px;
+        padding-right: 9px;
+    }
+    .tracker h2 {
+        font-size: 15px;
+        gap: 5px;
+    }
+    .reward {
+        font-size: 13px;
+    }
+    .player {
+        left: 33%;
+    }
+    .tiger {
+        left: 55%;
+    }
+    .journal {
+        width: 350px;
+    }
+    nav {
+        gap: 4px;
+    }
+    #hunt {
+        width: 185px;
+        margin: 0;
+        font-size: 18px;
+    }
+}
+@media (max-width: 800px) {
+    main {
+        min-height: 640px;
+    }
+    header {
+        left: 12px;
+        top: 14px;
+    }
+    .face {
+        width: 60px;
+        height: 60px;
+    }
+    .face b {
+        font-size: 14px;
+        line-height: 20px;
+        width: 24px;
+    }
+    .vitals {
+        width: 168px;
+        font-size: 12px;
+        padding: 3px 9px 5px 19px;
+    }
+    .vitals strong {
+        font-size: 15px;
+    }
+    .meter {
+        font-size: 11px;
+        line-height: 13px;
+        margin-top: 3px;
+    }
+    .wealth {
+        margin-left: 18px;
+        gap: 16px;
+        font-size: 13px;
+    }
+    .compass {
+        width: 72px;
+        top: 14px;
+        right: 15px;
+    }
+    .compass span {
+        font-size: 12px;
+        padding: 3px 9px;
+    }
+    kbd {
+        display: none;
+    }
+    .location {
+        top: 112px;
+        left: 50%;
+        padding: 4px 0 12px;
+        min-width: 230px;
+    }
+    .location span {
+        font-size: 11px;
+    }
+    .location strong {
+        font-size: 20px;
+    }
+    .actor {
+        bottom: 46%;
+    }
+    .actor b {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+    .player {
+        width: min(37vw, 21vh);
+        left: max(30%, 50% - 12vh);
+    }
+    .tiger {
+        width: min(40vw, 24vh);
+        left: min(70%, 50% + 12vh);
+        bottom: 47%;
+    }
+    .life {
+        height: 5px;
+    }
+    .tracker {
+        top: auto;
+        bottom: 162px;
+        width: 100%;
+        padding: 0 14px 10px;
+        background: #041921cf;
+        font-size: 13px;
+    }
+    .tracker h2 {
+        font-size: 15px;
+        margin: 0 -14px 5px;
+        padding: 5px 14px;
+    }
+    .details p {
+        width: fit-content;
+        margin: 2px 0;
+    }
+    .details label {
+        position: absolute;
+        right: 14px;
+        bottom: 22px;
+        font-size: 13px;
+        gap: 4px;
+    }
+    .journal {
+        bottom: 257px;
+        font-size: 12px;
+        width: 100%;
+        padding: 0 12px 5px;
+    }
+    .journal div {
+        display: none;
+    }
+    ol {
+        min-height: 19px;
+        margin: 0;
+    }
+    li:not(:last-child) {
+        display: none;
+    }
+    nav {
+        height: 80px;
+        background: #06171bf5;
+        gap: 0;
+        justify-content: space-evenly;
+    }
+    nav button:not(.jade) {
+        font:
+            600 clamp(10px, 3vw, 13px) 'Segoe UI',
+            sans-serif;
+        width: 16.5%;
+    }
+    nav button:not(.jade) .icon {
+        width: 41px;
+    }
+    #hunt,
+    .boss {
+        position: absolute;
+        width: 46%;
+        padding: 0 5px;
+        margin: 0;
+        font-size: 16px;
+        min-height: 48px;
+    }
+    #hunt {
+        bottom: 95px;
+        left: 51%;
+        border-image-width: 17px 34px;
+    }
+    .boss {
+        bottom: -67px;
+        right: 51%;
+        min-height: 44px;
+        font-size: 14px;
+    }
+}
+@media (max-height: 720px) and (max-width: 800px) {
+    .location {
+        top: 110px;
+    }
+    .actor {
+        bottom: 45%;
+    }
+    .player {
+        width: min(31vw, 16vh);
+    }
+    .tiger {
+        width: min(35vw, 19vh);
+    }
+    .tiger b {
+        font-size: 13px;
+    }
+}
+@media (max-height: 690px) and (min-width: 801px) {
+    .tracker {
+        top: 30%;
+    }
+    .journal {
+        width: 290px;
+        font-size: 12px;
+    }
+    .journal li:not(:last-child) {
+        display: none;
+    }
+    ol {
+        min-height: 20px;
+    }
+}
+@media (max-height: 639px) and (max-width: 800px) {
+    main {
+        min-height: 560px;
+    }
+    .actor {
+        bottom: 285px;
+    }
+    .player {
+        width: min(30vw, 90px);
+    }
+    .tiger {
+        width: min(33vw, 101px);
+    }
+    .location {
+        padding-block: 0 5px;
+    }
+    .location span {
+        display: none;
+    }
+    .location strong {
+        font-size: 17px;
+    }
+}
+@media (orientation: landscape) and (max-height: 539px) and (min-width: 560px) {
+    main {
+        min-height: 320px;
+    }
+    header {
+        top: 8px;
+        left: 9px;
+        zoom: 0.78;
+    }
+    .compass {
+        top: 9px;
+        right: 18px;
+        width: 65px;
+    }
+    .compass span {
+        font-size: 11px;
+        padding: 3px 8px;
+    }
+    .location {
+        top: 0;
+        left: 52%;
+        min-width: 176px;
+        padding: 6px 0;
+    }
+    .location span,
+    kbd,
+    .journal div,
+    .journal li:not(:last-child) {
+        display: none;
+    }
+    .location strong {
+        font-size: 15px;
+    }
+    .actor {
+        bottom: 32%;
+    }
+    .player {
+        width: 26vh;
+        left: 31%;
+    }
+    .tiger {
+        width: 29vh;
+        left: 50%;
+    }
+    .actor b {
+        font-size: 12px;
+    }
+    .tracker {
+        top: 90px;
+        bottom: auto;
+        width: 181px;
+        padding: 0 6px 6px 12px;
+        font-size: 12px;
+    }
+    .tracker h2 {
+        margin: 0 -6px 0 -12px;
+        padding: 2px 8px;
+        font-size: 13px;
+    }
+    .reward,
+    .details label {
+        position: static;
+        font-size: 12px;
+        margin: 3px 0;
+    }
+    .boss {
+        position: static;
+        width: 100%;
+        margin-top: 5px;
+        font-size: 13px;
+        padding: 3px;
+        min-height: 30px;
+    }
+    .journal {
+        bottom: 62px;
+        font-size: 11px;
+        padding: 3px 6px;
+    }
+    ol {
+        min-height: 16px;
+        margin: 0;
+    }
+    nav {
+        height: 60px;
+        padding: 0;
+        gap: 0;
+        justify-content: center;
+    }
+    nav button:not(.jade) {
+        width: 12%;
+        font:
+            600 11px 'Segoe UI',
+            sans-serif;
+    }
+    nav button:not(.jade) .icon {
+        width: 32px;
+        margin-bottom: 2px;
+    }
+    #hunt {
+        position: static;
+        width: 26%;
+        padding: 0;
+        min-height: 44px;
+        font-size: 15px;
+        border-image-width: 16px 30px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hunting .damage,
+    .hunting .life {
+        animation: none;
+    }
+    .hunting .tiger::after {
+        display: none;
+    }
+}

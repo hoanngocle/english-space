@@ -10,7 +10,7 @@ const navigation = [
     { id: 'ets', label: 'Luyện đề', icon: 'icon-exam.webp', href: skillPaths.ets },
 ] as const;
 
-export type ActivePage = (typeof navigation)[number]['id'] | 'admin';
+export type ActivePage = (typeof navigation)[number]['id'] | 'admin' | 'idle';
 
 export function Sidebar({ activePage, id, collapsed }: { activePage: ActivePage; id: string; collapsed: boolean }) {
     return (

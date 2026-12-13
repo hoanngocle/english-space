@@ -1,0 +1,380 @@
+.idle-equipment .gear-sheet {
+    max-width: 1120px;
+    margin: 0 auto 40px;
+    color: #173f34;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+
+    h1 {
+        font-size: var(--type-page);
+    }
+    h2 {
+        font-size: var(--type-section);
+        line-height: 1.3;
+    }
+    h3 {
+        font-size: 1.05rem;
+    }
+    .gear-title,
+    nav,
+    .gear-filter,
+    .gear-details header,
+    .gear-forge p {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .gear-title {
+        margin: 0 0 16px;
+        gap: 10px 24px;
+    }
+    .gear-title strong {
+        margin-left: auto;
+        color: #835317;
+        font-size: 1.08rem;
+    }
+    nav a {
+        text-decoration: underline;
+        text-decoration-color: #ae9c63;
+    }
+    .gear-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+    }
+    .gear-hero,
+    .gear-panel {
+        min-width: 0;
+        padding: clamp(18px, 2.2vw, 30px);
+        background: #fff9e9;
+    }
+    .gear-hero {
+        position: sticky;
+        top: 18px;
+        text-align: center;
+        color: #fffae7;
+        text-shadow: 0 1px 4px #08251c;
+    }
+    .gear-hero:after {
+        content: '';
+        position: absolute;
+        inset: 8px;
+        z-index: -1;
+        background:
+            linear-gradient(#102f29e6, #16413833 42%, #0e3226fa 96%),
+            url('../../../../public/cultivation-home/assets/hero-landscape.webp') center/cover;
+    }
+    .gear-hero > p {
+        color: #ffe393;
+        margin: 6px 0;
+    }
+    .gear-hero > p b {
+        font-size: 1.3rem;
+        margin-left: 6px;
+    }
+    .gear-doll {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(5, auto);
+        justify-content: space-between;
+        gap: 8px 0;
+    }
+    .gear-avatar {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center bottom;
+        mask-image: linear-gradient(#000 85%, transparent);
+    }
+    .gear-slot {
+        display: grid;
+        justify-items: center;
+        gap: 2px;
+        width: 78px;
+        font-size: 0.78rem;
+        text-shadow:
+            0 1px 4px #0b261e,
+            0 1px 2px #0b261e;
+    }
+    .gear-icon {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 52px;
+        aspect-ratio: 1;
+        border-radius: 8px;
+        border: 2px solid #ad9c6d;
+        background: radial-gradient(#476250, #132c27);
+        box-shadow:
+            inset 0 0 0 2px #091c19,
+            0 2px 5px #1c2d2540;
+        color: #fff6c4;
+        font-size: 12px;
+    }
+    .gear-icon img {
+        width: 78%;
+        height: 78%;
+        object-fit: contain;
+    }
+    .gear-icon b {
+        position: absolute;
+        right: 3px;
+        bottom: 0;
+        text-shadow:
+            1px 1px 2px black,
+            -1px -1px 2px black;
+    }
+    .gear-icon:not([data-quality]) img {
+        filter: grayscale(1);
+        opacity: 0.42;
+    }
+    .gear-icon[data-quality='3'] {
+        border-color: #69c498;
+    }
+    .gear-icon[data-quality='4'] {
+        border-color: #6aa6dd;
+    }
+    .gear-icon:is([data-quality='5'], [data-quality='6']) {
+        border-color: #c698ff;
+    }
+    .gear-icon:is([data-quality='7'], [data-quality='8']) {
+        border-color: #ffa84a;
+    }
+    .gear-slot:is(:hover, [aria-pressed='true']) .gear-icon,
+    .gear-icon:is(:hover, [aria-pressed='true']) {
+        outline: 2px solid #edb344;
+        outline-offset: 2px;
+    }
+    .gear-hero dl {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 16px 0 0;
+        font-size: 0.9rem;
+    }
+    .gear-hero dl div + div {
+        border-left: 1px solid #e6d99866;
+    }
+    .gear-hero dd {
+        font-size: 1.2rem;
+        color: #ffe393;
+    }
+    .gear-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        font-size: 0.94rem;
+        scroll-margin-block: 18px 140px;
+    }
+    .gear-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-bottom: 1px solid #c2b890;
+    }
+    .gear-tabs button {
+        padding: 10px 0;
+        border-bottom: 3px solid transparent;
+    }
+    .gear-tabs button[aria-pressed='true'] {
+        color: #16583f;
+        border-color: #28624d;
+        font-weight: 650;
+        background: #e8ebd8;
+    }
+    .gear-notice {
+        text-align: center;
+        position: sticky;
+        top: 4px;
+        z-index: 2;
+        background: #e9efda;
+        color: #174c35;
+    }
+    .gear-notice:empty {
+        display: none;
+    }
+    .gear-notice span {
+        display: block;
+        padding: 6px;
+    }
+    .gear-filter {
+        justify-content: space-between;
+    }
+    select {
+        border: 1px solid #bcb69b;
+        background: #fffcf4;
+        border-radius: 6px;
+        padding: 6px 10px;
+        max-width: 100%;
+    }
+    .gear-bag {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 6px;
+        max-height: 130px;
+        overflow: auto;
+    }
+    .gear-empty {
+        color: #576850;
+    }
+    .gear-guide {
+        display: grid;
+        gap: 16px;
+        margin: 16px 0;
+        justify-items: start;
+    }
+    .gear-details,
+    .gear-forge,
+    .gear-set {
+        border-top: 1px solid #c2b890;
+        padding-top: 14px;
+        display: grid;
+        gap: 8px;
+    }
+    .gear-details header div {
+        flex: 1;
+        min-width: 130px;
+    }
+    .gear-details header img {
+        background: #234437;
+        padding: 5px;
+        border-radius: 8px;
+    }
+    .gear-compare {
+        display: grid;
+        gap: 2px;
+    }
+    .gear-compare div {
+        display: grid;
+        grid-template-columns: 1fr auto minmax(44px, 18%);
+        gap: 6px;
+    }
+    .gear-compare dd {
+        text-align: right;
+    }
+    .gear-compare div:last-child {
+        font-weight: 650;
+    }
+    .gain {
+        color: #217042;
+        font-weight: 600;
+    }
+    .loss {
+        color: #a03e26;
+    }
+    [data-image-button] {
+        min-width: 0;
+        width: min(100%, 260px);
+        justify-self: center;
+        margin-block: 4px;
+        padding-inline: 18px;
+    }
+    .gear-sets {
+        max-height: 450px;
+        overflow: auto;
+        display: grid;
+        gap: 12px;
+    }
+    .gear-set {
+        gap: 4px;
+        color: #59634d;
+    }
+    .gear-set h3 {
+        color: #194838;
+    }
+    .gear-crystals {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .gear-crystals button {
+        display: grid;
+        justify-items: center;
+        gap: 3px;
+        padding: 7px 2px;
+        border: 1px solid #d2c299;
+        border-radius: 8px;
+    }
+    .gear-crystals button[aria-pressed='true'] {
+        background: #e4ecd7;
+        border-color: #256346;
+        box-shadow: inset 0 0 0 1px #256346;
+    }
+    .gear-crystals img {
+        object-fit: contain;
+    }
+    @media (max-height: 740px) {
+        .gear-hero {
+            position: relative;
+            top: auto;
+        }
+    }
+    @media (max-width: 860px) {
+        max-width: 570px;
+        .gear-layout {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .gear-hero {
+            position: relative;
+            top: auto;
+        }
+        .gear-doll {
+            row-gap: 4px;
+        }
+        .gear-slot .gear-icon {
+            width: 44px;
+        }
+        .gear-slot {
+            width: 68px;
+            font-size: 0.72rem;
+        }
+        .gear-title strong {
+            margin-left: 0;
+        }
+    }
+    @media (max-width: 480px) {
+        .gear-panel {
+            font-size: 0.85rem;
+        }
+        .gear-crystals {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .gear-hero dl {
+            font-size: 0.8rem;
+        }
+        .gear-compare div {
+            gap: 2px;
+        }
+        .gear-avatar {
+            object-position: center;
+        }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .gear-notice span {
+            animation: gear-success 0.8s ease-out;
+        }
+    }
+}
+@media (max-width: 600px) {
+    .cultivation-home.idle-equipment .sidebar .main-nav {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .idle-equipment .gear-sheet {
+        padding-bottom: 60px;
+    }
+    .idle-equipment .gear-sheet :is(button, select, a) {
+        scroll-margin-bottom: 145px;
+    }
+}
+@keyframes gear-success {
+    from {
+        background: #ffdc86;
+        box-shadow: 0 0 18px #fbd070;
+    }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="utf-8" />
+        <title>Kiểm tra Kỳ Trân Các</title>
+        <style>
+            iframe {
+                border: 0;
+                height: 940px;
+            }
+            body {
+                margin: 0;
+                display: flex;
+                gap: 8px;
+            }
+            section {
+                flex: none;
+            }
+        </style>
+    </head>
+    <body>
+        <script type="module">
+            for (const width of [320, 390, 768, 1440]) {
+                const section = document.createElement('section');
+                const report = document.createElement('p');
+                const frame = document.createElement('iframe');
+                frame.src = '/tests/ui-fixtures/?screen=market';
+                frame.width = String(width);
+                section.append(report, frame);
+                document.body.append(section);
+                frame.onload = () => {
+                    setInterval(() => {
+                        const doc = frame.contentDocument;
+                        const broken = [...doc.images].filter((img) => !img.naturalWidth);
+                        report.textContent =
+                            width + ' px · rộng ' + doc.documentElement.scrollWidth + ' px · ảnh lỗi ' + broken.length;
+                    }, 500);
+                };
+            }
+        </script>
+    </body>
+</html>

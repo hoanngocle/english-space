@@ -1,0 +1,48 @@
+{
+    "tool": "image_gen",
+    "mapId": 33,
+    "monsterId": 3302,
+    "reference": {
+        "map": "Mai Hoa Lĩnh",
+        "npc": 2009,
+        "model": "ani019"
+    },
+    "assets": [
+        {
+            "file": "ngoa-ho-linh.webp",
+            "source": "exec-85fe8b62-67ae-4f76-9ddf-589b4fbe417d.png",
+            "alpha": false,
+            "prompt": "Create a wide 16:9 landscape environment art plate, the playable mountain pass of an original 2.5D Vietnamese xianxia MMORPG. Very detailed, painterly hand-painted game background in gorgeous luminous jade, deep petrol teal and warm gold with coral red flowering plum trees. Isometric elevated three-quarter camera looking down at a broad sunlit pale worn sandstone cobbled path and flat rock clearing occupying entire middle 60% width from 38% to 75% height, empty for two sprites. The path leads away toward an ornate wooden mountain gate and red hanging banners at upper center left. To right a turquoise waterfall drops into a stream flowing along the right edge, a tiny wooden bridge further off, pine-clad misty jade karst crags layered behind at top. Mossy lanterns, peach blossom trees reaching in from upper left edge, scattered red petals, wildgrass at edges and dark vignette of foliage and rocks framing both bottom corners. Enchanted morning shafts of sunlight. Striking color, crisp brushwork, intricate fine world detail, atmospheric perspective. Edge to edge playable level, no sky. Absolutely no characters, people or animals, no UI, typography, borders, symbols or text.",
+            "width": 1672,
+            "height": 941,
+            "size": 664680
+        },
+        {
+            "file": "kiem-khach.webp",
+            "source": "exec-13810165-d7c8-40d5-9538-0e0d20283ac9.png",
+            "alpha": true,
+            "prompt": "A single original 2.5D hand-painted Vietnamese xianxia RPG player sprite on TRANSPARENT background. One adult male wandering cultivator shown full body including boots, dynamic alert low battle stance, dark high ponytail flowing left, elegant layered ivory and deep turquoise robes with gold piping, long red sash fluttering left, holding a slender straight fantasy jian extended low towards screen RIGHT, wind in the robe hems. His body faces the right side of the picture, viewed from behind at a three-quarter angle slightly above, looking to screen right. Compact heroic proportions, beautiful stylized crisp game illustration, saturated jewel colors, warm sunlight from top left, deep shadows, boldly defined silhouette readable when tiny. Centered, fill square canvas, no cropping, no glow, no effects, no ground or shadow, no UI, no frame or text.",
+            "width": 512,
+            "height": 438,
+            "size": 92776
+        },
+        {
+            "file": "ho-vang.webp",
+            "source": "exec-2ee3a575-1716-478c-bacd-f20d1c3c2607.png",
+            "alpha": true,
+            "prompt": "Single full-body fierce golden Bengal tiger, an original high quality hand-painted 2.5D xianxia RPG monster sprite, standing with four legs planted, crouching in a threatening growl. Facing LEFT and slightly towards viewer, shown in 3/4 side view from slightly above, its head on left and gently curling tail on right. Beautiful golden orange fur, strong black stripes, fluffy white chest, eyes fierce, fangs showing. Warm sunlight top left, deep shadows, saturated, detailed stylized brushwork, crisp bold silhouette readable when small. Isolated on transparent background with margin for tail and paws, animal only, no accessories, no ground or shadow, no UI, no typography.",
+            "width": 512,
+            "height": 261,
+            "size": 66404
+        },
+        {
+            "file": "hud.webp",
+            "source": "exec-2a53aacb-4d35-4482-89f1-8e25018a523a.png",
+            "alpha": true,
+            "prompt": "Create a SINGLE cohesive RPG UI sprite atlas as one transparent landscape 4:3 PNG. A perfectly aligned uniform grid of exactly 4 columns and exactly 3 rows, 12 isolated game icons. Each illustration centered inside its own invisible square with a 12% empty margin on all sides, identical spacing and visual size. NO tile backgrounds, frames, labels, text, letters or numbers. Detailed, crisp, saturated colorful traditional Chinese fantasy RPG inventory art with strong readable silhouettes, carved gold fittings and brilliant highlights, hand painted. Row ONE left to right: 1. young male black high ponytail wuxia hero face portrait with teal collar; 2. brown leather drawstring loot bag tied with red ribbon; 3. glowing blue lotus blossom; 4. ornate Chinese bronze alchemy furnace with small flames. Row TWO left to right: 1. ornate red and gold Chinese pavilion shop; 2. large gold hammer striking a black anvil with sparks; 3. green jade and gold ancient scroll half open; 4. two bright silver crossed Chinese swords with blue hilts. Row THREE left to right: 1. brilliant turquoise crystal cluster currency; 2. purple faceted gemstone; 3. red round magic pill with swirling golden pattern; 4. steel knight breastplate armor with gold details. Keep each element fully within its square, no overlap. Transparent background.",
+            "width": 640,
+            "height": 480,
+            "size": 225906
+        }
+    ]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+    <meta charset="utf-8" />
+    <title>Kiểm tra chế tạo</title>
+    <style>
+        body {
+            margin: 0;
+        }
+        iframe {
+            border: 0;
+            display: block;
+        }
+    </style>
+    <body>
+        <script type="module">
+            const width = Number(new URLSearchParams(location.search).get('width')) || 390;
+            const frame = document.createElement('iframe');
+            frame.width = width;
+            frame.height = width > 960 ? 1000 : 1600;
+            frame.src = '/tests/ui-fixtures/?screen=crafting';
+            document.body.append(frame);
+            frame.onload = () => {
+                const doc = frame.contentDocument;
+                const wait = setInterval(() => {
+                    const sheet = doc.querySelector('.craft-sheet');
+                    if (!sheet || [...doc.images].some((i) => !i.complete)) return;
+                    clearInterval(wait);
+                    const status = document.createElement('output');
+                    const step = sheet.querySelector('#craft-qty');
+                    const submit = sheet.querySelector('[data-image-button]');
+                    const result = {
+                        width,
+                        scroll: doc.documentElement.scrollWidth,
+                        broken: [...doc.images].filter((i) => !i.naturalWidth).length,
+                        square: [...sheet.querySelectorAll('.craft-icon')].every(
+                            (i) => i.offsetWidth === i.offsetHeight,
+                        ),
+                        missing: sheet.textContent.includes('Thiếu 1'),
+                        blocked: submit.disabled,
+                    };
+                    const checkbox = sheet.querySelector('input[type="checkbox"]');
+                    checkbox.click();
+                    setTimeout(() => {
+                        result.open = sheet.querySelectorAll('.craft-list button').length;
+                        checkbox.click();
+                        step.focus();
+                        result.focus = doc.activeElement === step;
+                        sheet.querySelector('[aria-label="Tăng số lượng"]').click();
+                        setTimeout(() => {
+                            result.quantity = step.value;
+                            sheet.querySelector('[aria-label="Giảm số lượng"]').click();
+                            status.textContent = JSON.stringify(result);
+                            document.body.append(status);
+                        }, 20);
+                    }, 20);
+                }, 100);
+            };
+        </script>
+    </body>
+</html>

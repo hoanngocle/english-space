@@ -47,6 +47,37 @@
     --font-heading: var(--font-serif);
 }
 
+:root {
+    --type-caption: 0.75rem;
+    --type-control: 0.875rem;
+    --type-body: 1rem;
+    --type-card: 1.125rem;
+    --type-section: 1.25rem;
+    --type-feature: 1.5rem;
+    --type-page: 1.5rem;
+    --type-hero: 1.75rem;
+    --type-stat: 2rem;
+}
+
+@media (width > 600px) {
+    :root {
+        --type-page: 1.75rem;
+        --type-hero: 2rem;
+        --type-stat: 2.25rem;
+    }
+}
+
+@media (width > 900px) {
+    :root {
+        --type-card: 1.25rem;
+        --type-section: 1.5rem;
+        --type-feature: 1.75rem;
+        --type-page: 2rem;
+        --type-hero: 2.25rem;
+        --type-stat: 2.75rem;
+    }
+}
+
 @layer base {
     b,
     strong,
