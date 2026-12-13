@@ -1,3 +1,4 @@
+import { ImageButton } from '../ui/image-button';
 export function HomeHero() {
     return (
         <section className="hero" aria-labelledby="hero-title">
@@ -10,10 +11,9 @@ export function HomeHero() {
                 <h1 id="hero-title">
                     Học tiếng Anh<span>trên con đường tu luyện.</span>
                 </h1>
-                <a className="jade-button hero-button" href="#skills">
+                <ImageButton className="hero-button" href="#skills">
                     Bắt đầu hành trình
-                    <img className="arrow" src="/cultivation-home/assets/icon-arrow.webp" alt="" />
-                </a>
+                </ImageButton>
             </div>
         </section>
     );

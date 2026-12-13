@@ -1,4 +1,6 @@
+import { ImageButton } from '../../ui/image-button';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import AudioSpeed from './audio-speed';
 
 const stopEvent = 'vocabulary-stop-audio';
 const subscribe = () => () => {};
@@ -89,26 +91,18 @@ export default function SyntheticSpeech({ text, active }: { text: string; active
                 Giọng đọc từ bản chép lời trong sách. Ngữ điệu và tốc độ có thể khác bản thu gốc.
             </p>
             <div className="essential-audioControls">
-                <button type="button" className="study-button primary" disabled={!supported || playing} onClick={play}>
+                <ImageButton type="button" disabled={!supported || playing} onClick={play}>
                     ▶ Nghe bài
-                </button>
-                <button
+                </ImageButton>
+                <ImageButton
                     type="button"
-                    className="study-button"
+
                     disabled={!playing}
                     onClick={() => window.dispatchEvent(new Event(stopEvent))}
                 >
                     ■ Dừng
-                </button>
-                <label className="study-direction">
-                    Tốc độ{' '}
-                    <select value={speed} disabled={playing} onChange={(event) => setSpeed(event.target.value)}>
-                        <option value="0.7">0.7×</option>
-                        <option value="0.85">0.85×</option>
-                        <option value="1">1×</option>
-                        <option value="1.15">1.15×</option>
-                    </select>
-                </label>
+                </ImageButton>
+                <AudioSpeed value={speed} onChange={setSpeed} disabled={playing} />
             </div>
             <p className="study-hint" role="status">
                 {supported === false

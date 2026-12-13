@@ -2,10 +2,11 @@ use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::prelude::*;
 
 use crate::http::handlers::{
-    achievements, admin_users, exam_practice, exams, grammar, grammar_lessons, pronunciations, sessions, vocabulary,
-    vocabulary_history, vocabulary_lessons, welcome,
+    achievements, admin_users, essential_sessions, exam_practice, exams, grammar, grammar_lessons, idle_cultivation,
+    idle_inventory, pronunciations, sessions, vocabulary, vocabulary_history, vocabulary_lessons, vocabulary_sessions,
+    welcome, wiki, wiki_items, wiki_shops,
 };
-use crate::http::handlers::{idle_crafting, idle_cultivation, idle_equipment, idle_inventory, idle_shop};
+use crate::http::handlers::{idle_crafting, idle_equipment, idle_shop};
 
 pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
@@ -34,6 +35,9 @@ pub fn routes(route: &mut Router) {
         route.post("/api/tu-tien/tui-do", idle_inventory::store);
         route.get("/api/tts", pronunciations::show);
         route.get("/api/learning", vocabulary_history::show);
+        route.post("/api/learning", vocabulary_sessions::store);
+        route.get("/api/essential", essential_sessions::index);
+        route.post("/api/essential", essential_sessions::store);
         route.get("/tu-vung", vocabulary::index);
         route.get("/vocabulary", vocabulary::index);
         route.get("/tu-vung/lesson-1/lich-su", vocabulary_history::index);
@@ -45,6 +49,9 @@ pub fn routes(route: &mut Router) {
         route.get("/ets-2024/{test}", exams::show);
         route.get("/ets-2024/{test}/practice", exam_practice::show);
         route.get("/achievements", achievements::index);
+        route.get("/wiki", wiki::index);
+        route.get("/wiki/vat-pham", wiki_items::index);
+        route.get("/wiki/cua-hang", wiki_shops::index);
         route.get("/admin/users", admin_users::index);
     });
 

@@ -1,13 +1,10 @@
-.cultivation-home.learning-page .vocab-wordSection.vocab-lessonWordList {
+.cultivation-home.learning-page .vocab-lessonWordList {
     --word-list-ink: #173d2d;
     --word-list-muted: #4e6258;
     --word-list-border: #d8cfad;
     --word-list-paper: #fcfaf3d9;
 
     container: lesson-word-list / inline-size;
-    padding: 0;
-    border: 0;
-    background: transparent;
 
     .vocab-wordToolbar,
     .vocab-orderToolbar {
@@ -21,13 +18,12 @@
         margin-bottom: 9px;
     }
 
-    .vocab-wordToolbar h2,
-    .vocab-wordToolbar h3 {
+    .vocab-wordToolbar h2 {
         display: flex;
         align-items: center;
         gap: 10px;
         color: var(--word-list-ink);
-        font: italic 500 clamp(23px, 2.4vw, 30px) / 1.2 var(--font-serif);
+        font: italic 500 var(--type-section)/1.25 var(--font-serif);
     }
 
     .vocab-wordToolbar h2 img {
@@ -35,10 +31,11 @@
         flex: none;
     }
 
-    .vocab-wordToolbar p,
-    .vocab-orderToolbar p {
+    .vocab-wordToolbar p {
         color: var(--word-list-muted);
-        font-size: 15px;
+        font-size: var(--type-control);
+        line-height: 1.4;
+        margin: 6px 0 0;
     }
 
     .vocab-wordToolbar .vocab-search {
@@ -47,8 +44,7 @@
         padding: 8px 15px;
     }
 
-    .vocab-search,
-    .vocab-orderToolbar select {
+    .vocab-search {
         border: 1px solid var(--word-list-border);
         border-radius: 10px;
         background: var(--word-list-paper);
@@ -57,21 +53,18 @@
 
     .vocab-search input,
     .vocab-orderToolbar {
-        font-size: 15px;
+        font-size: var(--type-body);
     }
 
     .vocab-orderToolbar {
         margin-bottom: 12px;
-    }
-
-    .vocab-orderToolbar label {
-        gap: 20px;
+        font-size: var(--type-control);
     }
 
     .vocab-orderToolbar select {
-        min-height: 40px;
-        width: 185px;
-        padding: 6px 12px;
+        block-size: 44px;
+        padding-block: 0;
+        line-height: 1.4;
     }
 
     .vocab-words {
@@ -88,6 +81,7 @@
         isolation: isolate;
         display: grid;
         grid-template-columns: auto minmax(0, 1fr) minmax(0, 2.5fr) auto;
+        grid-template-rows: minmax(var(--word-row-height, 58px), auto);
         align-items: center;
         gap: 8px clamp(14px, 2.4cqi, 32px);
         min-height: 78px;
@@ -113,32 +107,28 @@
     }
 
     .vocab-wordNumber {
-        align-self: start;
+        align-self: center;
         min-width: 40px;
-        margin-top: 7px;
+        margin-top: 0;
         padding: 2px 5px;
         border: 1px solid #eae3c5;
         border-radius: 7px;
         background: #f5f0df;
         color: var(--word-list-ink);
-        font: 500 16px / 1.15 var(--font-serif);
+        font: 500 var(--type-caption)/1.4 var(--font-serif);
         text-align: center;
     }
 
-    .vocab-wordFamilies {
-        margin-top: 24px;
-    }
-
-    .vocab-wordContent h3,
-    .vocab-wordContent h4 {
+    .vocab-wordContent h3 {
         color: var(--word-list-ink);
-        font: 500 clamp(19px, 2.1cqi, 25px) / 1.2 var(--font-serif);
+        font: 500 var(--type-card)/1.3 var(--font-serif);
+        overflow-wrap: anywhere;
     }
 
     .vocab-phonetic {
         margin: 3px 0 0;
         color: var(--word-list-muted);
-        font-size: 16px;
+        font-size: var(--type-control);
         line-height: 1.2;
     }
 
@@ -152,14 +142,15 @@
     .vocab-meaning {
         margin: 0;
         color: #273b2e;
-        font: 400 clamp(17px, 1.8cqi, 21px) / 1.25 var(--font-serif);
+        font: 400 var(--type-body)/1.55 var(--font-sans);
     }
 
     .vocab-wordMemory {
         gap: 4px 8px;
         margin: 3px 0 0;
         color: var(--word-list-muted);
-        font-size: 14px;
+        font-size: var(--type-control);
+        line-height: 1.4;
     }
 
     .vocab-wordActions {
@@ -184,8 +175,7 @@
         background: #dce7cf;
     }
 
-    .vocab-wordActions button:focus-visible,
-    .vocab-orderToolbar select:focus-visible {
+    .vocab-wordActions button:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 2px;
     }
@@ -199,7 +189,7 @@
     .vocab-words .pronunciation-status {
         max-width: 72px;
         color: var(--word-list-muted);
-        font-size: 11px;
+        font-size: var(--type-caption);
         text-align: center;
     }
 
@@ -220,6 +210,7 @@
 
         .vocab-words > li {
             grid-template-columns: auto minmax(0, 1fr) auto;
+            grid-template-rows: auto;
             padding: 10px;
             gap: 8px 10px;
         }

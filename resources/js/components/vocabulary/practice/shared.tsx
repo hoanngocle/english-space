@@ -1,8 +1,14 @@
-import { ChevronDownIcon } from '@heroicons/react/20/solid';
+import { ImageButton } from '../../ui/image-button';
 import type { Direction } from '../../../lib/learning/practice';
 import type { Session } from '../../../lib/learning/types';
+import Dropdown from '../../ui/dropdown';
 import { LoadingSpinner } from '../../ui/loading';
 import type { ReactNode } from 'react';
+
+const directions = [
+    { value: 'en-vi', label: 'Anh → Việt' },
+    { value: 'vi-en', label: 'Việt → Anh' },
+] as const;
 
 export function DirectionPicker({
     value,
@@ -14,45 +20,14 @@ export function DirectionPicker({
     disabled?: boolean;
 }) {
     return (
-        <label className="study-direction">
-            <select
-                aria-label="Chiều học"
-                value={value}
-                disabled={disabled}
-                onChange={(event) => onChange(event.target.value as Direction)}
-            >
-                <option value="en-vi">Anh → Việt</option>
-                <option value="vi-en">Việt → Anh</option>
-            </select>
-            <ChevronDownIcon width={20} height={20} aria-hidden="true" />
-        </label>
-    );
-}
-export function WordFamiliesOption({
-    value,
-    onChange,
-    count,
-    disabled = false,
-}: {
-    value: boolean;
-    onChange: (value: boolean) => void;
-    count: number;
-    disabled?: boolean;
-}) {
-    if (!count) return null;
-    return (
-        <label className="study-familyOption">
-            <input
-                type="checkbox"
-                checked={value}
-                disabled={disabled}
-                onChange={(event) => onChange(event.target.checked)}
-            />
-            <span>
-                <strong>Thêm Word Families</strong>
-                <small>Luyện thêm {count} dạng từ của bài này, kèm gợi ý từ loại.</small>
-            </span>
-        </label>
+        <Dropdown
+            className="study-direction"
+            label="Chiều học"
+            value={value}
+            options={directions}
+            disabled={disabled}
+            onChange={onChange}
+        />
     );
 }
 export function SaveNotice({
@@ -76,16 +51,25 @@ export function SaveNotice({
                 <>
                     <span>{error}</span>{' '}
                     {retryButton ?? (
-                        <button className="study-button" onClick={retry}>
+                        <ImageButton type="submit" onClick={retry}>
                             Thử lưu lại
-                        </button>
+                        </ImageButton>
                     )}
                 </>
             ) : null}
         </div>
     );
 }
-export function AnswerReview({ session }: { session: Session }) {
+export function ResultMark({ correct }: { correct: boolean }) {
+    return (
+        <span className="study-resultTag">
+            <span aria-hidden="true">{correct ? '✓' : '✕'}</span>
+            <span className="sr-only">{correct ? 'Đúng' : 'Cần ôn lại'}</span>
+        </span>
+    );
+}
+
+export function AnswerReview({ session }: { session: Pick<Session, 'results'> }) {
     return (
         <ol className="study-review">
             {session.results.map((answer, index) => (
@@ -95,7 +79,7 @@ export function AnswerReview({ session }: { session: Session }) {
                             {index + 1}. {answer.direction === 'en-vi' ? answer.term : answer.meaning}
                             {answer.partOfSpeech ? ` (${answer.partOfSpeech})` : ''}
                         </strong>
-                        <span className="study-resultTag">{answer.correct ? 'Đúng' : 'Cần ôn lại'}</span>
+                        <ResultMark correct={answer.correct} />
                     </div>
                     <p>
                         Bạn trả lời: <span>{answer.answer || '(Bỏ trống)'}</span>

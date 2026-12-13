@@ -1,7 +1,43 @@
+import { gradeAnswer, withWordFamilies } from './practice';
 import fixture from 'virtual:ui-fixture-data';
 const screen = new URLSearchParams(location.search).get('screen');
 export const learningServicesConnected = screen !== 'expired';
 let failNext = true;
+const writingRuns = new Map();
+const writingReviews = new Map();
+function writingStep(payload) {
+    const answer = payload.answers[0];
+    const lesson = payload.lesson === fixture.firstLesson.slug ? fixture.firstLesson : fixture.lesson;
+    const words = withWordFamilies(lesson.words, lesson.wordFamilies);
+    const review = writingReviews.get(payload.retryOf);
+    const queue = review ?? words.map(item=>item.id);
+    const word = words.find(item => item.id === answer.wordId);
+    const correct = gradeAnswer(word, answer.direction, answer.answer);
+    const result = { ...answer, correct, expected: answer.direction === 'vi-en' ? word.spokenText : word.meaning };
+    const state = writingRuns.get(answer.direction) ?? {
+        counts: queue.map(wordId => ({wordId,correct:0,wrong:0})),
+        queue, position:0, turn:1, review:!!review,
+    };
+    const count = state.counts.find(item => item.wordId === word.id);
+    count[correct ? 'correct' : 'wrong']++;
+    if (correct && ++state.position === state.queue.length) {
+        state.queue = state.counts.filter(item=>item.correct<=item.wrong).map(item=>item.wordId);
+        state.position = 0;
+        if (state.queue.length) state.turn++;
+    }
+    if (state.queue.length) writingRuns.set(answer.direction,state);
+    else {
+        writingRuns.delete(answer.direction);
+        writingReviews.set(payload.id,state.counts.filter(item=>item.wrong).map(item=>item.wordId));
+    }
+    return {...payload, results:[result], total:state.counts.length, writing:{
+        review:state.review,
+        version:payload.id, direction:answer.direction, turn:state.turn, position:state.position,
+        length:state.queue.length, wordId:state.queue[state.position], feedback:correct ? null : result,
+        total:state.counts.length, learned:state.counts.filter(item=>item.correct>item.wrong).length,
+        counts:state.queue.length ? undefined : state.counts,
+    }};
+}
 export async function learningFetch(input, init) {
     if (!learningServicesConnected) throw new Error('Dịch vụ chưa được kết nối — fixture kiểm tra.');
     const url = String(input);
@@ -19,8 +55,16 @@ export async function learningFetch(input, init) {
         data = { ...payload, createdAt: '2026-12-11T03:00:00Z', total: questions.length, score: 1, results: questions.map(q=>({number:q.number,selected:payload.answers[q.number] ?? '',expected:q.choices[0].label,correct:payload.answers[q.number]===q.choices[0].label})) };
     } else if (url.startsWith('/api/essential') && payload) {
         if (failNext) { failNext = false; throw new Error('Lỗi lưu mẫu — thử lưu lại.'); }
-        const unit = Object.values(fixture.sections).flatMap(s=>s.units).find(u=>u.id===payload.unitId);
+        const unit = payload.unitId.endsWith('-listening')
+            ? {questions: fixture.sections.listening.units.flatMap(part=>part.questions).filter(q=>q.id in payload.answers)}
+            : Object.values(fixture.sections).flatMap(s=>s.units).find(u=>u.id===payload.unitId);
         data = { ...payload, createdAt: '2026-12-11T03:00:00Z', total: unit.questions.length, score: 1, results: unit.questions.map(q=>({questionId:q.id,label:q.label,prompt:q.prompt,answer:payload.answers[q.id] ?? '',expected:q.choices?.[0] ?? 'fixture',correct:payload.answers[q.id]===q.choices?.[0],explanation:'Giải thích mẫu để kiểm tra bố cục kết quả.'})) };
+    } else if (url.startsWith('/api/essential?unit=')) {
+        data = { sessions: [] };
+    } else if (url.includes('view=writing')) {
+        data = {runs:[]};
+    } else if (payload?.mode === 'writing') {
+        data = writingStep(payload);
     } else if (url.startsWith('/api/learning') && payload) {
         if (failNext) { failNext = false; throw new Error('Lỗi lưu mẫu — thử lưu lại.'); }
         data = { ...payload, createdAt: '2026-12-11T03:00:00Z', total: payload.answers.length, score: 1, results: payload.answers.map((a,index)=>({...a,term:fixture.lesson.words.find(w=>w.id===a.wordId)?.term ?? 'fixture',meaning:'nghĩa mẫu',expected:'đáp án mẫu',correct:index===0})) };

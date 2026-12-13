@@ -13,25 +13,25 @@
     }
     .achievements-eyebrow {
         color: var(--accent);
-        font-size: 11px;
+        font-size: var(--type-caption);
         letter-spacing: 2px;
         font-weight: 600;
         margin: 0;
     }
     .achievements-heading h1 {
         margin: 7px 0;
-        font-size: clamp(27px, 3vw, 38px);
+        font-size: var(--type-page);
     }
     .achievements-heading p:not(.achievements-eyebrow) {
         color: var(--muted);
-        font-size: 14px;
+        font-size: var(--type-caption);
         margin: 0;
     }
-    .achievements-heading .primary-button {
+    .achievements-heading [data-image-button] {
         flex-shrink: 0;
     }
     .achievements-section-title {
-        font-size: 20px;
+        font-size: var(--type-card);
         font-weight: 600;
         margin: 0 0 18px;
     }
@@ -46,7 +46,7 @@
     }
     .achievements-activity h3 {
         margin: 0;
-        font-size: 18px;
+        font-size: var(--type-card);
         font-weight: 650;
     }
     .achievements-latest,
@@ -57,7 +57,7 @@
     .achievements-latest > p,
     .achievements-streak > p {
         color: var(--muted);
-        font-size: 14px;
+        font-size: var(--type-control);
         margin: 8px 0 0;
     }
     .achievement-badge {
@@ -96,7 +96,7 @@
         border-radius: 11px;
         background: #c3f0fc;
         color: #15334d;
-        font-size: 32px;
+        font-size: var(--type-stat);
         font-weight: 500;
     }
     .achievement-spark {
@@ -104,7 +104,7 @@
         bottom: 23px;
         left: 6px;
         color: white;
-        font-size: 22px;
+        font-size: var(--type-section);
     }
     .achievement-badge-check {
         position: absolute;
@@ -129,7 +129,7 @@
     .achievements-badge-caption {
         display: block;
         color: var(--muted);
-        font-size: 12px;
+        font-size: var(--type-caption);
         max-width: 190px;
         margin: auto;
     }
@@ -142,7 +142,7 @@
         min-height: 36px;
     }
     .achievements-calendar-heading h3 {
-        font-size: 17px;
+        font-size: var(--type-card);
     }
     .achievements-calendar-heading > div {
         display: flex;
@@ -177,7 +177,7 @@
     }
     .achievements-weekdays {
         color: var(--muted);
-        font-size: 12px;
+        font-size: var(--type-caption);
         margin-bottom: 15px;
     }
     .achievements-days {
@@ -189,7 +189,7 @@
         height: 43px;
         display: grid;
         place-items: center;
-        font-size: 14px;
+        font-size: var(--type-control);
         font-weight: 600;
     }
     .achievement-day.outside {
@@ -241,7 +241,7 @@
         gap: 6px;
         margin-top: 23px;
         color: var(--muted);
-        font-size: 11px;
+        font-size: var(--type-caption);
     }
     .achievements-calendar-legend > span {
         display: flex;
@@ -279,7 +279,7 @@
         margin-top: 28px;
         color: var(--text);
         font-weight: 500;
-        font-size: 34px;
+        font-size: var(--type-stat);
     }
     .achievements-flame.burning span {
         color: #713507;
@@ -289,22 +289,19 @@
         align-items: center;
         justify-content: center;
         gap: 5px;
-        font-size: 12px;
-        color: var(--muted);
+        font-size: var(--type-caption);
+        color: var(--accent);
     }
     .achievements-today svg {
         width: 15px;
     }
-    .achievements-today.completed {
-        color: var(--accent);
-    }
     .achievements-streak > p.achievements-best {
         margin-top: 16px;
-        font-size: 12px;
+        font-size: var(--type-caption);
     }
     .achievements-note {
         color: var(--muted);
-        font-size: 12px;
+        font-size: var(--type-caption);
         margin: 13px 0 26px;
     }
     .achievements-stats {
@@ -313,7 +310,7 @@
         border: 1px solid var(--line);
         border-radius: 12px;
         padding: 23px 0;
-        margin-bottom: 38px;
+        margin: 20px 0 38px;
         background: var(--panel);
     }
     .achievements-stats > div {
@@ -326,15 +323,15 @@
     .achievements-stats span {
         display: block;
         color: var(--muted);
-        font-size: 12px;
+        font-size: var(--type-caption);
     }
     .achievements-stats strong {
-        font-size: 27px;
+        font-size: var(--type-card);
         font-weight: 600;
     }
     .achievements-stats small {
         color: var(--muted);
-        font-size: 12px;
+        font-size: var(--type-caption);
         font-weight: 400;
     }
     .achievements-milestones-heading {
@@ -356,7 +353,7 @@
         color: var(--accent);
     }
     .achievements-milestones-heading p {
-        font-size: 12px;
+        font-size: var(--type-caption);
         color: var(--muted);
         margin: 0;
     }
@@ -389,11 +386,11 @@
     }
     .achievement-badge.small .achievement-badge-value {
         height: 34px;
-        font-size: 16px;
+        font-size: var(--type-body);
         border-radius: 5px;
     }
     .achievement-badge.small .achievement-spark {
-        font-size: 12px;
+        font-size: var(--type-caption);
         left: 2px;
         bottom: 9px;
     }
@@ -408,12 +405,12 @@
         width: 12px;
     }
     .achievement-milestone h3 {
-        font-size: 12px;
+        font-size: var(--type-card);
         margin: 0;
         font-weight: 600;
     }
     .achievement-milestone p {
-        font-size: 10px;
+        font-size: var(--type-caption);
         color: var(--muted);
         margin: 4px 0 0;
     }
@@ -462,21 +459,11 @@
             margin-bottom: 27px;
         }
         .achievements-eyebrow {
-            font-size: 9px;
             letter-spacing: 1px;
-        }
-        .achievements-heading h1 {
-            font-size: 26px;
-        }
-        .achievements-heading p:not(.achievements-eyebrow) {
-            font-size: 12px;
         }
         .achievements-activity {
             padding: 22px 10px;
             gap: 12px;
-        }
-        .achievements-activity h3 {
-            font-size: 14px;
         }
         .achievement-badge:not(.small) {
             width: 108px;
@@ -485,7 +472,7 @@
         }
         .achievement-badge:not(.small) .achievement-badge-value {
             height: 45px;
-            font-size: 23px;
+            font-size: var(--type-section);
         }
         .achievement-badge:not(.small) .achievement-badge-check {
             width: 30px;
@@ -493,13 +480,9 @@
             right: 5px;
             bottom: 14px;
         }
-        .achievements-latest > p,
-        .achievements-streak > p {
-            font-size: 11px;
-        }
         .achievements-badge-caption,
         .achievements-today {
-            font-size: 10px;
+            font-size: var(--type-caption);
         }
         .achievements-flame {
             width: 90px;
@@ -509,32 +492,18 @@
         .achievements-flame svg {
             width: 90px;
         }
-        .achievements-flame span {
-            font-size: 25px;
-        }
-        .achievements-calendar-heading h3 {
-            font-size: 15px;
-        }
         .achievements-stats > div {
             padding: 0 10px;
-        }
-        .achievements-stats span {
-            font-size: 10px;
-        }
-        .achievements-stats strong {
-            font-size: 22px;
-        }
-        .achievements-stats small {
-            font-size: 10px;
         }
         .achievements-milestone-list {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 
-    /* Collection: scalable flat artwork, seven independent achievement families. */
     .collection-badge {
+        display: block;
         width: 170px;
+        height: auto;
         margin: 22px auto 12px;
     }
     .collection-badge svg {
@@ -562,7 +531,7 @@
         color: var(--muted);
         border-radius: 24px;
         padding: 8px 17px;
-        font-size: 13px;
+        font-size: var(--type-control);
     }
     .collection-filters button[aria-pressed='true'] {
         background: var(--primary);
@@ -580,18 +549,21 @@
         gap: 8px;
     }
     .collection-category-heading h3 {
-        font-size: 19px;
+        font-size: var(--type-card);
         margin: 0;
         font-weight: 600;
     }
     .collection-category-heading > span {
-        font-size: 12px;
+        font-size: var(--type-caption);
         color: var(--accent);
     }
     .collection-description {
-        font-size: 12px;
+        font-size: var(--type-caption);
         color: var(--muted);
         margin: 7px 0 20px;
+    }
+    .collection-category-heading + .collection-grid {
+        margin-top: 20px;
     }
     .collection-grid {
         display: grid;
@@ -610,7 +582,7 @@
         border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
     }
     .collection-card h4 {
-        font-size: 13px;
+        font-size: var(--type-card);
         font-weight: 600;
         margin: 0 0 10px;
     }
@@ -619,7 +591,7 @@
         align-items: center;
         justify-content: center;
         gap: 3px;
-        font-size: 10px;
+        font-size: var(--type-caption);
         color: var(--accent);
         margin: 0;
     }
@@ -628,7 +600,7 @@
         flex-shrink: 0;
     }
     .collection-progress {
-        font-size: 10px;
+        font-size: var(--type-caption);
         color: var(--muted);
     }
     .collection-progress progress {
@@ -667,18 +639,11 @@
         .collection-card {
             padding: 15px 7px;
         }
-        .collection-card h4 {
-            font-size: 11px;
-        }
-        .collection-earned {
-            font-size: 9px;
-        }
         .collection-badge:not(.is-small) {
             width: 115px;
         }
         .collection-filters button {
             padding: 7px 10px;
-            font-size: 11px;
         }
     }
 }

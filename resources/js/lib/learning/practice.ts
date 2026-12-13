@@ -1,4 +1,5 @@
 import type { WordFamilyRow } from '../essential/types';
+import type { Answer, AnswerResult } from './types';
 export type TestFormat = 'multiple-choice' | 'typing';
 export type Direction = 'en-vi' | 'vi-en';
 export type Word = {
@@ -11,19 +12,22 @@ export type Word = {
     example?: { english: string; vietnamese: string };
 };
 export type Question = { wordId: number; direction: Direction; prompt: string; choices: string[] };
+type FamilyWord = Word & { term: string; pronunciation: string };
 
 // Reserve IDs independently of the current question order or sampled test.
 // A form already in the lesson is practiced once, using its existing progress ID.
-export function withWordFamilies(words: Word[], rows: WordFamilyRow[] = []): Word[] {
+export function withWordFamilies<T extends Word>(words: T[], rows: WordFamilyRow[] = []): (T | FamilyWord)[] {
     const seen = new Set(words.map((word) => normalizeAnswer(word.spokenText)));
-    const extra: Word[] = [];
+    const extra: FamilyWord[] = [];
     rows.forEach((row, index) => {
         const key = normalizeAnswer(row.word);
         if (seen.has(key)) return;
         seen.add(key);
         extra.push({
             id: 1001 + index,
+            term: row.word,
             spokenText: row.word,
+            pronunciation: row.pronunciation,
             meaning: row.meaning,
             family: true,
             partOfSpeech: row.partOfSpeech,
@@ -92,6 +96,21 @@ export function gradeAnswer(word: Word, direction: Direction, answer: string) {
         : [normalizeAnswer(word.meaning), ...listedMeanings(word.meaning), ...meanings(word.meaning)].includes(
               normalized,
           );
+}
+export function previewTest(words: Word[], answers: Answer[]) {
+    const results = answers.map((answer): AnswerResult => {
+        const word = words.find((item) => item.id === answer.wordId)!;
+        return {
+            ...answer,
+            term: word.spokenText,
+            meaning: word.meaning,
+            partOfSpeech: word.partOfSpeech,
+            example: word.family ? word.example : undefined,
+            expected: answer.direction === 'en-vi' ? word.meaning : word.acceptedForms?.join(' / ') || word.spokenText,
+            correct: gradeAnswer(word, answer.direction, answer.answer),
+        };
+    });
+    return { results, total: results.length, score: results.filter((answer) => answer.correct).length };
 }
 export function shuffle<T>(items: readonly T[]): T[] {
     const result = [...items];

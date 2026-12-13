@@ -1,5 +1,6 @@
 pub mod achievements;
 pub mod admin_users;
+pub mod essential_sessions;
 pub mod exam_practice;
 pub mod exams;
 pub mod grammar;
@@ -15,4 +16,8 @@ pub mod sessions;
 pub mod vocabulary;
 pub mod vocabulary_history;
 pub mod vocabulary_lessons;
+pub mod vocabulary_sessions;
 pub mod welcome;
+pub mod wiki;
+pub mod wiki_items;
+pub mod wiki_shops;

@@ -1,3 +1,5 @@
+import { ImageButton } from '../ui/image-button';
+import { RealmIcon } from './realm-icon';
 import { useEffect, useId, useRef } from 'react';
 import { SparklesIcon, XMarkIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
 import type { ProgressionResult } from '../../lib/progression/types';
@@ -31,12 +33,16 @@ export function RewardPopup({ result }: { result: ProgressionResult & { id: stri
             >
                 <XMarkIcon width={20} height={20} />
             </button>
-            <div className="reward-dialog-emblem" aria-hidden="true">
-                <SparklesIcon width={34} height={34} />
-            </div>
+            {realmUp ? (
+                <RealmIcon realmKey={change.after.realmKey} className="reward-dialog-realm" size={80} />
+            ) : (
+                <div className="reward-dialog-emblem" aria-hidden="true">
+                    <SparklesIcon width={34} height={34} />
+                </div>
+            )}
             <p className="reward-dialog-eyebrow">BÀI HỌC ĐÃ ĐƯỢC LƯU</p>
             <h2 id={titleId}>
-                {realmUp ? 'Một cảnh giới mới!' : leveledUp ? 'Bạn đã lên cấp!' : 'Thêm một bước tiến'}
+                {realmUp ? 'Đột phá cảnh giới!' : leveledUp ? 'Bạn đã lên cấp!' : 'Thêm một bước tiến'}
             </h2>
             <p id={descriptionId} className="reward-dialog-description">
                 {result.reward.exp > 0
@@ -88,14 +94,14 @@ export function RewardPopup({ result }: { result: ProgressionResult & { id: stri
                     </small>
                 </div>
             )}
-            <button
+            <ImageButton
                 type="button"
                 className="reward-dialog-continue"
                 ref={continueButton}
                 onClick={() => dialog.current?.close()}
             >
-                Tiếp tục học <ArrowRightIcon width={18} height={18} aria-hidden="true" />
-            </button>
+                Tiếp tục học
+            </ImageButton>
         </dialog>
     );
 }

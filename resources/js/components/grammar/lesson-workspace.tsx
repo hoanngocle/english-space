@@ -1,6 +1,8 @@
+import { ImageButton } from '../ui/image-button';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PublicBookUnit } from '../../lib/essential/types';
+import Dropdown from '../ui/dropdown';
 import { ExerciseUnit } from '../vocabulary/essential/section';
 
 export default function GrammarWorkspace({ theory, exercises }: { theory: ReactNode; exercises: PublicBookUnit[] }) {
@@ -26,20 +28,18 @@ export default function GrammarWorkspace({ theory, exercises }: { theory: ReactN
                     <>
                         <div className="grammar-practiceHeading">
                             <label htmlFor="grammar-exercise">Chọn ví dụ để luyện</label>
-                            <select
+                            <Dropdown
                                 id="grammar-exercise"
                                 value={selected}
-                                onChange={(event) => {
+                                options={exercises.map((unit, index) => ({
+                                    value: unit.id,
+                                    label: `${index + 1}. ${unit.title}`,
+                                }))}
+                                onChange={(value) => {
                                     window.dispatchEvent(new Event('vocabulary-stop-audio'));
-                                    setSelected(event.target.value);
+                                    setSelected(value);
                                 }}
-                            >
-                                {exercises.map((unit, i) => (
-                                    <option value={unit.id} key={unit.id}>
-                                        {i + 1}. {unit.title}
-                                    </option>
-                                ))}
-                            </select>
+                            />
                         </div>
                         {exercises.map((unit) => (
                             <section
@@ -59,9 +59,9 @@ export default function GrammarWorkspace({ theory, exercises }: { theory: ReactN
                             Phần này trong tài liệu là hướng dẫn và ví dụ minh họa. Chưa có bộ câu hỏi kèm đủ ngữ cảnh
                             và đáp án để chấm bài.
                         </p>
-                        <button className="study-button" type="button" onClick={() => choose('theory')}>
+                        <ImageButton type="button" onClick={() => choose('theory')}>
                             Xem lý thuyết & ví dụ
-                        </button>
+                        </ImageButton>
                     </div>
                 )}
             </div>

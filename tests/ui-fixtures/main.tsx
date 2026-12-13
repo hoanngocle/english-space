@@ -8,6 +8,7 @@ import AdminUsers from '../../resources/js/pages/Admin/Users';
 import AchievementsIndex from '../../resources/js/pages/Achievements/Index';
 import ExamPractice from '../../resources/js/pages/Exams/Practice';
 import Welcome from '../../resources/js/pages/Welcome';
+import WikiShops from '../../resources/js/pages/Wiki/Shops';
 import Shop from '../../resources/js/pages/Idle/Shop';
 import offers from '../../database/content/progression/idle-shop.v1.json';
 import Cultivation from '../../resources/js/pages/Idle/Cultivation';
@@ -24,6 +25,7 @@ const pages = {
     exam: ExamPractice,
     expired: ExamPractice,
     home: Welcome,
+    shops: WikiShops,
     market: Shop,
     cultivation: Cultivation,
     equipment: Equipment,
@@ -87,14 +89,19 @@ const props = {
     },
     data: {
         current: 3,
-        longest: 7,
-        activeDays: 8,
+        longest: 3,
+        activeDays: 3,
         totalSessions: 12,
         today: '2026-12-11',
         days: ['2026-12-09', '2026-12-10', '2026-12-11'],
         collection: {
-            counts: { sessions: 12, lessons: 3, streak: 7, words: 20, tests: 5, perfect: 1, days: 8 },
-            awards: { 'sessions:1': '2026-12-09', 'sessions:10': '2026-12-10', 'streak:3': '2026-12-11' },
+            counts: { sessions: 12, lessons: 1, streak: 3, words: 5, tests: 0, perfect: 0, days: 3 },
+            awards: {
+                'sessions:1': '2026-12-09',
+                'lessons:1': '2026-12-09',
+                'sessions:10': '2026-12-10',
+                'streak:3': '2026-12-11',
+            },
         },
     },
 };

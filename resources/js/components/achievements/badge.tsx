@@ -1,17 +1,11 @@
 import {
-    BookOpenIcon,
     RectangleStackIcon,
-    FireIcon,
     ClipboardDocumentCheckIcon,
     TrophyIcon,
     CalendarDaysIcon,
-    AcademicCapIcon,
 } from '@heroicons/react/24/solid';
 import type { CategoryId } from '../../lib/achievements/collection';
 const icons = {
-    sessions: AcademicCapIcon,
-    lessons: BookOpenIcon,
-    streak: FireIcon,
     words: RectangleStackIcon,
     tests: ClipboardDocumentCheckIcon,
     perfect: TrophyIcon,
@@ -39,10 +33,23 @@ export default function Badge({
     locked?: boolean;
     small?: boolean;
 }) {
+    const className = `collection-badge${locked ? ' is-locked' : ''}${small ? ' is-small' : ''}`;
+    if (category === 'sessions' || category === 'lessons' || category === 'streak') {
+        return (
+            <img
+                className={className}
+                src={`/achievements/assets/${category}/${value}.webp`}
+                width={320}
+                height={320}
+                alt=""
+            />
+        );
+    }
+
     const [color, light, dark] = palettes[Math.min(tier, 6)];
     const Icon = icons[category];
     return (
-        <div className={`collection-badge${locked ? ' is-locked' : ''}${small ? ' is-small' : ''}`} aria-hidden="true">
+        <div className={className} aria-hidden="true">
             <svg viewBox="0 0 200 210" fill="none">
                 {tier >= 3 && (
                     <g fill={light} stroke={dark} strokeWidth="2">

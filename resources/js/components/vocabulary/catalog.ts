@@ -1,12 +1,10 @@
 import type { BookPage, WordFamilyRow } from '../../lib/essential/types';
-export interface LessonWord {
-    id: number;
+import type { Word } from '../../lib/learning/practice';
+
+export interface LessonWord extends Word {
     term: string;
-    spokenText: string;
     pronunciation: string;
-    meaning: string;
     definition?: string;
-    example?: { english: string; vietnamese: string };
 }
 export interface Lesson {
     slug: string;

@@ -5,12 +5,10 @@ export default function WordExample({
     english,
     vietnamese,
     term,
-    label = 'VÍ DỤ',
 }: {
     english: string;
     vietnamese: string;
     term: string;
-    label?: string;
 }) {
     const translationId = useId();
     const [showTranslation, setShowTranslation] = useState(false);
@@ -18,7 +16,6 @@ export default function WordExample({
     return (
         <>
             <div className="vocab-exampleHeader">
-                <span className="vocab-exampleLabel">{label}</span>
                 <button
                     type="button"
                     className="vocab-translationToggle"

@@ -1,3 +1,5 @@
+import WritingResults from './writing-results';
+import { ImageButton } from '../../ui/image-button';
 import {
     ArrowPathIcon,
     ArrowRightIcon,
@@ -9,13 +11,15 @@ import {
     RectangleStackIcon,
     SparklesIcon,
     XMarkIcon,
+    BookOpenIcon,
+    DocumentTextIcon,
+    SpeakerWaveIcon,
 } from '@heroicons/react/24/outline';
 import { useEffect, useState } from 'react';
 import { ACTIVITY_TIME_ZONE, activityDay, shiftDay } from '../../../lib/achievements/summary';
 import { learningFetch } from '../../../lib/learning/request';
-import type { Lesson } from '../catalog';
 import type { Mode, Progress, SessionSummary } from '../../../lib/learning/types';
-import { withWordFamilies } from '../../../lib/learning/practice';
+import type { Word } from '../../../lib/learning/practice';
 import { assetPath } from '../../home/skills';
 import { LoadingStatus } from '../../ui/loading';
 import './history.css';
@@ -45,6 +49,14 @@ const reviewModes = {
 };
 
 const modes: Mode[] = ['flashcard', 'writing', 'test'];
+const historyModes = {
+    writing: reviewModes.writing,
+    test: reviewModes.test,
+    context: { label: 'Words in Context', icon: DocumentTextIcon },
+    reading: { label: 'Reading', icon: BookOpenIcon },
+    listening: { label: 'Listening', icon: SpeakerWaveIcon },
+    review: { label: 'Word Review', icon: FlagIcon },
+};
 const timeFormat = new Intl.DateTimeFormat('vi-VN', { timeZone: ACTIVITY_TIME_ZONE, timeStyle: 'short' });
 const dateFormat = new Intl.DateTimeFormat('vi-VN', { timeZone: ACTIVITY_TIME_ZONE, dateStyle: 'short' });
 
@@ -55,13 +67,15 @@ type HistoryResult = {
 };
 
 export default function LessonHistory({
-    lesson,
+    lessonSlug,
+    words,
     progress,
     revision,
     onRefresh,
     onPractice,
 }: {
-    lesson: Lesson;
+    lessonSlug: string;
+    words: Word[];
     progress?: Progress[];
     revision: number;
     onRefresh: () => void;
@@ -72,7 +86,7 @@ export default function LessonHistory({
     const { sessions = [], error } = result ?? {};
     useEffect(() => {
         const controller = new AbortController();
-        learningFetch(`/api/learning?lesson=${encodeURIComponent(lesson.slug)}&view=history`, {
+        learningFetch(`/api/learning?lesson=${encodeURIComponent(lessonSlug)}&view=history`, {
             cache: 'no-store',
             signal: controller.signal,
         })
@@ -83,7 +97,10 @@ export default function LessonHistory({
                     throw new Error();
                 const data = (await response.json()) as { sessions: SessionSummary[] };
                 if (!Array.isArray(data.sessions)) throw new Error();
-                return { revision, sessions: data.sessions };
+                return {
+                    revision,
+                    sessions: data.sessions.filter((session) => Object.hasOwn(historyModes, session.mode)),
+                };
             })
             .then((data) => {
                 if (!controller.signal.aborted) setResult(data);
@@ -98,9 +115,8 @@ export default function LessonHistory({
                 }
             });
         return () => controller.abort();
-    }, [lesson.slug, revision]);
+    }, [lessonSlug, revision]);
 
-    const words = withWordFamilies(lesson.words, lesson.wordFamilies);
     const today = sessions.length ? activityDay() : '';
     const yesterday = today ? shiftDay(today, -1) : '';
     return (
@@ -143,26 +159,30 @@ export default function LessonHistory({
             <div className="history-section-heading">
                 <ClockIcon aria-hidden="true" />
                 <h3>Lịch sử học tập</h3>
-                <button type="button" className="study-button" onClick={onRefresh} disabled={loading}>
-                    <ArrowPathIcon aria-hidden="true" />
+                <ImageButton
+                    type="button"
+                    onClick={onRefresh}
+                    disabled={loading}
+                    icon={<ArrowPathIcon width={23} height={23} aria-hidden="true" />}
+                >
                     Cập nhật
-                </button>
+                </ImageButton>
             </div>
             {loading ? (
                 <LoadingStatus label="Đang tải lịch sử…" />
             ) : error ? (
                 <div className="lesson-history-error">
                     <span role="alert">{error}</span>
-                    <button type="button" className="study-button" onClick={onRefresh}>
+                    <ImageButton type="button" onClick={onRefresh}>
                         Tải lại lịch sử
-                    </button>
+                    </ImageButton>
                 </div>
             ) : !sessions.length ? (
                 <h3 className="study-complete">Chưa có kết quả</h3>
             ) : (
                 <ul className="history-records">
                     {sessions.map((session) => {
-                        const { label, icon: ModeIcon } = reviewModes[session.mode];
+                        const { label, icon: ModeIcon } = historyModes[session.mode];
                         const date = new Date(session.createdAt);
                         const day = activityDay(date);
                         const dayLabel =
@@ -191,6 +211,19 @@ export default function LessonHistory({
                                     {tone === 'wrong' && <XMarkIcon aria-hidden="true" />}
                                     {status}
                                 </span>
+                                {session.writing?.counts && (
+                                    <details className="writing-history">
+                                        <summary>
+                                            Chi tiết {session.writing.review ? 'ôn lại' : 'Writing'} ·{' '}
+                                            {session.writing.direction === 'vi-en' ? 'Việt → Anh' : 'Anh → Việt'}
+                                        </summary>
+                                        <WritingResults
+                                            counts={session.writing.counts}
+                                            words={words}
+                                            turn={session.writing.turn}
+                                        />
+                                    </details>
+                                )}
                             </li>
                         );
                     })}
@@ -221,8 +254,8 @@ export default function LessonHistory({
     );
 }
 
-function sessionStatus({ mode, score, total }: SessionSummary) {
-    if (mode === 'flashcard') return { status: 'Đã ôn tập', tone: 'good' };
+function sessionStatus({ score, total, writing }: SessionSummary) {
+    if (writing) return { status: `${score}/${total} đúng ngay`, tone: score === total ? 'good' : 'neutral' };
     if (score === null) return { status: 'Chưa có điểm', tone: 'neutral' };
     if (score === 0) return { status: total > 1 ? `0/${total} đúng` : 'Sai', tone: 'wrong' };
     if (score === total) return { status: total > 1 ? `${score}/${total} đúng` : 'Đúng', tone: 'good' };

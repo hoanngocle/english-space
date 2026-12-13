@@ -1,8 +1,8 @@
+import { ImageButton } from '../ui/image-button';
 import { ProgressionCard } from '../progression/progression-card';
 import type { ProgressionSummary } from '../../lib/progression/types';
 
 import { useEffect, useState } from 'react';
-import { Link } from '@inertiajs/react';
 import { router } from '@inertiajs/react';
 import { ChevronLeftIcon, ChevronRightIcon, CheckIcon, FireIcon, TrophyIcon } from '@heroicons/react/24/solid';
 import { activityDay, calendarDays, shiftDay } from '../../lib/achievements/summary';
@@ -33,7 +33,9 @@ export default function Achievements({
     progression: ProgressionSummary | null;
     unavailable?: boolean;
 }) {
-    const [month, setMonth] = useState(data.today.slice(0, 7));
+    const currentMonth = data.today.slice(0, 7);
+    const [selectedMonth, setMonth] = useState<string | null>(null);
+    const month = selectedMonth ?? currentMonth;
     useEffect(() => {
         const refresh = () => router.reload();
         const timer = window.setInterval(() => {
@@ -44,7 +46,7 @@ export default function Achievements({
             window.clearInterval(timer);
             window.removeEventListener('focus', refresh);
         };
-    }, [data.today, router]);
+    }, [data.today]);
     const active = new Set(data.days);
     const badges = CATEGORIES.flatMap((category) =>
         category.milestones.map((value, tier) => ({
@@ -68,9 +70,7 @@ export default function Achievements({
                     </h1>
                     <p>Những nỗ lực nhỏ, những cột mốc đáng nhớ.</p>
                 </div>
-                <Link href="/tu-vung" className="primary-button">
-                    Tiếp tục học <span aria-hidden="true">↗</span>
-                </Link>
+                <ImageButton href="/tu-vung">Tiếp tục học</ImageButton>
             </header>
             <ProgressionCard summary={progression} />
             <section aria-labelledby="recent-activity-title">
@@ -93,13 +93,11 @@ export default function Achievements({
                             tier={latest?.tier ?? 0}
                             locked={!latest}
                         />
-                        <span className="achievements-badge-caption">
-                            {unavailable
-                                ? 'Các huy hiệu sẽ cập nhật khi có dữ liệu'
-                                : latest
-                                  ? formatDay(latest.earned)
-                                  : 'Huy hiệu đầu tiên đang chờ bạn'}
-                        </span>
+                        {!unavailable && (
+                            <span className="achievements-badge-caption">
+                                {latest ? formatDay(latest.earned) : 'Huy hiệu đầu tiên đang chờ bạn'}
+                            </span>
+                        )}
                     </div>
                     <div className="achievements-calendar">
                         <div className="achievements-calendar-heading">
@@ -110,8 +108,11 @@ export default function Achievements({
                                 </button>
                                 <button
                                     aria-label="Tháng sau"
-                                    disabled={month >= data.today.slice(0, 7)}
-                                    onClick={() => setMonth(moveMonth(month, 1))}
+                                    disabled={month >= currentMonth}
+                                    onClick={() => {
+                                        const next = moveMonth(month, 1);
+                                        setMonth(next === currentMonth ? null : next);
+                                    }}
                                 >
                                     <ChevronRightIcon />
                                 </button>
@@ -130,6 +131,15 @@ export default function Achievements({
                             {calendarDays(month).map((day, index) => {
                                 const inMonth = day.startsWith(month);
                                 const learned = active.has(day);
+                                const date = formatDay(day);
+                                const status = learned
+                                    ? 'Đã học'
+                                    : day > data.today
+                                      ? 'Chưa đến'
+                                      : unavailable
+                                        ? ''
+                                        : 'Chưa có hoạt động';
+                                const dayLabel = status ? `${date} · ${status}` : date;
                                 const previous = index % 7 !== 0 && active.has(shiftDay(day, -1));
                                 const following = index % 7 !== 6 && active.has(shiftDay(day, 1));
                                 return (
@@ -137,8 +147,8 @@ export default function Achievements({
                                         key={day}
                                         role="listitem"
                                         aria-current={day === data.today ? 'date' : undefined}
-                                        aria-label={`${formatDay(day)}${day === data.today ? ', hôm nay' : ''}: ${learned ? 'đã học' : day > data.today ? 'chưa đến' : unavailable ? 'chưa có dữ liệu' : 'chưa có hoạt động'}`}
-                                        title={`${formatDay(day)} · ${learned ? 'Đã học' : unavailable ? 'Chưa có dữ liệu' : 'Chưa có hoạt động'}`}
+                                        aria-label={day === data.today ? `${dayLabel}, hôm nay` : dayLabel}
+                                        title={dayLabel}
                                         className={`achievement-day${inMonth ? '' : ' outside'}${learned ? ' studied' : ''}${previous ? ' connected-left' : ''}${following ? ' connected-right' : ''}${day === data.today ? ' today' : ''}`}
                                     >
                                         {learned && <FireIcon aria-hidden="true" />}
@@ -151,9 +161,7 @@ export default function Achievements({
                             <span>
                                 <FireIcon aria-hidden="true" /> Ngày có hoạt động học
                             </span>
-                            {month !== data.today.slice(0, 7) && (
-                                <button onClick={() => setMonth(data.today.slice(0, 7))}>Về tháng này</button>
-                            )}
+                            {month !== currentMonth && <button onClick={() => setMonth(null)}>Về tháng này</button>}
                         </div>
                     </div>
                     <div className="achievements-streak">
@@ -165,23 +173,16 @@ export default function Achievements({
                             <FireIcon aria-hidden="true" />
                             <span>{unavailable ? '—' : data.current}</span>
                         </div>
-                        <span className={`achievements-today${studiedToday ? ' completed' : ''}`}>
-                            {studiedToday ? (
-                                <>
-                                    <CheckIcon aria-hidden="true" /> Hôm nay đã học
-                                </>
-                            ) : (
-                                'Học hôm nay để tiếp lửa'
-                            )}
-                        </span>
+                        {studiedToday && (
+                            <span className="achievements-today">
+                                <CheckIcon aria-hidden="true" /> Hôm nay đã học
+                            </span>
+                        )}
                         <p className="achievements-best">
                             Kỷ lục của bạn: <strong>{unavailable ? '—' : data.longest} ngày</strong>
                         </p>
                     </div>
                 </div>
-                <p className="achievements-note">
-                    Chỉ cần một hoạt động học mỗi ngày để nối dài chuỗi. Ngày được tính theo giờ Việt Nam (GMT+7).
-                </p>
             </section>
             <div className="achievements-stats">
                 <div>
@@ -211,18 +212,26 @@ export default function Achievements({
                     <h2 id="milestones-title" className="achievements-section-title">
                         <TrophyIcon aria-hidden="true" /> Bộ sưu tập thành tựu
                     </h2>
-                    <p>{unavailable ? '43 cột mốc' : `${unlocked.length}/43 huy hiệu đã mở khóa`}</p>
-                </div>
-                <p className="achievements-note">
-                    Buff huy hiệu hiện tại:{' '}
-                    <strong>
+                    <p>
                         {unavailable
-                            ? 'Chưa có dữ liệu'
-                            : `+${collectionBonusPercent(data.collection.awards).toLocaleString('vi-VN')}% EXP`}
-                    </strong>
-                    . Tất cả huy hiệu đã mở cộng dồn, không giới hạn tổng. Huy hiệu mới có hiệu lực từ lượt học tiếp
-                    theo.
-                </p>
+                            ? `${badges.length} cột mốc`
+                            : `${unlocked.length}/${badges.length} huy hiệu đã mở khóa`}
+                    </p>
+                </div>
+                {unavailable ? (
+                    <div className="collection-empty" role="alert">
+                        <p>Chưa tải được thành tựu và mức thưởng EXP.</p>
+                        <ImageButton type="button" onClick={() => router.reload()}>
+                            Thử lại
+                        </ImageButton>
+                    </div>
+                ) : (
+                    <p className="achievements-note">
+                        Thưởng từ huy hiệu{' '}
+                        <strong>+{collectionBonusPercent(data.collection.awards).toLocaleString('vi-VN')}% EXP</strong>.{' '}
+                        Tất cả huy hiệu đã mở đều cộng dồn. Huy hiệu mới có hiệu lực từ lượt học tiếp theo.
+                    </p>
+                )}
                 <div className="collection-filters" role="group" aria-label="Lọc thành tựu">
                     {(
                         [
@@ -257,13 +266,15 @@ export default function Achievements({
                         >
                             <div className="collection-category-heading">
                                 <h3 id={`category-${category.id}`}>{category.title}</h3>
-                                <span>
-                                    {unavailable
-                                        ? 'Chưa có dữ liệu'
-                                        : `${count.toLocaleString('vi-VN')} ${category.unit}`}
-                                </span>
+                                {!unavailable && (
+                                    <span>
+                                        {count.toLocaleString('vi-VN')} {category.unit}
+                                    </span>
+                                )}
                             </div>
-                            <p className="collection-description">{category.description}</p>
+                            {'description' in category && (
+                                <p className="collection-description">{category.description}</p>
+                            )}
                             <div className="collection-grid">
                                 {items.map(({ value, tier, earned }) => (
                                     <article key={value} className={`collection-card${earned ? ' earned' : ''}`}>
@@ -322,8 +333,8 @@ export default function Achievements({
                         Chưa có huy hiệu. Hoàn thành một hoạt động học để bắt đầu bộ sưu tập!
                     </p>
                 )}
-                {filter === 'locked' && unlocked.length === 43 && (
-                    <p className="collection-empty">Bạn đã chinh phục tất cả 43 thành tựu!</p>
+                {filter === 'locked' && unlocked.length === badges.length && (
+                    <p className="collection-empty">Bạn đã chinh phục tất cả {badges.length} thành tựu!</p>
                 )}
                 <p className="achievements-note">
                     Huy hiệu đã đạt được sẽ được giữ vĩnh viễn. Ngày đạt được tính theo giờ Việt Nam.

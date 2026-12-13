@@ -1,7 +1,10 @@
+use laravel::auth::Authenticated;
 use laravel::head::{self, Head};
 use laravel::inertia::{self, Page, props};
 
-pub async fn show() -> Page {
+use crate::{models::User, progression};
+
+pub async fn show(Authenticated(user): Authenticated<User>) -> laravel::Result<Page> {
     head::merge(Head::new().title("Con đường tu luyện tiếng Anh"));
 
     let lessons = crate::content::lesson_summaries();
@@ -13,5 +16,6 @@ pub async fn show() -> Page {
         "tests": tests.len(),
         "questionsPerTest": questions.filter(|total| tests.iter().all(|test| test["total"] == *total)),
     });
-    inertia::render("Welcome", props! { catalog, progression => serde_json::Value::Null })
+    let progression = progression::read(user.id).await?;
+    Ok(inertia::render("Welcome", props! { catalog, progression }))
 }

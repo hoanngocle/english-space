@@ -2058,6 +2058,7 @@ __metadata:
     concurrently: "npm:^10.0.6"
     laravel-vite-plugin: "npm:^3.2.0"
     nodemon: "npm:3.1.11"
+    pngjs: "npm:^7.0.0"
     react: "npm:^19.3.0"
     react-dom: "npm:^19.3.0"
     tailwindcss: "npm:^4.3.3"

@@ -1,48 +1,11 @@
 .cultivation-home.learning-page {
-    .study-modeTabs:has(#tab-writing[aria-selected='true']) {
-        gap: 2px;
-        border-color: #c8c3b765;
-        margin-bottom: clamp(20px, 2.4vw, 38px);
-
-        button {
-            min-height: 48px;
-            padding-inline: clamp(12px, 1.5vw, 24px);
-            font-size: clamp(14px, 1.4vw, 22px);
-            color: #173b2c;
-        }
-
-        #tab-writing {
-            border-radius: 18px 18px 0 0;
-            border-bottom-color: #44734e;
-            background: #e9edde;
-            color: #255c3a;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .study-modeTabs:has(#tab-writing[aria-selected='true']) {
-            gap: 0;
-
-            button {
-                padding-inline: clamp(5px, 6vw - 14px, 12px);
-                font-size: 13px;
-            }
-        }
-    }
-
     .vocabulary-writing {
         --writing-ink: #153d2d;
-        --writing-paper: #f7f4ee;
         --writing-art: url('../../../../../public/vocabulary-writing/assets/writing-landscape.jpg');
         position: relative;
         isolation: isolate;
         container-type: inline-size;
         min-width: 0;
-        margin-bottom: 35px;
-        border: 0 solid transparent;
-        border-image: url('../../../../../public/vocabulary-test/assets/test-frame.png') 80 / 24px;
-        border-radius: 24px;
-        background: var(--writing-paper);
         color: var(--writing-ink);
         padding-block: 3% clamp(90px, 12.5%, 188px);
     }
@@ -79,7 +42,7 @@
         align-items: center;
         gap: 12px clamp(12px, 1.6cqi, 24px);
         margin: 0 4.5% clamp(24px, 3.3cqi, 50px) 12%;
-        font-size: clamp(15px, 1.65cqi, 25px);
+        font-size: var(--type-control);
         line-height: 1.3;
     }
 
@@ -92,38 +55,11 @@
         white-space: nowrap;
     }
 
-    .writing-score {
-        margin-inline-start: auto;
-        border-inline-end: 1px solid #c3ad6d80;
-        padding-inline-end: clamp(12px, 1.6cqi, 24px);
-    }
-
     .vocabulary-writing .study-direction {
-        margin-inline-start: 0;
-        color: inherit;
-        font: inherit;
-    }
-
-    .vocabulary-writing .study-direction:only-child {
         margin-inline-start: auto;
     }
 
-    .vocabulary-writing .study-direction select {
-        min-height: clamp(44px, 4.3cqi, 65px);
-        border-color: #b8a675a0;
-        border-radius: 12px;
-        padding-inline: clamp(12px, 1.6cqi, 24px) clamp(36px, 5cqi, 72px);
-        background: #fffdf73d;
-        color: inherit;
-    }
-
-    .vocabulary-writing .study-direction > svg {
-        right: clamp(10px, 1.65cqi, 24px);
-        width: clamp(18px, 1.7cqi, 26px);
-        height: auto;
-    }
-
-    .vocabulary-writing :is(.writing-form, .study-feedback, .study-complete, .study-save, .study-familyOption) {
+    .vocabulary-writing :is(.writing-form, .study-feedback, .study-complete, .study-save) {
         max-width: none;
         margin-inline: 12.5%;
     }
@@ -138,7 +74,7 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        font-size: clamp(12px, 1.35cqi, 20px);
+        font-size: var(--type-caption);
         font-weight: 650;
         letter-spacing: 0.14em;
         line-height: 1.4;
@@ -160,7 +96,7 @@
 
     .writing-form h2 {
         margin: 0;
-        font: 400 clamp(30px, 3.9cqi, 58px) / 1.2 var(--font-serif);
+        font: 400 var(--type-feature)/1.25 var(--font-serif);
         overflow-wrap: anywhere;
     }
 
@@ -173,9 +109,44 @@
         background: #fffdf755;
         color: inherit;
         font: inherit;
-        font-size: clamp(16px, 1.9cqi, 28px);
+        font-size: 20px;
     }
 
+    .writing-toolbar progress {
+        flex: 1 0 100%;
+        height: 8px;
+        accent-color: #36704a;
+    }
+    .writing-form input[aria-invalid='true'] {
+        border-color: #b72721;
+        color: #b72721;
+        outline-color: #b72721;
+    }
+    #writing-feedback {
+        margin-top: -0.6rem;
+        overflow-wrap: anywhere;
+    }
+    #writing-feedback strong {
+        color: #206339;
+    }
+    .writing-summary {
+        margin-inline: 8%;
+        text-align: center;
+        h2 {
+            font: 400 var(--type-feature)/1.3 var(--font-serif);
+            margin-block: 0.4em;
+        }
+        > strong {
+            font-size: var(--type-card);
+            color: #467538;
+        }
+        .study-rating {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+    }
     .writing-form input::placeholder {
         color: #607a63;
     }
@@ -191,9 +162,10 @@
 
     .writing-form .writing-submit.writing-submit {
         align-self: end;
+        margin-block-start: 20px;
         min-width: min(100%, clamp(180px, 21cqi, 315px));
         min-height: clamp(54px, 4.8cqi, 72px);
-        font-size: clamp(18px, 1.9cqi, 28px);
+        font-size: var(--type-card);
     }
 
     .writing-form .writing-submit:disabled {
@@ -212,7 +184,7 @@
         margin: 0;
     }
 
-    .vocabulary-writing .study-feedback > .study-button {
+    .vocabulary-writing .study-feedback > [data-image-button] {
         align-self: end;
         min-width: 120px;
     }
@@ -222,8 +194,7 @@
     }
 
     @container (max-width: 620px) {
-        .vocabulary-writing
-            :is(.writing-toolbar, .writing-form, .study-feedback, .study-complete, .study-save, .study-familyOption) {
+        .vocabulary-writing :is(.writing-toolbar, .writing-form, .study-feedback, .study-complete, .study-save) {
             margin-inline: 7%;
         }
 
@@ -237,14 +208,6 @@
 
         .vocabulary-writing .study-direction {
             order: -1;
-            margin-inline-start: auto;
-        }
-
-        .writing-score {
-            flex-basis: 100%;
-            margin-inline-start: 0;
-            padding-inline-end: 0;
-            border: 0;
         }
     }
 

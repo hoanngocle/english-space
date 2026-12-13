@@ -1,3 +1,4 @@
+import { ImageButton } from '../../components/ui/image-button';
 import { Head, router } from '@inertiajs/react';
 import { useState } from 'react';
 import '../../../css/vocabulary-history.css';
@@ -119,26 +120,20 @@ export default function VocabularyHistory() {
                     <h2 id="lesson-history-title">
                         Lịch sử học bài <Cloud />
                     </h2>
-                    <button
-                        className="lesson-history-button"
+                    <ImageButton
                         type="button"
                         onClick={refreshHistory}
                         disabled={refreshing}
+                        icon={<RefreshIcon spinning={refreshing} />}
                     >
-                        <RefreshIcon spinning={refreshing} />
                         {refreshing ? 'Đang tải...' : 'Cập nhật'}
-                    </button>
+                    </ImageButton>
                 </div>
                 <div className="lesson-history-error">
                     <p>Chưa thể thực hiện. Vui lòng kiểm tra cấu hình hoặc thử lại sau.</p>
-                    <button
-                        className="lesson-history-button"
-                        type="button"
-                        onClick={refreshHistory}
-                        disabled={refreshing}
-                    >
+                    <ImageButton type="button" onClick={refreshHistory} disabled={refreshing}>
                         {refreshing ? 'Đang tải lịch sử...' : 'Tải lại lịch sử'}
-                    </button>
+                    </ImageButton>
                 </div>
                 <p className="lesson-history-notice" role="status" aria-live="polite">
                     {notice}

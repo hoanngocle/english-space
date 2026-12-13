@@ -1,0 +1,345 @@
+@media (width > 900px) {
+    :root .cultivation-home:not(.home-page) .learning-breadcrumb {
+        min-height: 34px;
+        padding: 4px 14px;
+        gap: 4px 8px;
+
+        a {
+            gap: 5px;
+        }
+        img {
+            width: 16px;
+            height: 16px;
+        }
+    }
+
+    :root .cultivation-home.vocabulary-page {
+        --gutter: clamp(16px, 1.65vw, 24px);
+
+        .main {
+            padding-block: 14px 34px;
+        }
+        .vocabulary-hero {
+            height: clamp(124px, 9vw, 168px);
+        }
+        .vocabulary-hero-scholar {
+            bottom: -9px;
+            height: calc(100% + 36px);
+        }
+        .vocabulary-hero-copy {
+            padding-block: clamp(16px, 1.2vw, 24px);
+        }
+        .vocabulary-hero h1 {
+            gap: 10px;
+        }
+        .vocabulary-hero h1 img {
+            width: clamp(32px, 3.5vw, 57px);
+        }
+        .vocabulary-hero p {
+            margin-top: 6px;
+        }
+        .vocabulary-toolbar {
+            gap: 12px 20px;
+            margin-bottom: 12px;
+        }
+        .section-title > img {
+            width: 30px;
+            height: 21px;
+        }
+        .section-title .title-flourish {
+            width: 42px;
+        }
+        .collection-filters {
+            gap: 8px;
+        }
+        .collection-filters button,
+        .vocabulary-search {
+            min-height: 34px;
+            padding: 5px 15px;
+        }
+        .vocabulary-search {
+            min-width: min(195px, 100%);
+            max-width: 335px;
+        }
+        .vocabulary-search svg {
+            width: 17px;
+            height: 17px;
+        }
+        .vocabulary-grid {
+            gap: 13px;
+        }
+        .vocabulary-card {
+            padding: 8px 10px 7px;
+        }
+        .vocabulary-card::before {
+            border-image-width: 18px;
+        }
+        .vocabulary-card-tags span {
+            padding: 2px 8px;
+        }
+        .lesson-summary {
+            height: auto;
+            min-height: clamp(81px, 6.3vw, 111px);
+        }
+        .lesson-book {
+            height: clamp(78px, 6.3vw, 111px);
+        }
+        .lesson-number img {
+            width: 28px;
+            height: 17px;
+        }
+        .lesson-memory {
+            gap: 8px;
+            min-height: 23px;
+            padding: 3px 9px;
+        }
+        .vocabulary-empty {
+            padding: 28px 14px;
+        }
+    }
+
+    :root .cultivation-home.vocabulary-history-page {
+        --gutter: clamp(16px, 2.6vw, 52px);
+
+        .main {
+            padding: 10px var(--gutter) 46px;
+        }
+        .nav-item {
+            min-height: 37px;
+        }
+        .lesson-banner {
+            height: clamp(108px, 8vw, 132px);
+        }
+        .lesson-banner h1 {
+            gap: 11px;
+        }
+        .lesson-cloud,
+        .lesson-banner h1 .lesson-cloud {
+            width: 40px;
+            height: 21px;
+        }
+        .lesson-progress {
+            gap: 24px;
+            min-height: 70px;
+            margin-block: 12px 10px;
+        }
+        .lesson-tabs {
+            min-height: 40px;
+            margin-bottom: 17px;
+        }
+        .lesson-tabs :is(a, button),
+        .lesson-history-button {
+            min-height: 36px;
+            padding: 7px 14px;
+        }
+        .lesson-history-panel {
+            padding: 21px 22px 25px;
+        }
+        .lesson-history-heading {
+            margin-bottom: 23px;
+        }
+        .lesson-history-error {
+            gap: 20px;
+            min-height: 60px;
+            padding: 11px 15px;
+        }
+    }
+
+    :root .cultivation-home.learning-page {
+        --gutter: clamp(16px, 1.65vw, 24px);
+
+        .main {
+            padding-block: 20px 46px;
+        }
+        :is(.grammar-page, .ets-page, .achievements-page, .users-page) {
+            padding-block: 5px 20px;
+        }
+        :is(.grammar-hero, .ets-hero, .achievements-heading, .users-heading) {
+            padding: 18px 20px 21px;
+            margin-bottom: 18px;
+        }
+        :is(.grammar-categoryGrid, .ets-testGrid, .ets-partGrid, .users-grid) {
+            gap: 12px;
+        }
+        :is(.grammar-categoryCard, .ets-testCard, .ets-partCard, .ets-fullCard, .ets-panel, .users-card) {
+            padding: 16px;
+        }
+        :is(.grammar-categoryCard, .ets-testCard) {
+            padding-bottom: 0;
+        }
+        :is(.grammar-cardTop, .ets-cardTop) > svg {
+            width: 18px;
+            height: 18px;
+            padding: 7px;
+        }
+        :is(.grammar-categoryCard h3, .ets-testCard h2) {
+            margin-top: 13px;
+        }
+        :is(.grammar-categoryCard, .ets-testCard, .ets-partCard) > p {
+            margin-bottom: 11px;
+        }
+        .grammar-categoryCard .grammar-stats {
+            margin-bottom: 14px;
+        }
+        :is(.grammar-cardAction, .ets-cardAction) {
+            padding-block: 8px;
+        }
+        .ets-cardAction {
+            margin-top: 14px;
+        }
+        .grammar-lessonList a {
+            gap: 14px;
+            padding: 13px 16px;
+        }
+        .grammar-lessonHeader {
+            padding: 13px 0 16px;
+        }
+        .grammar-theory {
+            padding: 17px;
+        }
+        .grammar-theory h2 {
+            padding: 8px 11px;
+        }
+        :is(.grammar-tableWrap, .ets-tableWrap) :is(td, th) {
+            padding: 8px 10px;
+        }
+        .ets-audio {
+            gap: 10px;
+            padding: 9px 12px;
+        }
+        .ets-question {
+            padding-block: 13px 7px;
+        }
+        :is(.study-choices, .essential-choices, .ets-choices) label {
+            padding: 7px 10px;
+        }
+        .ets-answerSheet {
+            padding: 11px;
+        }
+        .ets-numberGrid button {
+            min-height: 26px;
+        }
+        .ets-confirm {
+            width: min(400px, calc(100% - 32px));
+        }
+        :is(.study-button, .ets-button) {
+            min-height: 32px;
+            padding: 6px 13px;
+        }
+        .users-card input {
+            padding: 8px;
+        }
+        .users-list li {
+            padding-block: 12px;
+        }
+        .achievements-activity {
+            gap: 18px;
+            padding: 24px 16px;
+        }
+        .achievements-heading {
+            flex-wrap: wrap;
+        }
+        .achievements-days {
+            row-gap: 8px;
+        }
+        .achievement-day {
+            height: 30px;
+        }
+        .collection-card {
+            padding: 12px;
+        }
+        .vocab-lessonHero {
+            min-height: 106px;
+            padding: 16px 23px;
+            margin-bottom: 12px;
+        }
+        .vocab-lessonProgress {
+            margin-bottom: 11px;
+            padding: 6px clamp(10px, 1.7vw, 26px);
+        }
+        .vocab-lessonProgress h2 img {
+            width: 24px;
+        }
+        .vocab-lessonProgress progress {
+            height: 8px;
+        }
+        .study-tabs {
+            margin-bottom: 15px;
+
+            button {
+                min-height: 32px;
+                padding: 7px 11px;
+            }
+        }
+        .study-panel,
+        .vocab-tabPanel {
+            padding: clamp(11px, 1.45vw, 20px);
+        }
+        .vocab-lessonWordList {
+            .vocab-words > li {
+                --word-row-height: 64px;
+                padding: 6px clamp(12px, 2.1cqi, 27px);
+            }
+        }
+        .essential-sectionHeading {
+            min-height: 44px;
+            margin-bottom: 13px;
+            padding-bottom: 11px;
+        }
+        .study-flashStage {
+            min-height: 224px;
+        }
+        .study-flashcard {
+            min-height: 200px;
+        }
+        .study-flashPanel .study-flashFace {
+            min-height: clamp(228px, 31vh, 350px);
+            padding: 60px 27px;
+        }
+        .flash-rate {
+            width: 58px;
+            height: 36px;
+        }
+        .vocabulary-test .vocabulary-test-header {
+            grid-template-columns: 96px minmax(0, 1fr) auto;
+            min-height: 94px;
+            gap: 13px;
+        }
+        .vocabulary-test .vocabulary-test-scroll {
+            width: 96px;
+            height: 76px;
+        }
+        .vocabulary-test .vocabulary-test-progress {
+            min-height: 50px;
+            gap: 20px;
+            padding: 11px 19px;
+        }
+        .vocabulary-test .vocabulary-test-choices label {
+            min-height: 32px;
+            padding: 6px 10px;
+        }
+        .vocabulary-writing {
+            padding-block: 2% clamp(60px, 8.5%, 126px);
+        }
+        .vocabulary-writing .writing-toolbar {
+            margin-bottom: clamp(16px, 2.2cqi, 34px);
+        }
+        .writing-form {
+            gap: clamp(14px, 2.1cqi, 32px);
+        }
+        .writing-form input {
+            min-height: clamp(38px, 4.45cqi, 67px);
+            padding-block: 8px;
+        }
+        .writing-form .writing-submit.writing-submit {
+            min-width: min(100%, clamp(120px, 14cqi, 211px));
+            min-height: clamp(36px, 3.2cqi, 48px);
+        }
+        .lesson-history .lesson-history-banner {
+            padding-block: clamp(16px, 1.7vw, 25px) clamp(12px, 1.5vw, 21px);
+        }
+        .lesson-history .history-review-card {
+            min-height: clamp(68px, 6vw, 92px);
+        }
+    }
+}

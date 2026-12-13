@@ -1,4 +1,4 @@
-import { SparklesIcon } from '@heroicons/react/24/outline';
+import { RealmIcon } from './realm-icon';
 import type { ProgressionSummary, ProgressionResult } from '../../lib/progression/types';
 import './progression.css';
 
@@ -24,9 +24,7 @@ export function ProgressionCard({
         return (
             <section className="home-progression" aria-label="Level và cảnh giới">
                 <div className="home-progression-identity">
-                    <div className="home-progression-seal" aria-hidden="true">
-                        <SparklesIcon width={26} height={26} />
-                    </div>
+                    <RealmIcon realmKey={summary.realmKey} size={52} />
                     <div>
                         <span className="progression-eyebrow">CẢNH GIỚI HIỆN TẠI</span>
                         <div className="home-progression-realm">
@@ -69,7 +67,7 @@ export function ProgressionCard({
                     <div className="home-progression-bottomline">
                         <span>
                             {summary.isMaxLevel
-                                ? 'Siêu Thoát — Cực Hạn'
+                                ? 'Đã đạt cấp tối đa'
                                 : `Còn ${number(summary.expToNextLevel)} EXP đến level ${summary.level + 1}`}
                         </span>
                         <span>Tổng {number(summary.totalExp)} EXP</span>
@@ -86,6 +84,7 @@ export function ProgressionCard({
             <div className="progression-content">
                 <span className="progression-eyebrow">HÀNH TRÌNH HỌC TẬP</span>
                 <div className="progression-title">
+                    <RealmIcon realmKey={summary.realmKey} size={36} />
                     <h2>{summary.realmName}</h2>
                     {summary.stageName && <span>{summary.stageName}</span>}
                 </div>

@@ -1,6 +1,7 @@
 import { Form, Link, usePage } from '@inertiajs/react';
-import { ArrowRightEndOnRectangleIcon, UserCircleIcon } from '@heroicons/react/24/outline';
+import { ArrowRightEndOnRectangleIcon, ChevronDownIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import { useId, useRef, useState } from 'react';
+import dropdown from '../ui/dropdown.module.css';
 import './account-menu.css';
 
 interface Account {
@@ -39,7 +40,7 @@ export function AccountMenu() {
         >
             <button
                 ref={trigger}
-                className="account-trigger"
+                className={`account-trigger ${dropdown.trigger}`}
                 type="button"
                 aria-label={name}
                 title={name}
@@ -49,14 +50,21 @@ export function AccountMenu() {
             >
                 <UserCircleIcon aria-hidden="true" />
                 <span>{name}</span>
+                <ChevronDownIcon className="account-chevron" aria-hidden="true" />
             </button>
-            <div className="account-dropdown" hidden={!open} id={id}>
+            <div className={`account-dropdown ${dropdown.menu}`} hidden={!open} id={id}>
                 <p>{user.email}</p>
-                <Link href="/tu-tien">Tu tiên</Link>
-                {user.role === 'admin' && <Link href="/admin/users">Quản lý tài khoản</Link>}
+                <Link className={dropdown.menuItem} href="/tu-tien">
+                    Tu tiên
+                </Link>
+                {user.role === 'admin' && (
+                    <Link className={dropdown.menuItem} href="/admin/users">
+                        Quản lý tài khoản
+                    </Link>
+                )}
                 <Form action="/logout" method="post">
                     {({ processing }) => (
-                        <button type="submit" disabled={processing}>
+                        <button className={dropdown.menuItem} type="submit" disabled={processing}>
                             {processing ? 'Đang đăng xuất…' : 'Đăng xuất'}
                         </button>
                     )}

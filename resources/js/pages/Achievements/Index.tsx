@@ -28,12 +28,12 @@ export default function AchievementsIndex({
             activePage="achievements"
             breadcrumb={<LearningBreadcrumb section="Thành tích" />}
         >
-            {!loadedData && (
-                <p className="learning-service-notice" role="status">
-                    Chưa tải được dữ liệu thành tích. Các cột mốc sẽ cập nhật khi kết nối dữ liệu học tập.
-                </p>
-            )}
-            <Achievements data={data} progression={progression} unavailable={!loadedData} />
+            <Achievements
+                key={loadedData ? 'loaded' : 'unavailable'}
+                data={data}
+                progression={progression}
+                unavailable={!loadedData}
+            />
         </AppLayout>
     );
 }

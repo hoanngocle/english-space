@@ -9,9 +9,8 @@ import { normalizeSearch } from '../../components/vocabulary/search';
 import type { LessonSummary } from '../../components/vocabulary/catalog';
 
 const collections = [
-    { id: 'part1', label: 'Từ vựng Part 1' },
-    { id: 'part2', label: 'Từ vựng Part 2' },
     { id: 'essential', label: '600 TOEIC' },
+    { id: 'original', label: 'Từ vựng tiếng Anh' },
 ] as const;
 const books = ['contracts', 'marketing', 'warranties', 'negotiation', 'customer-service'];
 export default function VocabularyIndex({
@@ -21,12 +20,11 @@ export default function VocabularyIndex({
     lessons: LessonSummary[];
     completion?: Record<string, { learned: number; percent: number; completed: boolean }> | null;
 }) {
-    const [collection, setCollection] = useState<string | null>(null);
+    const [collection, setCollection] = useState<(typeof collections)[number]['id'] | null>(null);
     const [query, setQuery] = useState('');
     const term = normalizeSearch(query);
     const visible = lessons.filter((lesson) => {
-        const kind =
-            lesson.source === 'essential' ? 'essential' : lesson.sourceLabel.startsWith('BTVN') ? 'part2' : 'part1';
+        const kind = lesson.source === 'essential' ? 'essential' : 'original';
         return (
             (collection === null || collection === kind) &&
             normalizeSearch(
@@ -34,6 +32,7 @@ export default function VocabularyIndex({
             ).includes(term)
         );
     });
+    visible.sort((a, b) => Number(b.source === 'essential') - Number(a.source === 'essential'));
     const groups = new Map<string, { title: string; lessons: LessonSummary[] }>();
     for (const lesson of visible) {
         const key = lesson.source === 'essential' ? `essential-${lesson.group}` : 'original';

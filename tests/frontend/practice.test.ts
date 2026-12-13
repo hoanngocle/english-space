@@ -1,7 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { gradeAnswer, meanings, makeQuestions } from '../../resources/js/lib/learning/practice.ts';
+import {
+    gradeAnswer,
+    meanings,
+    makeQuestions,
+    normalizeAnswer,
+    withWordFamilies,
+} from '../../resources/js/lib/learning/practice.ts';
+import type { EssentialLesson } from '../../resources/js/lib/essential/types.ts';
 const lessons = JSON.parse(
     readFileSync(new URL('../../database/content/vocabulary/lessons.json', import.meta.url), 'utf8'),
 );
@@ -64,4 +71,35 @@ void test('Typing generates balanced questions without exposing choices, even fo
         [words[1].id],
     );
     assert.deepEqual(retry[0].choices, []);
+});
+
+void test('Essential practice includes the same unique family forms as the lesson list', () => {
+    const essentialLessons: EssentialLesson[] = JSON.parse(
+        readFileSync(new URL('../../database/content/essential/book.json', import.meta.url), 'utf8'),
+    );
+    for (const lesson of essentialLessons) {
+        const familyRows = lesson.sections.families.units.flatMap((unit) => unit.wordFamilies ?? []);
+        const words = withWordFamilies(lesson.words, familyRows);
+        assert.deepEqual(words.slice(0, lesson.words.length), lesson.words);
+        const expectedTerms = new Set([
+            ...lesson.words.map((word) => normalizeAnswer(word.spokenText)),
+            ...familyRows.map((row) => normalizeAnswer(row.word)),
+        ]);
+        assert.deepEqual(
+            words.map((word) => normalizeAnswer(word.spokenText)),
+            [...expectedTerms],
+        );
+        const familyWords = words.slice(lesson.words.length);
+        for (const word of familyWords) {
+            const row = familyRows[word.id - 1001];
+            assert.equal(word.term, row.word);
+            assert.equal(word.pronunciation, row.pronunciation);
+            assert.deepEqual(word.example, { english: row.example, vietnamese: row.translation });
+        }
+        for (const format of ['multiple-choice', 'typing'] as const) {
+            const questions = makeQuestions(words, undefined, format);
+            assert.equal(questions.length, Math.min(20, words.length));
+            assert.ok(questions.some((question) => familyWords.some((word) => word.id === question.wordId)));
+        }
+    }
 });

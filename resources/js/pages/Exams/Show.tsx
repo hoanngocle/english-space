@@ -1,3 +1,4 @@
+import { ImageButton } from '../../components/ui/image-button';
 import { Link } from '@inertiajs/react';
 import { AppLayout } from '../../components/layout/app-layout';
 import { LearningBreadcrumb } from '../../components/layout/learning-breadcrumb';
@@ -25,9 +26,7 @@ export default function ExamShow({ test }: { test: EtsTestSummary }) {
                         <h2>Làm trọn đề</h2>
                         <p>{test.total} câu · 120 phút · Tự nộp khi hết giờ</p>
                     </div>
-                    <Link className="ets-button ets-primary" href={`/ets-2024/${test.id}/practice`}>
-                        Bắt đầu làm đề →
-                    </Link>
+                    <ImageButton href={`/ets-2024/${test.id}/practice`}>Bắt đầu làm đề</ImageButton>
                 </section>
                 <section aria-labelledby="ets-parts">
                     <h2 id="ets-parts">Luyện từng Part</h2>

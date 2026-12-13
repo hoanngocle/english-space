@@ -90,7 +90,7 @@ export default function FlashCards({
         ? word.pronunciation
         : word.spokenText.replace(/\b(\p{L})(\p{L}*)/gu, (_, first, rest) => first + '·'.repeat(rest.length));
     return (
-        <section ref={root} className="study-panel study-flashPanel" aria-label="Flash Card">
+        <section ref={root} className="study-flashPanel" aria-label="Flash Card">
             <div className="flash-scoreboard" aria-label="Tiến độ Flash Card">
                 <span className="flash-learning">
                     <strong>{learning}</strong> Đang học
@@ -179,7 +179,7 @@ export default function FlashCards({
                     {notice}
                 </p>
             )}
-            <SaveNotice {...record} />
+            {record.error && <SaveNotice {...record} />}
             <div className="flash-pagination">
                 <button
                     className="flash-iconButton"

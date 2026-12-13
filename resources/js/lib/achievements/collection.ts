@@ -4,14 +4,14 @@ export const CATEGORIES = [
         id: 'sessions',
         title: 'Lượt học tích lũy',
         unit: 'lượt học',
-        description: 'Mỗi lần đánh dấu flashcard, trả lời luyện viết hoặc nộp bài được lưu là một lượt.',
+        description: 'Mỗi lần đánh dấu flashcard, trả lời luyện viết hoặc nộp bài được lưu đều tính một lượt.',
         milestones: [1, 10, 50, 100, 250, 500, 1000],
     },
     {
         id: 'lessons',
         title: 'Học phần đã học',
         unit: 'học phần',
-        description: 'Các học phần khác nhau có hoạt động học. Học lại không đếm thêm.',
+        description: 'Mỗi học phần chỉ tính một lần, kể cả khi bạn học lại hoặc làm nhiều bài tập trong đó.',
         milestones: [1, 3, 5, 10, 25, 50],
     },
     {
@@ -25,7 +25,8 @@ export const CATEGORIES = [
         id: 'words',
         title: 'Từ vựng đã nhớ',
         unit: 'từ đã nhớ',
-        description: 'Mỗi mục từ lần đầu đạt “Đã nhớ” được tính một lần, kể cả khi cần ôn lại sau đó.',
+        description:
+            'Đánh dấu đã biết trên flashcard hoặc trả lời đúng ba lần liên tiếp. Mỗi từ trong một học phần chỉ được tính một lần.',
         milestones: [10, 50, 100, 250, 500, 600],
     },
     {

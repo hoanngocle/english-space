@@ -1,5 +1,6 @@
 mod create_user;
 mod inspire;
+mod rebuild_achievements;
 
 use laravel::schedule::{self, Schedule};
 

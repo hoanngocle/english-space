@@ -5,7 +5,7 @@ use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 use laravel::time::Timestamp;
 use serde::Serialize;
-use serde_json::json;
+use serde_json::{Value, json};
 
 use crate::models::User;
 
@@ -26,6 +26,16 @@ struct SessionSummary {
     score: Option<i32>,
     total: i32,
     include_word_families: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    writing: Option<Value>,
+}
+
+#[derive(db::FromRow)]
+struct EssentialSession {
+    attempt_id: String,
+    scope: String,
+    result: Value,
+    created_at: Timestamp,
 }
 
 #[derive(db::FromRow, Serialize)]
@@ -65,9 +75,10 @@ pub async fn show(
     let scope = col("user_id").eq(user.id) & col("lesson").eq(slug);
 
     let payload = match query.view.as_deref() {
+        Some("writing") => json!({ "runs": crate::learning::writing::active(user.id, slug).await? }),
         Some("history") => {
-            let sessions = db::table("vocabulary_sessions")
-                .filter(scope)
+            let mut sessions = db::table("vocabulary_sessions")
+                .filter(scope & col("mode").is_in(["writing", "test"]))
                 .select([
                     "id",
                     "mode",
@@ -76,12 +87,55 @@ pub async fn show(
                     "score",
                     "total",
                     "include_word_families",
+                    "writing",
                 ])
                 .latest("created_at")
                 .order_by("id")
                 .limit(50)
                 .get::<SessionSummary>()
                 .await?;
+            if let Some(sections) = crate::content::sections(slug) {
+                let listening = format!("{slug}-listening");
+                let mut units = vec![(listening.as_str(), "listening")];
+                for mode in ["context", "reading", "listening", "review"] {
+                    for unit in sections[mode]["units"].as_array().into_iter().flatten() {
+                        if let Some(id) = unit["id"].as_str() {
+                            units.push((id, mode));
+                        }
+                    }
+                }
+                let records = db::table("learning_exp_ledger")
+                    .filter(
+                        col("user_id").eq(user.id)
+                            & col("source").eq("essential")
+                            & col("scope").is_in(units.iter().map(|(id, _)| *id).collect::<Vec<_>>()),
+                    )
+                    .select(["attempt_id", "scope", "result", "created_at"])
+                    .latest("created_at")
+                    .order_by("attempt_id")
+                    .limit(50)
+                    .get::<EssentialSession>()
+                    .await?;
+                for record in records {
+                    let mode = units
+                        .iter()
+                        .find(|(id, _)| *id == record.scope)
+                        .expect("selected unit")
+                        .1;
+                    sessions.push(SessionSummary {
+                        id: format!("essential:{}", record.attempt_id),
+                        mode: mode.to_owned(),
+                        duration_ms: record.result["durationMs"].as_i64().unwrap_or(0) as i32,
+                        created_at: record.created_at,
+                        score: record.result["score"].as_i64().map(|score| score as i32),
+                        total: record.result["total"].as_i64().unwrap_or(0) as i32,
+                        include_word_families: false,
+                        writing: None,
+                    });
+                }
+                sessions.sort_by(|a, b| b.created_at.cmp(&a.created_at).then_with(|| a.id.cmp(&b.id)));
+                sessions.truncate(50);
+            }
             json!({ "sessions": sessions })
         }
         Some("progress") => {

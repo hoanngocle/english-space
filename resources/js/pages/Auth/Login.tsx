@@ -1,3 +1,4 @@
+import { ImageButton } from '../../components/ui/image-button';
 import { Form } from '@inertiajs/react';
 import { useState } from 'react';
 import AuthBrand from '../../components/auth/auth-brand';
@@ -85,17 +86,9 @@ export default function Login() {
                                         </p>
                                     )}
                                 </div>
-                                <button
-                                    type="submit"
-                                    className="login-submit"
-                                    disabled={processing}
-                                    aria-busy={processing}
-                                >
-                                    <span>{processing ? 'Đang đăng nhập…' : 'Đăng nhập'}</span>
-                                    <svg viewBox="0 0 32 24" fill="none" aria-hidden="true">
-                                        <path d="M2 12h27M22 5l7 7-7 7" />
-                                    </svg>
-                                </button>
+                                <ImageButton type="submit" className="login-submit" busy={processing}>
+                                    {processing ? 'Đang đăng nhập…' : 'Đăng nhập'}
+                                </ImageButton>
                             </>
                         )}
                     </Form>

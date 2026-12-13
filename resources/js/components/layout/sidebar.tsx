@@ -8,6 +8,7 @@ const navigation = [
     { id: 'achievements', label: 'Thành tích', icon: 'icon-trophy.webp', href: '/achievements' },
     { id: 'grammar', label: 'Ngữ pháp', icon: 'icon-grammar.webp', href: skillPaths.grammar },
     { id: 'ets', label: 'Luyện đề', icon: 'icon-exam.webp', href: skillPaths.ets },
+    { id: 'wiki', label: 'Wiki', icon: 'icon-layers.webp', href: '/wiki' },
 ] as const;
 
 export type ActivePage = (typeof navigation)[number]['id'] | 'admin' | 'idle';

@@ -1,3 +1,5 @@
+import { ImageButton } from '../ui/image-button';
+import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import { newAttemptId } from '../../lib/learning/attempt-id';
 import { learningFetch, learningServicesConnected } from '../../lib/learning/request';
 import { Link } from '@inertiajs/react';
@@ -57,12 +59,12 @@ function SubmitConfirmation({ blanks, cancel, submit }: { blanks: number; cancel
                 <h2 id="ets-confirm-title">Còn {blanks} câu chưa trả lời</h2>
                 <p>Các câu bỏ trống sẽ tính sai. Bạn muốn nộp bài?</p>
                 <div className="ets-confirmActions">
-                    <button autoFocus type="button" className="ets-button" onClick={cancel}>
+                    <ImageButton autoFocus type="button" onClick={cancel}>
                         Tiếp tục làm
-                    </button>
-                    <button type="button" className="ets-button ets-primary" onClick={submit}>
+                    </ImageButton>
+                    <ImageButton className="study-submit" type="button" onClick={submit}>
                         Nộp bài
-                    </button>
+                    </ImageButton>
                 </div>
             </div>
         </dialog>
@@ -80,12 +82,12 @@ function RestartConfirmation({ cancel, restart }: { cancel: () => void; restart:
                 <h2 id="ets-restart-title">Bắt đầu lượt mới?</h2>
                 <p>Bản nháp hiện tại sẽ được thay bằng một lượt làm mới trên trình duyệt này.</p>
                 <div className="ets-confirmActions">
-                    <button type="button" autoFocus className="ets-button" onClick={cancel}>
+                    <ImageButton type="button" autoFocus onClick={cancel}>
                         Giữ bản nháp
-                    </button>
-                    <button type="button" className="ets-button ets-primary" onClick={restart}>
+                    </ImageButton>
+                    <ImageButton type="button" onClick={restart}>
                         Bắt đầu lượt mới
-                    </button>
+                    </ImageButton>
                 </div>
             </div>
         </dialog>
@@ -264,9 +266,9 @@ export default function EtsWorkspace({ userId, test, part }: { userId: string; t
                         Bản nháp được giữ trên trình duyệt này. Câu bỏ trống tính sai. Audio phát khi bạn nhấn nút nghe.
                     </p>
                     {error && <p role="alert">{error}</p>}
-                    <button type="button" className="ets-button ets-primary" onClick={start}>
+                    <ImageButton type="button" onClick={start}>
                         Bắt đầu {part ? `Part ${part}` : 'làm đề'}
-                    </button>
+                    </ImageButton>
                 </section>
             </div>
         );
@@ -283,9 +285,9 @@ export default function EtsWorkspace({ userId, test, part }: { userId: string; t
                         <span className="ets-scoreTotal"> / {result.total} câu đúng</span>
                     </h1>
                     <p>Thời gian làm bài {clock(result.durationMs)} · Câu bỏ trống tính sai.</p>
-                    <button type="button" className="ets-button ets-primary" onClick={start}>
+                    <ImageButton type="button" onClick={start}>
                         Làm lại
-                    </button>
+                    </ImageButton>
                 </header>
                 <div className="ets-review">
                     {groups.map((group) => (
@@ -356,9 +358,9 @@ export default function EtsWorkspace({ userId, test, part }: { userId: string; t
                 <div role="alert" className="ets-notice">
                     <p>{error}</p>
                     {draft.pending && (
-                        <button className="ets-button" type="button" onClick={() => void submit()} disabled={busy}>
+                        <ImageButton type="button" onClick={() => void submit()} disabled={busy}>
                             Thử nộp lại
-                        </button>
+                        </ImageButton>
                     )}
                 </div>
             )}
@@ -403,16 +405,16 @@ export default function EtsWorkspace({ userId, test, part }: { userId: string; t
                     {!audioUnavailable && audioFailed && (
                         <p role="alert">
                             Chưa tải được audio.{' '}
-                            <button
+                            <ImageButton
                                 type="button"
-                                className="ets-button"
+
                                 onClick={() => {
                                     setAudioFailed(false);
                                     audioRef.current?.load();
                                 }}
                             >
                                 Thử tải lại
-                            </button>
+                            </ImageButton>
                         </p>
                     )}
                 </div>
@@ -420,9 +422,9 @@ export default function EtsWorkspace({ userId, test, part }: { userId: string; t
             {!learningServicesConnected && expired && (
                 <p className="ets-notice">
                     Lượt xem đã hết giờ.{' '}
-                    <button type="button" className="ets-button" onClick={() => setRestartConfirm(true)}>
+                    <ImageButton type="button" onClick={() => setRestartConfirm(true)}>
                         Bắt đầu lượt mới
-                    </button>
+                    </ImageButton>
                 </p>
             )}
             {restartConfirm && (
@@ -501,25 +503,26 @@ export default function EtsWorkspace({ userId, test, part }: { userId: string; t
                         </section>
                     )}
                     <nav className="ets-stepNav" aria-label="Chuyển nhóm câu hỏi">
-                        <button
+                        <ImageButton
                             type="button"
-                            className="ets-button"
+
                             disabled={groupIndex === 0}
+                            icon={<ArrowLeftIcon aria-hidden="true" />}
                             onClick={() => jump(groupIndex - 1)}
                         >
-                            ← Nhóm trước
-                        </button>
+                            Nhóm trước
+                        </ImageButton>
                         <span>
                             {groupIndex + 1} / {groups.length}
                         </span>
-                        <button
+                        <ImageButton
                             type="button"
-                            className="ets-button"
+
                             disabled={groupIndex === groups.length - 1}
                             onClick={() => jump(groupIndex + 1)}
                         >
-                            Nhóm tiếp →
-                        </button>
+                            Nhóm tiếp
+                        </ImageButton>
                     </nav>
                 </div>
                 <aside className="ets-answerSheet">
@@ -545,14 +548,14 @@ export default function EtsWorkspace({ userId, test, part }: { userId: string; t
                             )),
                         )}
                     </div>
-                    <button
-                        className="ets-button ets-primary ets-submit"
+                    <ImageButton
+                        className="study-submit"
                         type="button"
                         disabled={busy || Boolean(draft.submitted)}
                         onClick={() => (draft.pending ? void submit() : requestSubmit())}
                     >
                         {busy ? 'Đang nộp…' : draft.pending ? 'Thử nộp lại' : 'Nộp bài'}
-                    </button>
+                    </ImageButton>
                 </aside>
             </div>
             {confirm && (

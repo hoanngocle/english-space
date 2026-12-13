@@ -2,14 +2,13 @@ import { learningFetch } from '../../../lib/learning/request';
 import { lessonCompletion } from '../../../lib/learning/completion';
 import { useCallback, useEffect, useState } from 'react';
 import type { ReactNode, KeyboardEvent } from 'react';
-import type { Lesson } from '../catalog';
+import type { Lesson, LessonWord } from '../catalog';
 import type { LearningState } from '../../../lib/learning/types';
 import { lazy, Suspense } from 'react';
 import DeferredContent from '../../ui/deferred-content';
-import { useRememberedTab } from '../use-remembered-tab';
 import type { EssentialTab, PublicBookSection } from '../../../lib/essential/types';
 import { LoadingStatus } from '../../ui/loading';
-import './context-progress.css';
+import './workspace.css';
 
 const FlashCards = lazy(() => import('./flash-cards'));
 const Writing = lazy(() => import('./writing'));
@@ -32,26 +31,30 @@ const bookTabs = [
 type Tab = (typeof practiceTabs)[number][0] | (typeof bookTabs)[number][0] | 'history';
 export default function PracticeWorkspace({
     lesson,
+    studyWords,
     children,
     sections,
     initialTab,
 }: {
     lesson: Lesson;
+    studyWords: LessonWord[];
     children: ReactNode | ((state: LearningState | null, progressLoading: boolean) => ReactNode);
     sections?: Partial<Record<EssentialTab, PublicBookSection>>;
     initialTab?: 'history';
 }) {
-    const availableBookTabs = bookTabs.filter(([id]) => (sections?.[id]?.units.length ?? 0) > 0);
-    const tabs: readonly (readonly [Tab, string])[] = [...practiceTabs, ...availableBookTabs, ['history', 'Lịch sử']];
-    const [tab, setTab] = useRememberedTab<Tab>(
-        `vocabulary:${lesson.slug}:tab`,
-        tabs.map(([id]) => id),
-        'list',
-        initialTab,
-    );
+    const availableBookTabs = bookTabs.flatMap(([id, label]) => {
+        const section = sections?.[id];
+        return section?.units.length ? [{ id, label, section }] : [];
+    });
+    const tabs: readonly (readonly [Tab, string])[] = [
+        ...practiceTabs,
+        ...availableBookTabs.map(({ id, label }) => [id, label] as const),
+        ['history', 'Lịch sử'],
+    ];
+    const [tab, setTab] = useState<Tab>(initialTab ?? 'list');
     const [progress, setProgress] = useState<LearningState | 'loading' | null>('loading');
     const state = progress === 'loading' ? null : progress;
-    const learned = tab === 'context' && state ? lessonCompletion(lesson.words, state.progress).learned : undefined;
+    const learned = state ? lessonCompletion(studyWords, state.progress).learned : undefined;
     const [revision, setRevision] = useState(0);
     const refresh = useCallback(() => setRevision((value) => value + 1), []);
     useEffect(() => {
@@ -88,38 +91,73 @@ export default function PracticeWorkspace({
         choose(tabs[target][0]);
         document.getElementById(`tab-${tabs[target][0]}`)?.focus();
     }
+    const panels: Partial<Record<Tab, ReactNode>> = {
+        list: typeof children === 'function' ? children(state, progress === 'loading') : children,
+        flashcard: <FlashCards lesson={lesson} progress={state?.progress ?? null} onSaved={refresh} />,
+        writing: (
+            <Writing
+                key={lesson.slug}
+                onFinish={() => choose('list')}
+                lessonSlug={lesson.slug}
+                words={studyWords}
+                onSaved={refresh}
+            />
+        ),
+        test: <TestMode lessonSlug={lesson.slug} words={studyWords} onSaved={refresh} />,
+        history: (
+            <LessonHistory
+                lessonSlug={lesson.slug}
+                words={studyWords}
+                progress={state?.progress}
+                revision={revision}
+                onRefresh={refresh}
+                onPractice={(mode) => {
+                    choose(mode);
+                    document.getElementById(`tab-${mode}`)?.focus();
+                }}
+            />
+        ),
+    };
+    for (const { id, section } of availableBookTabs) {
+        panels[id] = (
+            <EssentialSection
+                section={section}
+                active={tab === id}
+                storageKey={`vocabulary:${lesson.slug}:${id}:part`}
+            />
+        );
+    }
     return (
         <>
-            {tab === 'context' && (
-                <section className="context-progress" aria-labelledby="context-progress-heading">
-                    <div>
-                        <h2 id="context-progress-heading">
-                            <img src="/ui/assets/section-rule-cloud.png" alt="" />
-                            Tiến độ của bạn
-                            <img src="/ui/assets/section-rule-cloud.png" alt="" />
-                        </h2>
-                        {learned !== undefined ? (
-                            <p>
-                                {learned} / {lesson.words.length} từ đã thuộc
-                            </p>
-                        ) : progress === 'loading' ? (
-                            <LoadingStatus label="Đang tải tiến độ…" />
-                        ) : (
-                            <p>Chưa tải được tiến độ</p>
-                        )}
-                    </div>
-                    <progress
-                        aria-labelledby="context-progress-heading"
-                        max={lesson.words.length || 1}
-                        value={learned ?? 0}
-                        hidden={!state}
-                    />
-                </section>
-            )}
-            <div className="study-tabs study-modeTabs" role="tablist" aria-label="Chế độ học">
+            <section className="vocab-lessonProgress" aria-labelledby="lesson-progress-heading">
+                <div>
+                    <h2 id="lesson-progress-heading">
+                        <img src="/ui/assets/section-rule-cloud.png" alt="" />
+                        Tiến độ của bạn
+                        <img src="/ui/assets/section-rule-cloud.png" alt="" />
+                    </h2>
+                    {learned !== undefined ? (
+                        <p>
+                            {learned} / {studyWords.length} từ đã thuộc
+                        </p>
+                    ) : progress === 'loading' ? (
+                        <LoadingStatus label="Đang tải tiến độ…" />
+                    ) : (
+                        <p>Chưa tải được tiến độ</p>
+                    )}
+                </div>
+                <progress
+                    aria-labelledby="lesson-progress-heading"
+                    max={studyWords.length || 1}
+                    value={learned ?? 0}
+                    hidden={!state}
+                />
+            </section>
+            <div className="study-tabs vocab-lessonTabs" role="tablist" aria-label="Chế độ học">
                 {tabs.map(([id, label], index) => (
                     <button
                         key={id}
+                        type="button"
                         id={`tab-${id}`}
                         role="tab"
                         aria-selected={tab === id}
@@ -132,51 +170,20 @@ export default function PracticeWorkspace({
                     </button>
                 ))}
             </div>
-            <Suspense fallback={<LoadingStatus label="Đang tải nội dung…" />}>
-                <div id="panel-list" role="tabpanel" aria-labelledby="tab-list" hidden={tab !== 'list'}>
-                    {typeof children === 'function' ? children(state, progress === 'loading') : children}
+            {tabs.map(([id]) => (
+                <div
+                    key={id}
+                    className="vocab-tabPanel"
+                    id={`panel-${id}`}
+                    role="tabpanel"
+                    aria-labelledby={`tab-${id}`}
+                    hidden={tab !== id}
+                >
+                    <Suspense fallback={<LoadingStatus label="Đang tải nội dung…" />}>
+                        <DeferredContent active={tab === id}>{panels[id]}</DeferredContent>
+                    </Suspense>
                 </div>
-                <div id="panel-flashcard" role="tabpanel" aria-labelledby="tab-flashcard" hidden={tab !== 'flashcard'}>
-                    <DeferredContent active={tab === 'flashcard'}>
-                        <FlashCards lesson={lesson} progress={state?.progress ?? null} onSaved={refresh} />
-                    </DeferredContent>
-                </div>
-                <div id="panel-writing" role="tabpanel" aria-labelledby="tab-writing" hidden={tab !== 'writing'}>
-                    <DeferredContent active={tab === 'writing'}>
-                        <Writing lesson={lesson} onSaved={refresh} />
-                    </DeferredContent>
-                </div>
-                <div id="panel-test" role="tabpanel" aria-labelledby="tab-test" hidden={tab !== 'test'}>
-                    <DeferredContent active={tab === 'test'}>
-                        <TestMode lesson={lesson} onSaved={refresh} />
-                    </DeferredContent>
-                </div>
-                <div id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden={tab !== 'history'}>
-                    <DeferredContent active={tab === 'history'}>
-                        <LessonHistory
-                            lesson={lesson}
-                            progress={state?.progress}
-                            revision={revision}
-                            onRefresh={refresh}
-                            onPractice={(mode) => {
-                                choose(mode);
-                                document.getElementById(`tab-${mode}`)?.focus();
-                            }}
-                        />
-                    </DeferredContent>
-                </div>
-                {availableBookTabs.map(([id]) => (
-                    <div key={id} id={`panel-${id}`} role="tabpanel" aria-labelledby={`tab-${id}`} hidden={tab !== id}>
-                        <DeferredContent active={tab === id}>
-                            <EssentialSection
-                                section={sections![id]!}
-                                active={tab === id}
-                                storageKey={`vocabulary:${lesson.slug}:${id}:part`}
-                            />
-                        </DeferredContent>
-                    </div>
-                ))}
-            </Suspense>
+            ))}
         </>
     );
 }

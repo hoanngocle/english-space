@@ -35,7 +35,7 @@
 }
 .mark > span {
     position: absolute;
-    font-size: 36px;
+    font-size: var(--type-stat);
     font-weight: 500;
     letter-spacing: -3px;
     padding-right: 3px;
@@ -48,13 +48,13 @@
 .brand {
     margin-top: 24px;
     color: var(--accent);
-    font-size: 11px;
+    font-size: var(--type-caption);
     font-weight: 600;
     letter-spacing: 0.2em;
 }
 .title {
     margin: 14px 0 0;
-    font-size: clamp(18px, 3vw, 24px);
+    font-size: var(--type-card);
     font-weight: 600;
     line-height: 1.6;
     letter-spacing: -0.4px;
@@ -62,7 +62,7 @@
 .description {
     max-width: 320px;
     margin: 10px 0 0;
-    font-size: 14px;
+    font-size: var(--type-control);
     line-height: 1.8;
     color: var(--muted);
 }

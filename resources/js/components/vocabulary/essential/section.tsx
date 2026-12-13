@@ -1,9 +1,11 @@
+import { ImageButton } from '../../ui/image-button';
 import { newAttemptId } from '../../../lib/learning/attempt-id';
-import { learningFetch } from '../../../lib/learning/request';
+import { savePractice } from '../../../lib/learning/save-practice';
+import { listeningProgress } from '../../../lib/essential/listening';
 import { router } from '@inertiajs/react';
 import { RewardPopup } from '../../progression/reward-popup';
 import { RewardNotice } from '../../progression/progression-card';
-import { LoadingSpinner, LoadingStatus } from '../../ui/loading';
+import { LoadingSpinner } from '../../ui/loading';
 
 import { Fragment, useEffect, useId, useReducer, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
@@ -11,10 +13,12 @@ import type { ExerciseRequest, ExerciseResult, PublicBookSection, PublicBookUnit
 import { exerciseReducer, initialExercise } from './exercise-state';
 import { createExerciseTimer, exerciseDuration, setTimerActive } from './timer';
 import BookPages from './pages';
+import { ResultMark } from '../practice/shared';
 import SyntheticSpeech from './speech';
 import OriginalAudio from './original-audio';
 import { useRememberedTab } from '../use-remembered-tab';
 import ContextPassage from './context-passage';
+import ReadingPassage from './reading-passage';
 import './essential.css';
 import DeferredContent from '../../ui/deferred-content';
 
@@ -77,7 +81,7 @@ function ResultReview({ result, unit }: { result: ExerciseResult; unit?: PublicB
                         />
                         <div>
                             <strong>{answer.label}</strong>
-                            <span className="study-resultTag">{answer.correct ? 'Đúng' : 'Cần ôn lại'}</span>
+                            <ResultMark correct={answer.correct} />
                         </div>
                         {answer.prompt && (
                             <p className="essential-readingPrompt" lang="en">
@@ -124,50 +128,35 @@ function ReferenceUnit({ unit }: { unit: PublicBookUnit }) {
     );
 }
 
-export function ExerciseUnit({ unit, active }: { unit: PublicBookUnit; active: boolean }) {
+type Listening = { id: string; parts: PublicBookUnit[]; choose: (id: string) => void };
+
+export function ExerciseUnit({
+    unit,
+    active,
+    listening,
+}: {
+    unit: PublicBookUnit;
+    active: boolean;
+    listening?: Listening;
+}) {
     const [state, dispatch] = useReducer(exerciseReducer, undefined, initialExercise);
-    const [history, setHistory] = useState<ExerciseResult[]>([]);
-    const [historyStatus, setHistoryStatus] = useState<'loading' | 'ready' | 'error'>('loading');
-    const [historyVersion, setHistoryVersion] = useState(0);
     const [completedAnswers, setCompletedAnswers] = useState<Record<string, string>>({});
     const lock = useRef(false);
     const timer = useRef(createExerciseTimer());
     const resultHeading = useRef<HTMLHeadingElement>(null);
+    const exerciseId = listening?.id ?? unit.id;
+    const progress = listening && listeningProgress(listening.parts, unit.id, state.answers, state.questionIds);
+    const nextPart = progress?.next;
     const questions = unit.questions.filter(
         (question) => !state.questionIds || state.questionIds.includes(question.id),
     );
+    const allQuestions = progress?.questions ?? questions;
     const isReading = unit.questions.every((question) => question.prompt && question.choiceTexts);
     const isReadingPart = /-reading-[567]$/.test(unit.id);
-    const answered = questions.filter((question) => state.answers[question.id]?.trim()).length;
+    const isListeningPart = !!listening;
+    const answered = allQuestions.filter((question) => state.answers[question.id]?.trim()).length;
     const blocked = state.saving || !!state.pending;
     const wrong = state.result?.results.filter((answer) => !answer.correct).map((answer) => answer.questionId) ?? [];
-    const showHistory = !unit.passage;
-
-    useEffect(() => {
-        if (!active || !showHistory) return;
-        const controller = new AbortController();
-        async function load() {
-            setHistoryStatus('loading');
-            try {
-                const response = await learningFetch(`/api/essential?unit=${encodeURIComponent(unit.id)}`, {
-                    signal: controller.signal,
-                    cache: 'no-store',
-                });
-                if (!response.ok) throw new Error('history');
-                const data = await response.json();
-                if (!Array.isArray(data.sessions)) throw new Error('history');
-                if (!controller.signal.aborted) {
-                    setHistory(data.sessions);
-                    setHistoryStatus('ready');
-                }
-            } catch {
-                if (!controller.signal.aborted) setHistoryStatus('error');
-            }
-        }
-        void load();
-        return () => controller.abort();
-    }, [active, unit.id, historyVersion, showHistory]);
-
     useEffect(() => {
         timer.current = setTimerActive(timer.current, active && !state.result && !state.pending);
         return () => {
@@ -195,17 +184,8 @@ export function ExerciseUnit({ unit, active }: { unit: PublicBookUnit; active: b
         const request = state.pending ?? payload;
         dispatch({ type: 'submit', payload: request });
         try {
-            const response = await learningFetch('/api/essential', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(request),
-            });
-            if (!response.headers.get('content-type')?.includes('application/json'))
-                throw new Error('Chưa kết nối được máy chủ. Câu trả lời vẫn được giữ tại đây.');
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.error || 'Chưa lưu được bài làm.');
+            const result = await savePractice(request);
             dispatch({ type: 'success', result });
-            setHistoryVersion((value) => value + 1);
             router.reload();
         } catch (error) {
             dispatch({ type: 'failure', error: error instanceof Error ? error.message : 'Chưa lưu được bài làm.' });
@@ -215,13 +195,13 @@ export function ExerciseUnit({ unit, active }: { unit: PublicBookUnit; active: b
     }
 
     function submit() {
-        if (blocked || answered !== questions.length || !questions.length) return;
+        if (blocked || answered !== allQuestions.length || !allQuestions.length) return;
         const answers = Object.fromEntries(
-            questions.map((question) => [question.id, state.answers[question.id].trim()]),
+            allQuestions.map((question) => [question.id, state.answers[question.id].trim()]),
         );
         void save({
             id: newAttemptId(),
-            unitId: unit.id,
+            unitId: exerciseId,
             durationMs: exerciseDuration(timer.current),
             answers,
             ...(state.retryOf ? { retryOf: state.retryOf } : {}),
@@ -238,13 +218,19 @@ export function ExerciseUnit({ unit, active }: { unit: PublicBookUnit; active: b
                 : {},
         );
         dispatch({ type: 'restart', ids });
+        const first = listening?.parts.find(
+            (part) => !ids || part.questions.some((question) => ids.includes(question.id)),
+        );
+        if (first) listening?.choose(first.id);
         timer.current = setTimerActive(createExerciseTimer(), active);
     }
 
     return (
-        <div className={isReadingPart ? 'essential-unit essential-readingUnit' : 'essential-unit'}>
+        <div
+            className={`essential-unit${isReadingPart ? ' essential-readingUnit' : ''}${isListeningPart ? ' essential-listeningUnit' : ''}`}
+        >
             {state.result && <RewardPopup result={state.result} />}
-            {!isReading && !unit.passage && !unit.questionPassages && (
+            {!isListeningPart && !isReading && !unit.passage && !unit.questionPassages && (
                 <div className="essential-unitHeading">
                     <h3>{unit.title}</h3>
                 </div>
@@ -277,22 +263,13 @@ export function ExerciseUnit({ unit, active }: { unit: PublicBookUnit; active: b
                 </div>
             )}
             {!unit.passage && !isReading && !unit.audioSrc && <BookPages pages={unit.pages} />}
-            {unit.listeningImage && (
+            {unit.listeningImage && !state.result && (
                 <figure className="essential-listeningPhoto">
                     {/* This is the exercise photograph, without the surrounding scanned page. */}
                     <img src={unit.listeningImage.src} alt={unit.listeningImage.alt} />
                 </figure>
             )}
-            {unit.readingPassage && (
-                <article className="essential-readingPassage" aria-label="Đoạn đọc">
-                    <span className="study-eyebrow">ĐOẠN ĐỌC</span>
-                    <div lang="en">
-                        {unit.readingPassage.split(/\n\n+/).map((paragraph, index) => (
-                            <p key={index}>{paragraph}</p>
-                        ))}
-                    </div>
-                </article>
-            )}
+            {unit.readingPassage && <ReadingPassage text={unit.readingPassage} />}
             <div className={`essential-answerArea${unit.passage ? ' essential-contextAnswerArea' : ''}`}>
                 {state.result ? (
                     <>
@@ -308,17 +285,17 @@ export function ExerciseUnit({ unit, active }: { unit: PublicBookUnit; active: b
                             </p>
                             <div className="study-rating">
                                 {!!wrong.length && (
-                                    <button
+                                    <ImageButton
                                         type="button"
-                                        className="study-button primary"
+
                                         onClick={() => restart(wrong)}
                                     >
                                         Làm lại {wrong.length} câu sai
-                                    </button>
+                                    </ImageButton>
                                 )}
-                                <button type="button" className="study-button" onClick={() => restart()}>
+                                <ImageButton type="button" onClick={() => restart()}>
                                     Làm lại toàn bộ
-                                </button>
+                                </ImageButton>
                             </div>
                         </div>
                         {unit.passage && (
@@ -332,12 +309,6 @@ export function ExerciseUnit({ unit, active }: { unit: PublicBookUnit; active: b
                             />
                         )}
                         <ResultReview result={state.result} unit={unit} />
-                        {!unit.passage && !!unit.answerKeyPages?.length && (
-                            <details className="essential-transcript">
-                                <summary>Xem đáp án gốc trong sách</summary>
-                                <BookPages pages={unit.answerKeyPages} />
-                            </details>
-                        )}
                     </>
                 ) : (
                     <form
@@ -364,9 +335,15 @@ export function ExerciseUnit({ unit, active }: { unit: PublicBookUnit; active: b
                             </header>
                         ) : (
                             <div className="study-counter">
-                                <strong>{state.questionIds ? 'Ôn lại câu sai' : 'Phiếu trả lời'}</strong>
-                                <span role={isReadingPart ? 'status' : undefined}>
-                                    Đã trả lời {answered} / {questions.length}
+                                <strong>
+                                    {state.questionIds
+                                        ? 'Ôn lại câu sai'
+                                        : progress
+                                          ? `Hoàn thành ${progress.completed}/${progress.total} phần`
+                                          : 'Phiếu trả lời'}
+                                </strong>
+                                <span role={isReadingPart || listening ? 'status' : undefined}>
+                                    Đã trả lời {answered} / {allQuestions.length}
                                 </span>
                             </div>
                         )}
@@ -464,45 +441,57 @@ export function ExerciseUnit({ unit, active }: { unit: PublicBookUnit; active: b
                                 ))}
                             </div>
                         )}
-                        <button
-                            type="submit"
-                            className="study-button primary study-submit"
-                            aria-busy={state.saving}
-                            disabled={blocked || answered !== questions.length || !questions.length}
-                        >
-                            {state.saving ? (
-                                <>
-                                    <LoadingSpinner /> Đang chấm và lưu…
-                                </>
-                            ) : (
-                                `Nộp bài · ${answered}/${questions.length}`
-                            )}
-                        </button>
-                        {!!state.questionIds && (
-                            <button
+                        {listening && nextPart ? (
+                            <ImageButton
+                                key="next"
                                 type="button"
-                                className="study-button essential-reset"
+                                className="essential-continue"
+                                disabled={blocked || !progress?.currentComplete}
+                                onClick={() => listening.choose(nextPart.id)}
+                            >
+                                Tiếp tục · {nextPart.title.split(' · ')[0]}
+                            </ImageButton>
+                        ) : (
+                            <ImageButton
+                                type="submit"
+                                className="study-submit"
+                                busy={!!listening && state.saving}
+                                disabled={blocked || answered !== allQuestions.length || !allQuestions.length}
+                            >
+                                {state.saving && !listening ? (
+                                    <>
+                                        <LoadingSpinner /> Đang chấm và lưu…
+                                    </>
+                                ) : (
+                                    `Nộp bài · ${answered}/${allQuestions.length}`
+                                )}
+                            </ImageButton>
+                        )}
+                        {!!state.questionIds && (
+                            <ImageButton
+                                type="button"
+                                className="essential-reset"
                                 disabled={blocked}
                                 onClick={() => restart()}
                             >
                                 Làm lại toàn bộ
-                            </button>
+                            </ImageButton>
                         )}
                     </form>
                 )}
                 {state.error && (
                     <div className="study-save" role="alert">
-                        <p>{state.error} Câu trả lời được giữ nguyên; hãy giữ trang này để thử lưu lại.</p>
-                        <button
+                        <p>{state.error}</p>
+                        <ImageButton
                             type="button"
-                            className="study-button"
+
                             disabled={state.saving}
                             onClick={() => {
                                 if (state.pending) void save(state.pending);
                             }}
                         >
                             Thử lưu lại
-                        </button>
+                        </ImageButton>
                     </div>
                 )}
             </div>
@@ -514,45 +503,6 @@ export function ExerciseUnit({ unit, active }: { unit: PublicBookUnit; active: b
                             {unit.transcript}
                         </p>
                     )}
-                </details>
-            )}
-            {showHistory && (
-                <details className="study-history essential-history">
-                    <summary>Lịch sử bài làm {historyStatus === 'ready' ? `(${history.length})` : ''}</summary>
-                    {historyStatus === 'loading' && (
-                        <p className="study-hint">
-                            <LoadingStatus label="Đang tải lịch sử…" />
-                        </p>
-                    )}
-                    {historyStatus === 'error' && (
-                        <p className="study-error">
-                            Chưa tải được lịch sử.{' '}
-                            <button
-                                type="button"
-                                className="study-button"
-                                onClick={() => setHistoryVersion((value) => value + 1)}
-                            >
-                                Tải lại
-                            </button>
-                        </p>
-                    )}
-                    {historyStatus === 'ready' && !history.length && (
-                        <p className="study-hint">Chưa có bài làm đã lưu cho phần này.</p>
-                    )}
-                    {history.map((session) => (
-                        <details key={session.id}>
-                            <summary>
-                                <span>
-                                    {session.score} / {session.total} câu đúng
-                                </span>
-                                <span>
-                                    {new Date(session.createdAt).toLocaleString('vi-VN')} ·{' '}
-                                    {Math.ceil(session.durationMs / 1000)} giây
-                                </span>
-                            </summary>
-                            <ResultReview result={session} unit={unit} />
-                        </details>
-                    ))}
                 </details>
             )}
         </div>
@@ -575,9 +525,11 @@ export default function EssentialSection({
     );
     const id = useId();
     const current = section.units.some((unit) => unit.id === selected) ? selected : section.units[0]?.id;
+    const currentIndex = section.units.findIndex((unit) => unit.id === current);
+    const listeningId = section.units[0]?.id.match(/^(.+-listening)-1$/)?.[1];
     const audioSrc = section.units.find((unit) => unit.audioSrc)?.audioSrc;
     function choose(next: string) {
-        window.dispatchEvent(new Event('vocabulary-stop-audio'));
+        if (!listeningId) window.dispatchEvent(new Event('vocabulary-stop-audio'));
         setSelected(next);
     }
     function onTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -592,14 +544,10 @@ export default function EssentialSection({
         document.getElementById(`${id}-tab-${next}`)?.focus();
     }
     return (
-        <section
-            className={`study-panel essential-section${section.units.some((unit) => unit.passage) ? ' essential-contextPanel' : ''}`}
-            aria-label={section.title}
-        >
+        <section className="essential-section" aria-label={section.title}>
             {!section.units.some((unit) => unit.passage) && (
                 <div className="study-toolbar">
                     <h2>{section.title}</h2>
-                    <span className="study-eyebrow">600 ESSENTIAL WORDS FOR THE TOEIC</span>
                 </div>
             )}
             {audioSrc && <OriginalAudio key={audioSrc} src={audioSrc} active={sectionActive} />}
@@ -611,7 +559,7 @@ export default function EssentialSection({
                             type="button"
                             role="tab"
                             id={`${id}-tab-${index}`}
-                            aria-controls={`${id}-panel-${index}`}
+                            aria-controls={`${id}-panel-${listeningId ? 'listening' : index}`}
                             aria-selected={current === unit.id}
                             tabIndex={current === unit.id ? 0 : -1}
                             onKeyDown={(event) => onTabKey(event, index)}
@@ -622,23 +570,34 @@ export default function EssentialSection({
                     ))}
                 </div>
             )}
-            {section.units.map((unit, index) => (
-                <div
-                    key={unit.id}
-                    id={`${id}-panel-${index}`}
-                    role={section.units.length > 1 ? 'tabpanel' : undefined}
-                    aria-labelledby={section.units.length > 1 ? `${id}-tab-${index}` : undefined}
-                    hidden={current !== unit.id}
-                >
-                    <DeferredContent active={sectionActive && current === unit.id}>
-                        {unit.questions.length ? (
-                            <ExerciseUnit unit={unit} active={sectionActive && current === unit.id} />
-                        ) : (
-                            <ReferenceUnit unit={unit} />
-                        )}
-                    </DeferredContent>
+            {listeningId ? (
+                <div id={`${id}-panel-listening`} role="tabpanel" aria-labelledby={`${id}-tab-${currentIndex}`}>
+                    <ExerciseUnit
+                        key={listeningId}
+                        active={sectionActive}
+                        unit={section.units[currentIndex]}
+                        listening={{ id: listeningId, parts: section.units, choose }}
+                    />
                 </div>
-            ))}
+            ) : (
+                section.units.map((unit, index) => (
+                    <div
+                        key={unit.id}
+                        id={`${id}-panel-${index}`}
+                        role={section.units.length > 1 ? 'tabpanel' : undefined}
+                        aria-labelledby={section.units.length > 1 ? `${id}-tab-${index}` : undefined}
+                        hidden={current !== unit.id}
+                    >
+                        <DeferredContent active={sectionActive && current === unit.id}>
+                            {unit.questions.length ? (
+                                <ExerciseUnit unit={unit} active={sectionActive && current === unit.id} />
+                            ) : (
+                                <ReferenceUnit unit={unit} />
+                            )}
+                        </DeferredContent>
+                    </div>
+                ))
+            )}
             {!section.units.length && <p className="study-hint">Phần này chưa có bài tập.</p>}
         </section>
     );

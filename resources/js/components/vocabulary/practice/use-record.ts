@@ -1,4 +1,4 @@
-import { learningFetch } from '../../../lib/learning/request';
+import { savePractice } from '../../../lib/learning/save-practice';
 import { router } from '@inertiajs/react';
 import { useRef, useState } from 'react';
 import type { SaveRequest, Session } from '../../../lib/learning/types';
@@ -14,19 +14,11 @@ export function useRecord(onComplete: (result: Session) => void, onSaved: () => 
         setSaving(true);
         setError('');
         try {
-            const response = await learningFetch('/api/learning', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
-            });
-            if (!response.headers.get('content-type')?.includes('application/json'))
-                throw new Error('Chưa kết nối được dữ liệu học. Giữ trang này và thử lưu lại.');
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.error || 'Chưa lưu được kết quả.');
+            const result = await savePractice(payload);
             setFailed(null);
             onComplete(result);
             onSaved();
-            router.reload();
+            if (payload.mode !== 'writing' || result.writing?.counts) router.reload();
         } catch (error) {
             setFailed(payload);
             setError(error instanceof Error ? error.message : 'Chưa lưu được kết quả.');

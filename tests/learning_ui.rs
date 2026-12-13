@@ -2,7 +2,7 @@ use app::models::User;
 use laravel::testing::prelude::*;
 
 #[laravel::test]
-async fn home_uses_catalog_totals_without_inventing_personal_progress(app: Application) -> laravel::Result<()> {
+async fn home_uses_catalog_totals_and_starts_new_accounts_as_mortals(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
 
     app.get("/")
@@ -14,7 +14,11 @@ async fn home_uses_catalog_totals_without_inventing_personal_progress(app: Appli
         .equals("catalog.lessons", 74)
         .equals("catalog.words", 1670)
         .equals("catalog.tests", 10)
-        .equals("progression", serde_json::Value::Null);
+        .equals("progression.totalExp", 0)
+        .equals("progression.level", 1)
+        .equals("progression.realmName", "Phàm Nhân")
+        .equals("progression.stageName", json!(null))
+        .equals("progression.expToNextLevel", 281);
     Ok(())
 }
 

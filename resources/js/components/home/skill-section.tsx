@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { ImageButton } from '../ui/image-button';
 import { OrnamentHeading } from '../ornament-heading';
 
 import { assetPath, getSkills } from './skills';
@@ -33,10 +33,9 @@ function SkillCard({ skill }: { skill: Skill }) {
                     ))}
                 </div>
             </div>
-            <Link className="jade-button card-button" href={skill.href}>
+            <ImageButton className="card-button" href={skill.href}>
                 {skill.action}
-                <img className="arrow" src={assetPath + 'icon-arrow.webp'} alt="" />
-            </Link>
+            </ImageButton>
         </article>
     );
 }

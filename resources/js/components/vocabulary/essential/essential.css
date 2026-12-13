@@ -15,12 +15,12 @@
     }
     .essential-unitHeading h3 {
         margin: 0;
-        font-size: 19px;
+        font-size: var(--type-card);
         font-weight: 600;
     }
     .essential-unitHeading > span {
         color: var(--muted);
-        font-size: 12px;
+        font-size: var(--type-caption);
     }
     .essential-tabs {
         margin-bottom: 24px;
@@ -44,7 +44,7 @@
         flex-wrap: wrap;
         justify-content: space-between;
         gap: 8px;
-        font-size: 12px;
+        font-size: var(--type-caption);
         color: var(--muted);
         border-bottom: 1px solid var(--line);
     }
@@ -68,6 +68,16 @@
         border-top: 0;
         padding-top: 0;
     }
+    .essential-listeningUnit > .essential-answerArea:first-child {
+        margin-top: 0;
+        border-top: 0;
+        padding-top: 0;
+    }
+    .essential-listeningUnit .essential-continue {
+        display: flex;
+        width: fit-content;
+        margin-inline: auto;
+    }
     .essential-questions {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -83,7 +93,7 @@
     }
     .essential-question legend {
         padding: 0 6px;
-        font-size: 14px;
+        font-size: var(--type-body);
         font-weight: 600;
     }
     .essential-choices {
@@ -102,7 +112,7 @@
         border-radius: 5px;
         padding: 8px;
         cursor: pointer;
-        font-size: 14px;
+        font-size: var(--type-body);
     }
     .essential-choices label.selected {
         background: var(--hero);
@@ -116,7 +126,7 @@
         gap: 8px;
     }
     .essential-textAnswer > span {
-        font-size: 12px;
+        font-size: var(--type-caption);
         color: var(--muted);
     }
     .essential-textAnswer input {
@@ -129,7 +139,7 @@
         background: var(--panel);
         color: var(--text);
     }
-    .essential-section :is(button, a, input, select, summary):focus-visible {
+    .essential-section :is(button, a, input, summary):focus-visible {
         outline: 2px solid var(--primary);
         outline-offset: 3px;
     }
@@ -147,7 +157,7 @@
         margin-bottom: 22px;
     }
     .essential-audio > strong {
-        font-size: 14px;
+        font-size: var(--type-control);
     }
     .essential-audioControls {
         display: flex;
@@ -155,19 +165,28 @@
         flex-wrap: wrap;
         align-items: center;
     }
+    .essential-audioSpeed {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: var(--type-control);
+        white-space: nowrap;
+    }
+    .essential-audioControls .essential-audioSpeed {
+        margin-inline-start: auto;
+    }
     .essential-audio > p:last-child:empty {
         display: none;
     }
-    .essential-transcript,
-    .essential-history {
+    .essential-transcript {
         margin-top: 25px;
         border-top: 1px solid var(--line);
         padding-top: 18px;
     }
-    .essential-transcript > summary,
-    .essential-history > summary {
+    .essential-transcript > summary {
         cursor: pointer;
-        font-size: 14px;
+        font-size: var(--type-control);
         font-weight: 600;
         padding: 4px 0;
     }
@@ -177,13 +196,13 @@
         padding: 16px;
         border-radius: 5px;
         background: var(--panel-hover);
-        font-size: 14px;
+        font-size: var(--type-body);
     }
     .essential-transcript .essential-pages {
         margin-top: 20px;
     }
     .essential-answerArea .study-complete h3 {
-        font-size: 28px;
+        font-size: var(--type-card);
         margin: 12px 0;
     }
     .essential-srOnly {
@@ -217,7 +236,7 @@
             white-space: normal;
             min-width: 110px;
         }
-        .essential-audioControls .study-direction {
+        .essential-audioControls .essential-audioSpeed {
             flex-basis: 100%;
         }
     }
@@ -239,12 +258,12 @@
     }
     .vocab-groupHeading h3 {
         margin: 0;
-        font-size: 19px;
+        font-size: var(--type-card);
         font-weight: 500;
     }
     .vocab-groupHeading > span {
         color: var(--muted);
-        font-size: 12px;
+        font-size: var(--type-caption);
         white-space: nowrap;
     }
     .essential-sourceBadge {
@@ -253,7 +272,7 @@
         color: var(--accent);
         background: var(--hero);
         border-color: var(--line);
-        font-size: 11px;
+        font-size: var(--type-caption);
         letter-spacing: 0.02em;
     }
     .vocab-lessonGroup .vocab-card {
@@ -268,21 +287,11 @@
         pointer-events: none;
     }
     @media (max-width: 600px) {
-        .vocab-groupHeading h3 {
-            font-size: 17px;
-        }
         .vocab-lessonGroup {
             margin-top: 28px;
         }
     }
 
-    .study-panel.essential-section.essential-contextPanel {
-        padding: 17px clamp(14px, 2.1vw, 32px) 19px;
-        border-color: #89877b45;
-        border-radius: 17px;
-        background: #fffcf55c;
-        box-shadow: 0 2px 5px #4d44330a;
-    }
     .essential-contextHeader {
         display: flex;
         flex-wrap: wrap;
@@ -297,7 +306,7 @@
         gap: 8px;
         margin: 0 0 4px;
         color: #18211c;
-        font: 700 clamp(21px, 1.45vw, 24px)/1.25 var(--font-serif);
+        font: 700 var(--type-section)/1.25 var(--font-serif);
     }
     .essential-contextHeader img {
         width: 42px;
@@ -306,7 +315,7 @@
     .essential-contextHeader p {
         margin: 0;
         color: #263f32;
-        font-size: 16px;
+        font-size: var(--type-body);
         line-height: 1.45;
     }
     .essential-contextCount {
@@ -315,7 +324,7 @@
         border-radius: 13px;
         background: #e6ead16e;
         color: #204e36;
-        font-size: 15px;
+        font-size: var(--type-control);
         white-space: nowrap;
     }
     .essential-context .essential-wordBank {
@@ -334,7 +343,7 @@
         background: #fffaf2;
         border: 1px solid #c1c4aeaa;
         border-radius: 7px;
-        font-size: clamp(15px, 1.08vw, 18px);
+        font-size: var(--type-body);
         line-height: 1.25;
     }
     .essential-wordBank > span.is-selected {
@@ -346,8 +355,8 @@
         padding-inline: 4px;
         color: #18211c;
         overflow-wrap: anywhere;
-        font-size: clamp(17px, 1.21vw, 20px);
-        line-height: 1.7;
+        font-size: var(--type-body);
+        line-height: 2.2;
     }
     .essential-passage p {
         margin: 0;
@@ -366,7 +375,7 @@
     .essential-inlineBlank > span {
         min-width: 1.2em;
         color: #29372d;
-        font-size: 0.7em;
+        font-size: var(--type-caption);
         text-align: end;
         font-variant-numeric: tabular-nums;
     }
@@ -391,25 +400,10 @@
         border-color: var(--danger);
         background: var(--danger-bg, #f7e7de);
     }
-    .essential-contextPanel .essential-contextAnswerArea .study-button.study-submit {
-        min-height: 40px;
+    .essential-section .essential-contextAnswerArea .study-submit {
         margin-top: 20px;
-        padding-block: 5px;
-        border-color: transparent;
-        background: #3b694b;
-        font: 700 19px/1.35 var(--font-serif);
-    }
-    .essential-contextPanel .essential-contextAnswerArea .study-submit:hover:not(:disabled) {
-        background: var(--primary-hover);
-    }
-    .essential-contextPanel .essential-contextAnswerArea .study-submit:disabled {
-        background: #7d9678;
-        opacity: 1;
     }
     @media (max-width: 600px) {
-        .essential-contextHeader p {
-            font-size: 15px;
-        }
         .essential-contextCount {
             padding: 5px 12px;
         }
@@ -434,7 +428,7 @@
     .essential-readingPassage p {
         white-space: pre-wrap;
         overflow-wrap: anywhere;
-        font-size: 16px;
+        font-size: var(--type-body);
         line-height: 1.9;
         margin: 18px 0 0;
     }
@@ -452,7 +446,7 @@
     .essential-readingPrompt {
         display: block;
         margin: 8px 0;
-        font-size: 16px;
+        font-size: var(--type-body);
         line-height: 1.8;
         font-weight: 500;
         overflow-wrap: anywhere;
@@ -504,9 +498,47 @@
         font-family: var(--font-sans);
     }
     .essential-readingUnit > .essential-readingPassage p {
-        font-size: clamp(16px, 1.25vw, 20px);
+        font-size: var(--type-body);
         line-height: 1.6;
         margin-top: 12px;
+    }
+    .essential-readingUnit > .essential-readingDocument {
+        padding: clamp(18px, 3vw, 40px);
+    }
+    .essential-readingDocumentContent {
+        max-width: 76ch;
+        margin-inline: auto;
+    }
+    .essential-readingDocumentContent > [lang='en'] {
+        margin-top: 20px;
+    }
+    .essential-documentSection + .essential-documentSection {
+        margin-top: 1.4em;
+    }
+    .essential-readingUnit > .essential-readingDocument p {
+        margin: 0 0 1em;
+        white-space: normal;
+        line-height: 1.95;
+    }
+    .essential-readingUnit > .essential-readingDocument .essential-documentLine {
+        margin-bottom: 0;
+        line-height: 1.65;
+    }
+    .essential-readingDocument .essential-documentLine + p:not(.essential-documentLine),
+    .essential-readingDocument p:not(.essential-documentLine) + .essential-documentLine {
+        margin-top: 1em;
+    }
+    .essential-readingUnit > .essential-readingDocument p:last-child {
+        margin-bottom: 0;
+    }
+    .essential-readingBlank {
+        display: inline-block;
+        padding-inline: 0.4em;
+        border-radius: 4px;
+        background: var(--hero);
+        color: var(--accent);
+        font-weight: 600;
+        white-space: nowrap;
     }
     .essential-readingUnit .essential-answerArea {
         margin-top: 22px;
@@ -517,7 +549,7 @@
         margin: 0;
     }
     .essential-readingUnit .study-counter strong {
-        font: 700 18px/1.5 var(--font-serif);
+        font: 700 var(--type-card)/1.3 var(--font-serif);
     }
     .essential-readingUnit .essential-readingQuestions {
         gap: 16px;
@@ -531,7 +563,7 @@
     .essential-readingUnit .essential-readingPrompt,
     .essential-readingUnit .essential-choices label > span {
         font-family: var(--font-serif);
-        font-size: 16px;
+        font-size: var(--type-body);
     }
     .essential-readingUnit .essential-question > .essential-readingPrompt {
         margin-bottom: 12px;
@@ -541,16 +573,15 @@
         padding-block: 8px;
     }
     .essential-explanation {
-        margin-top: 16px;
-        padding: 16px;
-        border-radius: 6px;
-        background: var(--panel-hover);
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
         color: var(--text);
         line-height: 1.8;
     }
     .essential-explanation > strong {
-        font-size: 13px;
-        color: var(--accent);
+        font-size: var(--type-control);
+        color: var(--text);
     }
     .essential-explanation p {
         margin: 6px 0 0;
@@ -561,12 +592,12 @@
     }
     .essential-contextTranslation h3 {
         margin: 0;
-        font-size: 18px;
+        font-size: var(--type-card);
         font-weight: 600;
     }
     .essential-reviewHeading {
         margin: 28px 0 16px;
-        font-size: 18px;
+        font-size: var(--type-card);
         font-weight: 600;
     }
     @media (max-width: 600px) {
@@ -593,13 +624,6 @@
         min-width: 0;
         margin: 0;
     }
-    .essential-originalAudio .study-direction {
-        display: inline-flex;
-        gap: 8px;
-        align-items: center;
-        margin: 0;
-        white-space: nowrap;
-    }
     .essential-originalAudio > .study-error {
         grid-column: 1 / -1;
         margin: 0;
@@ -616,28 +640,8 @@
     }
     .essential-listeningPhoto figcaption {
         margin-top: 10px;
-        font-size: 13px;
+        font-size: var(--type-caption);
         color: var(--muted);
-    }
-
-    .essential-speedSelect {
-        position: relative;
-        display: inline-flex;
-    }
-    .essential-originalAudio .essential-speedSelect select {
-        appearance: none;
-        background-image: none;
-        padding-right: 34px;
-    }
-    .essential-speedSelect svg {
-        position: absolute;
-        right: 10px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 16px;
-        height: 16px;
-        color: var(--muted);
-        pointer-events: none;
     }
 
     .essential-reviewQuestions .essential-question {

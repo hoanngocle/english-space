@@ -1,3 +1,4 @@
+import { ImageButton } from '../ui/image-button';
 import { learningFetch } from '../../lib/learning/request';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { LoadingSpinner, LoadingStatus } from '../ui/loading';
@@ -129,7 +130,7 @@ export default function UserManager() {
                             aria-describedby="password-help"
                         />
                         <small id="password-help">Ít nhất 12 ký tự. Gửi mật khẩu riêng cho người học.</small>
-                        <button className="users-primary" disabled={busy}>
+                        <ImageButton type="submit" className="users-submit" disabled={busy}>
                             {busy ? (
                                 <>
                                     <LoadingSpinner /> Đang xử lý…
@@ -137,7 +138,7 @@ export default function UserManager() {
                             ) : (
                                 'Tạo tài khoản'
                             )}
-                        </button>
+                        </ImageButton>
                     </form>
                 </section>
                 <section className="users-card users-list" aria-busy={loading}>
@@ -225,9 +226,9 @@ export default function UserManager() {
                                                 autoFocus
                                             />
                                             <div>
-                                                <button className="users-primary" disabled={busy}>
+                                                <ImageButton type="submit" className="users-submit" disabled={busy}>
                                                     Lưu mật khẩu
-                                                </button>
+                                                </ImageButton>
                                                 <button type="button" disabled={busy} onClick={() => setResetId(null)}>
                                                     Hủy
                                                 </button>

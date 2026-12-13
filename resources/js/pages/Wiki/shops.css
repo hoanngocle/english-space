@@ -1,0 +1,260 @@
+.wiki-shops .wiki-content {
+    max-width: 1120px;
+    grid-template-columns: minmax(0, 1fr);
+}
+.wiki-shops .wiki-heading,
+.shop-result,
+.shop-dialog header,
+.shop-pages,
+.shop-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.wiki-shops .wiki-heading,
+.shop-result {
+    flex-wrap: wrap;
+}
+.wiki-shops .wiki-content button {
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+}
+.wiki-shops .wiki-content :focus-visible {
+    outline: 3px solid #277664;
+    outline-offset: 2px;
+}
+.shop-layout {
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+}
+.shop-counters {
+    display: grid;
+    padding: 6px;
+    background: #f7f1dc;
+    border: 1px solid #c9b886;
+    border-radius: 10px;
+    gap: 2px;
+    font-size: 0.86rem;
+}
+.shop-counters button,
+.shop-pages button,
+.shop-guide,
+.shop-dialog button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 6px;
+}
+.shop-counters button span {
+    margin-left: auto;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+.shop-counters img,
+.shop-product img,
+.shop-summary img {
+    object-fit: contain;
+    flex: none;
+}
+.shop-counters button:hover,
+.shop-dialog button:hover,
+.shop-pages button:enabled:hover {
+    background: #e4ebd9;
+}
+.wiki-shops .shop-counters [aria-pressed='true'],
+.wiki-shops .wiki-heading .shop-guide {
+    color: #fff9e6;
+    background: #175143;
+}
+.wiki-shops .wiki-heading .shop-guide {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+}
+.wiki-shops .wiki-heading .shop-guide:hover {
+    background: #206954;
+}
+.shop-guide svg,
+.shop-pages svg,
+.shop-dialog svg,
+.shop-filters svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+.shop-list {
+    min-width: 0;
+    scroll-margin-top: 84px;
+}
+.shop-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 12rem);
+    gap: 8px;
+    margin-bottom: 20px;
+}
+.shop-filters label,
+.shop-filters select,
+.shop-pages button {
+    min-width: 0;
+    background: #fffdf6;
+    border: 1px solid #b5bfa6;
+    border-radius: 7px;
+    padding: 10px;
+    color: inherit;
+    font: inherit;
+}
+.shop-filters label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.shop-filters input {
+    min-width: 0;
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    border: none;
+    background: transparent;
+}
+.shop-filters .shop-select {
+    display: none;
+}
+.shop-result button {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    background: transparent;
+    border: none;
+    padding: 4px 0;
+}
+.shop-list [role='status'] {
+    margin: 6px 0 14px;
+    font-size: 0.9rem;
+    color: #476253;
+}
+.shop-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+}
+.shop-product,
+.shop-dialog {
+    color: #143f33;
+    border: 1px solid #d3c59e;
+    border-radius: 9px;
+    background: #fffcf1;
+    overflow-wrap: anywhere;
+}
+.shop-product {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px;
+    text-align: left;
+}
+.shop-product:hover {
+    background: #f3f5df;
+    border-color: #789577;
+}
+.shop-product img,
+.shop-summary img {
+    border-radius: 7px;
+    padding: 3px;
+    background: #193e37;
+    border: 1px solid #b69c5f;
+}
+.shop-product span {
+    display: grid;
+    gap: 4px;
+    font-size: 0.93rem;
+    line-height: 1.35;
+}
+.shop-product small {
+    color: #4f675f;
+    font-size: 0.8rem;
+}
+.shop-product b,
+.shop-summary b {
+    color: #855317;
+}
+.shop-pages {
+    margin: 20px auto;
+    max-width: 22rem;
+    font-size: 0.9rem;
+}
+.wiki-shops .shop-pages button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.shop-dialog {
+    width: min(32rem, calc(100vw - 24px));
+    max-height: calc(100dvh - 32px);
+    padding: 0 20px 20px;
+    margin: auto;
+    overscroll-behavior: contain;
+    line-height: 1.55;
+}
+.shop-dialog::backdrop {
+    background: #09251ed1;
+}
+.shop-dialog header {
+    position: sticky;
+    top: 0;
+    padding-block: 14px;
+    background: inherit;
+    border-bottom: 1px solid #d3c59e;
+}
+.shop-dialog p,
+.shop-dialog h3 {
+    margin: 6px 0 0;
+}
+.shop-dialog h3 {
+    font-size: 1rem;
+}
+.shop-dialog section {
+    padding-top: 10px;
+    margin-top: 14px;
+    border-top: 1px solid #e1d7ba;
+}
+.shop-summary {
+    justify-content: start;
+    margin-block: 14px;
+}
+@media (max-width: 1050px) {
+    .shop-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .shop-counters {
+        display: none;
+    }
+    .shop-filters .shop-select {
+        display: block;
+        grid-column: 1 / -1;
+    }
+}
+@media (max-width: 620px) {
+    .shop-filters,
+    .shop-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .shop-result {
+        gap: 4px;
+    }
+    .shop-pages {
+        gap: 4px;
+    }
+    .shop-pages button {
+        padding: 8px 6px;
+    }
+}

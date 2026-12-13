@@ -1,191 +1,205 @@
-import { newAttemptId } from '../../../lib/learning/attempt-id';
-import { RewardPopup } from '../../progression/reward-popup';
-import { RewardNotice } from '../../progression/progression-card';
 import { PencilSquareIcon } from '@heroicons/react/24/outline';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import type { Lesson } from '../catalog';
-import { withWordFamilies, wordPrompt } from '../../../lib/learning/practice';
+import { newAttemptId } from '../../../lib/learning/attempt-id';
+import { wordPrompt } from '../../../lib/learning/practice';
 import type { Direction, Word } from '../../../lib/learning/practice';
-import type { Session } from '../../../lib/learning/types';
-import { DirectionPicker, SaveNotice, WordFamiliesOption } from './shared';
-import { elapsed, useRecord } from './use-record';
+import { learningFetch } from '../../../lib/learning/request';
+import type { Session, WritingRun } from '../../../lib/learning/types';
 import { ImageButton } from '../../ui/image-button';
+import { LoadingStatus } from '../../ui/loading';
+import { DirectionPicker, SaveNotice } from './shared';
+import { elapsed, useRecord } from './use-record';
+import WritingResults from './writing-results';
 import './writing.css';
 
-export default function Writing({ lesson, onSaved }: { lesson: Lesson; onSaved: () => void }) {
-    const [direction, setDirection] = useState<Direction>('en-vi');
-    const [includeWordFamilies, setIncludeWordFamilies] = useState(false);
-    const expandedWords = withWordFamilies(lesson.words, lesson.wordFamilies);
-    const familyCount = expandedWords.length - lesson.words.length;
-    const [queue, setQueue] = useState<Word[]>(lesson.words);
-    const [position, setPosition] = useState(0);
+type Props = { lessonSlug: string; words: Word[]; onSaved: () => void; onFinish: () => void };
+
+export default function Writing({ lessonSlug, words, onSaved, onFinish }: Props) {
+    const families = words.some((word) => word.family);
+    const [direction, setDirection] = useState<Direction>('vi-en');
+    const [runs, setRuns] = useState<WritingRun[] | null>(null);
+    const [error, setError] = useState(false);
+    const [revision, setRevision] = useState(0);
+    const [review, setReview] = useState<Session | null>(null);
+    const [completed, setCompleted] = useState<Session | null>(null);
     const [answer, setAnswer] = useState('');
-    const answerInput = useRef<HTMLInputElement>(null);
-    const [result, setResult] = useState<Session | null>(null);
-    const [wrong, setWrong] = useState<number[]>([]);
-    const [correct, setCorrect] = useState(0);
-    const [done, setDone] = useState(false);
-    const [started, setStarted] = useState(0);
-    const word = queue[position];
+    const input = useRef<HTMLInputElement>(null);
+    const started = useRef(0);
+    const run = runs?.find((item) => item.direction === direction);
+    const feedback = run?.feedback;
+    const reviewIds = review?.writing?.counts?.filter((c) => c.wrong > 0);
+    const total = run?.total ?? reviewIds?.length ?? words.length;
+    const wordId = run?.wordId ?? reviewIds?.[0]?.wordId ?? words[0]?.id;
+    const word = words.find((item) => item.id === wordId);
+
+    useEffect(() => {
+        const controller = new AbortController();
+        learningFetch(`/api/learning?lesson=${encodeURIComponent(lessonSlug)}&view=writing`, {
+            signal: controller.signal,
+            cache: 'no-store',
+        })
+            .then(async (response) => {
+                if (!response.ok) throw new Error();
+                const data: { runs: WritingRun[] } = await response.json();
+                if (controller.signal.aborted) return;
+                const active = data.runs.filter((item) => item.families === families);
+                setRuns(active);
+                setDirection(active[0]?.direction ?? 'vi-en');
+                setAnswer(active[0]?.feedback?.answer ?? '');
+            })
+            .catch(() => {
+                if (!controller.signal.aborted) setError(true);
+            });
+        return () => controller.abort();
+    }, [lessonSlug, families, revision]);
+
     const record = useRecord((session) => {
-        setResult(session);
-        if (session.results[0].correct) setCorrect((value) => value + 1);
-        else setWrong((value) => [...value, session.results[0].wordId]);
+        const next = session.writing;
+        if (!next) throw new Error('Chưa nhận được tiến trình Writing.');
+        setRuns((current) => [
+            ...(next.counts ? [] : [next]),
+            ...(current ?? []).filter((item) => item.direction !== direction),
+        ]);
+        setAnswer(next.feedback?.answer ?? '');
+        setReview(null);
+        started.current = 0;
+        if (next.counts) setCompleted(session);
     }, onSaved);
-    function reset(nextDirection: Direction, ids?: number[], include = includeWordFamilies) {
-        const words = include ? expandedWords : lesson.words;
-        setIncludeWordFamilies(include);
-        setDirection(nextDirection);
-        setQueue(ids ? words.filter((word) => ids.includes(word.id)) : words);
-        setPosition(0);
-        setAnswer('');
-        setResult(null);
-        setWrong([]);
-        setCorrect(0);
-        setDone(false);
-        setStarted(0);
-    }
+
+    useEffect(() => {
+        if (!input.current || record.blocked || !input.current.getClientRects().length) return;
+        input.current.focus({ preventScroll: true });
+        if (feedback) input.current.select();
+    }, [runs, direction, feedback, completed, record.blocked]);
+
     function check(event: FormEvent) {
         event.preventDefault();
-        if (!answer.trim() || result || record.blocked) return;
+        if (!word || record.blocked) return;
         void record.submit({
             id: newAttemptId(),
-            lesson: lesson.slug,
+            lesson: lessonSlug,
             mode: 'writing',
-            ...(includeWordFamilies ? { includeWordFamilies: true } : {}),
-            durationMs: started ? elapsed(started) : 0,
+            writingVersion: run?.version,
+            retryOf: review?.id,
+            includeWordFamilies: families,
+            durationMs: started.current ? elapsed(started.current) : 0,
             answers: [{ wordId: word.id, direction, answer }],
         });
     }
-    function next() {
-        if (position === queue.length - 1) {
-            setDone(true);
-            return;
-        }
-        setPosition(position + 1);
-        setAnswer('');
-        setResult(null);
-        setStarted(0);
-        answerInput.current?.focus();
-    }
+
+    if (error)
+        return (
+            <ImageButton
+                type="button"
+                onClick={() => {
+                    setError(false);
+                    setRevision((value) => value + 1);
+                }}
+            >
+                Tải lại tiến trình Writing
+            </ImageButton>
+        );
+    if (!runs) return <LoadingStatus label="Đang tải Writing…" />;
+    if (completed?.writing?.counts)
+        return (
+            <section className="vocabulary-writing" aria-label="Kết quả Writing">
+                <div className="writing-summary">
+                    <span className="study-eyebrow">
+                        {completed.writing.review ? 'HOÀN THÀNH ÔN TẬP' : 'HOÀN THÀNH WRITING'}
+                    </span>
+                    <h2>
+                        Đã nhớ {completed.total}/{completed.total} từ
+                    </h2>
+                    {!completed.writing.review && <strong>+{completed.reward?.exp ?? 0} EXP</strong>}
+                    <WritingResults counts={completed.writing.counts} turn={completed.writing.turn} words={words} />
+                    <div className="study-rating">
+                        {completed.writing.counts.some((c) => c.wrong > 0) && (
+                            <ImageButton
+                                type="button"
+                                onClick={() => {
+                                    setReview(completed);
+                                    setCompleted(null);
+                                }}
+                            >
+                                Ôn lại từ sai
+                            </ImageButton>
+                        )}
+                        <ImageButton type="button" onClick={() => setCompleted(null)}>
+                            Học lại cả bài
+                        </ImageButton>
+                        <ImageButton
+                            type="button"
+                            onClick={() => {
+                                setCompleted(null);
+                                onFinish();
+                            }}
+                        >
+                            Hoàn thành
+                        </ImageButton>
+                    </div>
+                </div>
+            </section>
+        );
+    if (!word) return <p>Không tìm thấy từ cần học.</p>;
     return (
         <section className="vocabulary-writing" aria-label="Writing">
             <div className="writing-toolbar">
-                {!done && (
-                    <>
-                        <span className="writing-counter">
-                            Câu {position + 1} / {queue.length}
-                        </span>
-                        <span className="writing-score">
-                            {correct} đúng · {wrong.length} cần ôn
-                        </span>
-                    </>
-                )}
-                <DirectionPicker value={direction} disabled={record.blocked} onChange={(value) => reset(value)} />
+                <span className="writing-counter">
+                    {run?.review || review ? 'Ôn lại · ' : ''}Lượt {run?.turn ?? 1} · Câu {(run?.position ?? 0) + 1}/
+                    {run?.length ?? total}
+                </span>
+                <DirectionPicker
+                    value={direction}
+                    disabled={record.blocked}
+                    onChange={(value) => {
+                        if (value === direction) return;
+                        setReview(null);
+                        setDirection(value);
+                        setAnswer(runs.find((item) => item.direction === value)?.feedback?.answer ?? '');
+                        started.current = 0;
+                    }}
+                />
+                <progress aria-label="Số từ đã nhớ trong bài Writing" max={total} value={run?.learned ?? 0} />
             </div>
-            <WordFamiliesOption
-                value={includeWordFamilies}
-                onChange={(value) => reset(direction, undefined, value)}
-                count={familyCount}
-                disabled={record.blocked}
-            />
-            {done ? (
-                <div className="study-complete">
-                    <span className="study-eyebrow">HOÀN THÀNH WRITING</span>
-                    <h2>
-                        {correct} / {queue.length} câu đúng
-                    </h2>
-                    <p>
-                        {wrong.length
-                            ? `${wrong.length} từ cần luyện thêm.`
-                            : 'Bạn đã trả lời đúng tất cả các từ trong lượt này.'}
-                    </p>
-                    <div className="study-rating">
-                        {!!wrong.length && (
-                            <button className="study-button primary" onClick={() => reset(direction, wrong)}>
-                                Luyện lại {wrong.length} từ sai
-                            </button>
-                        )}
-                        <button className="study-button" onClick={() => reset(direction)}>
-                            Học lại cả bài
-                        </button>
+            <form onSubmit={check} className="writing-form">
+                <label className="writing-instruction" htmlFor={`writing-${lessonSlug}`}>
+                    <PencilSquareIcon aria-hidden="true" />
+                    {direction === 'en-vi' ? 'VIẾT NGHĨA TIẾNG VIỆT' : 'VIẾT TỪ TIẾNG ANH'}
+                </label>
+                <h2 aria-live="polite" lang={direction === 'en-vi' ? 'en' : 'vi'}>
+                    {wordPrompt(word, direction)}
+                </h2>
+                <input
+                    ref={input}
+                    id={`writing-${lessonSlug}`}
+                    aria-label="Câu trả lời"
+                    value={answer}
+                    aria-invalid={!!feedback}
+                    aria-describedby={feedback ? 'writing-feedback' : undefined}
+                    onChange={(event) => {
+                        setAnswer(event.target.value);
+                        started.current ||= Date.now();
+                    }}
+                    onKeyDown={(event) => {
+                        if (event.key === 'Enter' && (event.repeat || event.nativeEvent.isComposing || record.blocked))
+                            event.preventDefault();
+                    }}
+                    readOnly={record.blocked}
+                    autoComplete="off"
+                    spellCheck={false}
+                    maxLength={2000}
+                    placeholder={direction === 'en-vi' ? 'Nhập một nghĩa tiếng Việt…' : 'Nhập từ tiếng Anh…'}
+                />
+                {feedback && (
+                    <div id="writing-feedback" role="status">
+                        <strong>{feedback.expected}</strong>
                     </div>
-                </div>
-            ) : (
-                <>
-                    <form onSubmit={check} className="writing-form">
-                        <label className="writing-instruction" htmlFor={`writing-${lesson.slug}`}>
-                            <PencilSquareIcon aria-hidden="true" />
-                            {direction === 'en-vi' ? 'VIẾT NGHĨA TIẾNG VIỆT' : 'VIẾT TỪ TIẾNG ANH'}
-                        </label>
-                        <h2 lang={direction === 'en-vi' ? 'en' : 'vi'}>{wordPrompt(word, direction)}</h2>
-                        <input
-                            ref={answerInput}
-                            aria-label="Câu trả lời"
-                            id={`writing-${lesson.slug}`}
-                            value={answer}
-                            onChange={(event) => {
-                                setAnswer(event.target.value);
-                                if (!started) setStarted(Date.now());
-                            }}
-                            onKeyDown={(event) => {
-                                if (event.key !== 'Enter') return;
-                                if (event.repeat || event.nativeEvent.isComposing || record.blocked) {
-                                    event.preventDefault();
-                                    return;
-                                }
-                                if (result) {
-                                    event.preventDefault();
-                                    next();
-                                }
-                            }}
-                            readOnly={!!result || record.blocked}
-                            autoComplete="off"
-                            spellCheck={false}
-                            maxLength={2000}
-                            placeholder={direction === 'en-vi' ? 'Nhập một nghĩa tiếng Việt…' : 'Nhập từ tiếng Anh…'}
-                        />
-                        {direction === 'vi-en' && (
-                            <p className="study-hint">Không phân biệt chữ hoa/thường; nhập đầy đủ từ hoặc cụm từ.</p>
-                        )}
-                        {!result && (
-                            <ImageButton
-                                type="submit"
-                                className="writing-submit"
-                                busy={record.saving}
-                                disabled={!answer.trim() || record.blocked}
-                            >
-                                Kiểm tra
-                            </ImageButton>
-                        )}
-                    </form>
-                    {result && (
-                        <div
-                            className={`study-feedback ${result.results[0].correct ? 'is-correct' : 'is-wrong'}`}
-                            role="status"
-                        >
-                            <strong>
-                                {result.results[0].correct ? 'Chính xác!' : 'Chưa đúng — cùng ghi nhớ lại nhé.'}
-                            </strong>
-                            <p>
-                                Đáp án: <strong>{result.results[0].expected}</strong>
-                            </p>
-                            <RewardNotice result={result} />
-                            {result.results[0].example && (
-                                <div className="study-familyExample">
-                                    <p lang="en">{result.results[0].example.english}</p>
-                                    <p lang="vi">{result.results[0].example.vietnamese}</p>
-                                </div>
-                            )}
-                            <button className="study-button primary" onClick={next}>
-                                {position === queue.length - 1 ? 'Xem tổng kết' : 'Câu tiếp theo →'}
-                            </button>
-                        </div>
-                    )}
-                </>
-            )}
-            {result && <RewardPopup result={result} />}
+                )}
+                <ImageButton type="submit" className="writing-submit" busy={record.saving} disabled={record.blocked}>
+                    Kiểm tra
+                </ImageButton>
+            </form>
             <SaveNotice {...record} />
         </section>
     );

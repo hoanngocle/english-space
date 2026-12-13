@@ -1,0 +1,71 @@
+{
+    "source": "Nine user-supplied PNGs in attachment order, 2026-12-13",
+    "sourceSha256": {
+        "lessons": "c8b38b10b5bead06c32ce6c52dc5e4d085785b3778a58dfa2c0fed8a1b7fd55c",
+        "streak": "042d5d399de12c785251454a5ce62f5d7d3fd8a2108f1cfe9a7d700c5092daff",
+        "sessions-1000": "c20216c000e6f229296d9fab9b462ce73c0748c777a47ad98a62b76d92511c95",
+        "sessions-250": "77647b04a457fcbba77d20c78a808be73e71c7c1c9ec9ac188c214892b3b1741",
+        "sessions-500": "fa999f91e4dfdde569aa5c774ce090192c276b9555fdcb98aa10c0df1c6c0537",
+        "sessions-100": "a0fe9477aa9fa0a53b84cb17259c72ff8acf47a7c5afadd13b784dc83ab48bd4",
+        "sessions-1": "7dda732313c1c44fb753cd3132a8e0b2ee65528d2f548d6a61a4002fa91b4a26",
+        "sessions-10": "334887d6aec0a882ac08cbb797719f774adbe0f52f9626ed736285ddbc6d34d7",
+        "sessions-50": "4d05343918e7d7a1ef4e9083b6027361ce63f311143a515738b0434ad6f032ac"
+    },
+    "generatedWith": "imagegen (built-in)",
+    "format": "320 × 320 WebP, transparent, trimmed and scaled proportionally",
+    "notes": "The collection selects artwork by category and milestone. The lessons/original directory preserves alternate book designs. Streak 14 and 60 adapt the 15 and 50 designs. Extra artwork does not grant awards.",
+    "sheets": [
+        {
+            "sources": ["lessons"],
+            "files": [
+                "lessons/1.webp",
+                "lessons/3.webp",
+                "lessons/5.webp",
+                "lessons/10.webp",
+                "lessons/25.webp",
+                "lessons/50.webp",
+                "lessons/original/10.webp",
+                "lessons/original/50.webp"
+            ],
+            "prompt": "Use the uploaded banner as the edit target. Extract the seven book achievement shields exactly, with the same gentle gold-edged painterly finish, white book and star, and paper scroll plates. Output one transparent 4 column by 2 row sprite sheet, landscape 2:1, exactly 8 separate emblems. Remove all background, headings, card borders, captions, separators, drop shadows and glow outside silhouettes. Retain the plates and their numbers. Lay out in equal square cells with generous transparent gutters, center each badge, fit the entire height and all wings inside 86% of cell bounds. Top row: original taupe badge \"1\", original blue-gray laurel badge relabeled \"3\", blue cloud shield relabeled \"5\", violet feather shield relabeled \"10\". Bottom row: red-gold crown shield relabeled \"25\", gold dragon shield relabeled \"50\", original blue-gray laurel shield \"10\", original blue cloud shield \"50\". Use precise dark serif numbers on each plate. No other text. Keep exact reference shapes, palette, highlights and proportions."
+        },
+        {
+            "sources": ["streak"],
+            "files": [
+                "streak/1.webp",
+                "streak/3.webp",
+                "streak/5.webp",
+                "streak/7.webp",
+                "streak/15.webp",
+                "streak/30.webp",
+                "streak/50.webp",
+                "streak/100.webp",
+                "streak/200.webp",
+                "streak/365.webp",
+                "streak/14.webp",
+                "streak/60.webp"
+            ],
+            "prompt": "Edit the provided banner into a sprite sheet of the original 10 flame badges plus two number variants, genuine transparent background, 4 equal columns and 3 equal rows, landscape 4:3. Keep flame symbols, artwork, number plates, colors, silhouettes and precise dark serif numerals identical. Remove background, card outlines, sparkles outside badges, shadows, captions, headers, UI. Align by center in square cells with clear transparent gaps, height 85% of cell. Row one: taupe \"1\", silver \"3\", blue \"5\", violet \"7\". Row two: purple lotus \"15\", gold \"30\", red-orange \"50\", red gold dragon \"100\". Row three: blue wings \"200\", purple wings \"365\", duplicate purple lotus variant with number \"14\" instead of 15, duplicate red-orange variant with \"60\" instead of 50. All 12 isolated emblems, nothing else."
+        },
+        {
+            "sources": ["sessions-1", "sessions-10", "sessions-50", "sessions-100"],
+            "files": ["sessions/1.webp", "sessions/10.webp", "sessions/50.webp", "sessions/100.webp"],
+            "prompt": "Background extraction. Input images are 4 individual edit targets. Output one transparent square sprite sheet, two columns by two rows of these 4 exact jade and gold graduation badges in this order: 1, 10, 50, 100. Preserve each detailed painterly badge faithfully including the exact number in dark green, white graduation hat, book, green mountain landscape, glowing gold star, jewels, wings, and all ornaments unique to each icon. Keep all interior details and colors. Remove all cream backgrounds, halos and rays outside their silhouettes, leave clean alpha. Equal square cells with transparent margins and plenty of separation, keep height within 86% of cell, no clipping. No extra graphics, no text outside artwork, no UI."
+        },
+        {
+            "sources": ["sessions-250", "sessions-500", "sessions-1000"],
+            "files": ["sessions/250.webp", "sessions/500.webp", "sessions/1000.webp"],
+            "prompt": "Background extraction. Input images are 3 individual edit targets. Output one transparent wide landscape 3:1 sprite sheet, 3 columns in one row of these 3 exact jade and gold graduation badges in this order: 250, 500, 1000. Preserve each detailed painterly badge faithfully including the exact number in dark green, white graduation hat, book, green mountain landscape, glowing gold star, jewels, wings, and all ornaments unique to each icon. Keep all interior details and colors. Remove all cream backgrounds, halos and rays outside their silhouettes, leave clean alpha. Equal square cells with transparent margins and plenty of separation, keep height within 86% of cell, no clipping. No extra graphics, no text outside artwork, no UI."
+        },
+        {
+            "sources": ["lessons"],
+            "files": [
+                "lessons/original/100.webp",
+                "lessons/original/250.webp",
+                "lessons/original/500.webp",
+                "lessons/original/1000.webp"
+            ],
+            "prompt": "Extract the four rightmost book shields from the uploaded edit target. Exactly preserve the original badges: violet feather shield with \"100\", golden crown red ribbon shield with \"250\", red gold dragon shield with \"500\", silver-white wings and sword celestial blue shield with \"1.000\". Each has one white star, white open book and numbered plate. Use a 2x2 square sprite sheet, transparent background, square cells. Keep precise serif digits and original painterly finish. Remove card borders, all exterior shadows, background, labels, decoration outside badges. Fit each full badge inside 85% of cell, separated by transparent margins. No other text or icons."
+        }
+    ]
+}

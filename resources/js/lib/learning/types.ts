@@ -9,6 +9,7 @@ export type SaveRequest = {
     durationMs: number;
     answers: Answer[];
     retryOf?: string;
+    writingVersion?: string;
     includeWordFamilies?: boolean;
 };
 export type AnswerResult = Answer & {
@@ -19,6 +20,21 @@ export type AnswerResult = Answer & {
     partOfSpeech?: string;
     example?: { english: string; vietnamese: string };
 };
+export type WritingCount = { wordId: number; correct: number; wrong: number };
+export type WritingRun = {
+    version: string;
+    direction: Direction;
+    families: boolean;
+    review: boolean;
+    turn: number;
+    position: number;
+    length: number;
+    wordId: number | null;
+    feedback: AnswerResult | null;
+    learned: number;
+    total: number;
+    counts?: WritingCount[];
+};
 export type Session = ProgressionResult & {
     id: string;
     lesson: string;
@@ -28,6 +44,7 @@ export type Session = ProgressionResult & {
     score: number | null;
     total: number;
     results: AnswerResult[];
+    writing?: WritingRun;
     fullTest?: boolean;
     includeWordFamilies?: boolean;
 };
@@ -41,7 +58,8 @@ export type Progress = {
     lastReviewedAt: string;
 };
 export type LearningState = { progress: Progress[]; sessions: Session[]; totalSessions: number };
+export type HistoryMode = 'writing' | 'test' | 'context' | 'reading' | 'listening' | 'review';
 export type SessionSummary = Pick<
     Session,
-    'id' | 'mode' | 'durationMs' | 'createdAt' | 'score' | 'total' | 'includeWordFamilies'
->;
+    'id' | 'durationMs' | 'createdAt' | 'score' | 'total' | 'includeWordFamilies' | 'writing'
+> & { mode: HistoryMode };

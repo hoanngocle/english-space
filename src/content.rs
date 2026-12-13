@@ -102,6 +102,27 @@ pub fn sections(slug: &str) -> Option<Value> {
     }).collect()))
 }
 
+pub(crate) fn listening_parts(id: &str) -> Option<&'static [Value]> {
+    let slug = id.strip_suffix("-listening")?;
+    let lesson = ESSENTIAL.iter().find(|lesson| lesson["slug"] == slug)?;
+    let parts = lesson["sections"]["listening"]["units"].as_array()?;
+    (parts.len() == 4 && parts.iter().all(|part| part["questions"].as_array().is_some_and(|q| !q.is_empty())))
+        .then_some(parts.as_slice())
+}
+
+pub(crate) fn essential_unit(id: &str) -> Option<&'static Value> {
+    ESSENTIAL
+        .iter()
+        .flat_map(|lesson| lesson["sections"].as_object().into_iter().flatten())
+        .flat_map(|(_, section)| section["units"].as_array().into_iter().flatten())
+        .find(|unit| {
+            unit["id"] == id
+                && unit["questions"]
+                    .as_array()
+                    .is_some_and(|questions| !questions.is_empty())
+        })
+}
+
 fn question_count(lesson: &Value) -> usize {
     lesson["exercises"]
         .as_array()

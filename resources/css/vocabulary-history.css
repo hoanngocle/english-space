@@ -4,7 +4,7 @@
     --lesson-green: #18552b;
     min-height: 100dvh;
     color: #111d17;
-    font: 21px/1.45 var(--font-serif);
+    font: var(--type-body)/1.55 var(--font-sans);
     background-color: #f9f5ed;
     background-image:
         linear-gradient(180deg, #faf6efed 0%, #faf6efe3 70%, #faf6ef85 100%),
@@ -21,7 +21,7 @@
     }
     @media (width > 600px) {
         .nav-item {
-            font-size: 18px;
+            font-size: var(--type-control);
             min-height: 54px;
         }
     }
@@ -70,14 +70,14 @@
     }
     .lesson-banner-copy p {
         color: var(--lesson-green);
-        font: 500 15px/1.5 var(--font-sans);
+        font: 500 var(--type-body)/1.55 var(--font-sans);
     }
     .lesson-banner h1 {
         display: flex;
         align-items: center;
         gap: 17px;
         color: #0b3520;
-        font-size: clamp(48px, 3.65vw, 70px);
+        font-size: var(--type-hero);
         font-weight: 500;
         line-height: 1.15;
         text-shadow: 0 1px 0 #fffced;
@@ -88,7 +88,7 @@
     .lesson-banner-number {
         position: relative;
         color: #3d7a3d;
-        font-size: clamp(90px, 7.1vw, 140px);
+        font-size: var(--type-stat);
         line-height: 1;
         text-shadow: 1px 2px 0 #fff8db;
         font-variant-numeric: tabular-nums;
@@ -123,7 +123,7 @@
         gap: 8px;
         margin-left: -17px;
         color: var(--lesson-green);
-        font: 500 14px/1.5 var(--font-sans);
+        font: 500 var(--type-control)/1.4 var(--font-sans);
         .lesson-cloud {
             width: 39px;
             height: 22px;
@@ -136,7 +136,7 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        font-size: 23px;
+        font-size: var(--type-card);
         font-weight: 500;
     }
     .lesson-progress-ring {
@@ -148,7 +148,7 @@
     }
     .lesson-progress-note {
         margin-top: 2px;
-        font-size: 16px;
+        font-size: var(--type-control);
     }
     .lesson-progress-track {
         width: 33%;
@@ -179,7 +179,7 @@
         min-height: 58px;
         white-space: nowrap;
         background: transparent;
-        font-size: 21px;
+        font-size: var(--type-control);
         border-radius: 8px 8px 0 0;
         &:hover {
             background: #e9eddf;
@@ -215,7 +215,7 @@
         display: flex;
         align-items: center;
         gap: 13px;
-        font-size: 34px;
+        font-size: var(--type-section);
         font-weight: 500;
         line-height: 1.2;
     }
@@ -232,7 +232,7 @@
         border-radius: 12px;
         background: linear-gradient(#f5f5e9, #e7ebd8);
         box-shadow: inset 0 1px 1px #fff;
-        font-size: 21px;
+        font-size: var(--type-control);
         &:hover {
             background: #dce5c8;
             border-color: #8aab7d;
@@ -257,11 +257,11 @@
         border-radius: 10px;
         background: #fff0e5a6;
         color: #783c1a;
-        font-size: 21px;
+        font-size: var(--type-control);
     }
     .lesson-history-notice {
         color: #315c3e;
-        font-size: 16px;
+        font-size: var(--type-control);
     }
     .lesson-history-notice:not(:empty) {
         margin-top: 18px;
@@ -292,23 +292,15 @@
         .lesson-tabs button,
         .lesson-tabs a {
             padding-inline: 10px;
-            font-size: 18px;
         }
         .lesson-tabs-items {
             gap: 0;
         }
-        .lesson-banner-copy p {
-            font-size: 11px;
-        }
         .lesson-banner h1 {
-            font-size: 43px;
             gap: 7px;
         }
         .lesson-banner h1 .lesson-cloud {
             width: 40px;
-        }
-        .lesson-banner-number {
-            font-size: 88px;
         }
         .lesson-progress {
             gap: 18px;
@@ -320,7 +312,6 @@
             padding: 24px;
         }
         .lesson-history-heading h2 {
-            font-size: 29px;
             gap: 8px;
         }
         .lesson-history-heading h2 .lesson-cloud {
@@ -329,7 +320,7 @@
     }
     @media (600px < width <= 850px) {
         .nav-item {
-            font-size: 16px;
+            font-size: var(--type-control);
         }
     }
     @media (max-width: 600px) {
@@ -348,17 +339,12 @@
         }
         .lesson-banner-copy p {
             max-width: 180px;
-            font-size: 10px;
         }
         .lesson-banner h1 {
-            font-size: 39px;
             gap: 8px;
         }
         .lesson-banner h1 .lesson-cloud {
             width: 35px;
-        }
-        .lesson-banner-number {
-            font-size: 75px;
         }
         .lesson-banner-number:after {
             width: 130%;
@@ -377,7 +363,6 @@
             padding: 15px 21px;
         }
         .lesson-progress h2 {
-            font-size: 12px;
             margin-left: -8px;
             gap: 5px;
         }
@@ -386,10 +371,6 @@
         }
         .lesson-progress-state {
             margin-top: 3px;
-            font-size: 21px;
-        }
-        .lesson-progress-note {
-            font-size: 15px;
         }
         .lesson-progress-track {
             width: 100%;
@@ -406,7 +387,6 @@
         }
         .lesson-tabs button,
         .lesson-tabs a {
-            font-size: clamp(13px, 4vw, 16px);
             padding: 12px clamp(3px, 1.4vw, 7px);
             min-height: 50px;
         }
@@ -418,20 +398,15 @@
             gap: 16px;
             margin-bottom: 23px;
         }
-        .lesson-history-heading h2 {
-            font-size: 28px;
-        }
         .lesson-history-heading h2 .lesson-cloud {
             width: 42px;
         }
         .lesson-history-button {
             min-height: 46px;
             padding: 8px 15px;
-            font-size: 18px;
         }
         .lesson-history-error {
             padding: 18px;
-            font-size: 19px;
             gap: 18px;
         }
     }
@@ -441,18 +416,18 @@
         }
     }
     @media (max-width: 360px) {
+        .lesson-tabs-items {
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+        .lesson-tabs :is(button, a) {
+            padding-inline: 6px;
+        }
         .lesson-banner h1 {
-            font-size: 34px;
             white-space: nowrap;
         }
         .lesson-banner h1 .lesson-cloud {
             display: none;
-        }
-        .lesson-banner-copy p {
-            font-size: 9px;
-        }
-        .lesson-banner-number {
-            font-size: 62px;
         }
     }
 }

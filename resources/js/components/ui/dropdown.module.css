@@ -1,0 +1,159 @@
+.field,
+.menu {
+    --dropdown-menu-background: #faf8f2;
+    --dropdown-menu-color: #123f30;
+    --dropdown-menu-radius: 12px;
+    --dropdown-menu-shadow: 0 8px 22px #123f3026;
+    --dropdown-option-radius: 8px;
+    --dropdown-option-hover: #dfe9da;
+}
+
+.field {
+    position: relative;
+    display: inline-flex;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.trigger.trigger {
+    min-block-size: 44px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: #faf6e9;
+    color: #155137;
+    font: var(--type-control)/1.4 var(--font-sans);
+    cursor: pointer;
+}
+
+.trigger:enabled:hover {
+    background: #f5efde;
+}
+
+.trigger.trigger:focus-visible {
+    outline: 2px solid #75894f;
+    outline-offset: 2px;
+}
+
+.trigger:disabled {
+    opacity: 0.62;
+    cursor: default;
+}
+
+.select {
+    display: inline-flex;
+    align-items: center;
+    appearance: none;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding: 8px 39px 8px 14px;
+    text-overflow: ellipsis;
+}
+
+.select[data-icon] {
+    padding-inline-start: 42px;
+}
+
+.icon,
+.chevron {
+    position: absolute;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+}
+
+.icon {
+    inset-inline-start: 14px;
+    display: flex;
+    color: #96751e;
+}
+
+.icon > svg {
+    inline-size: 21px;
+    block-size: 21px;
+}
+
+.chevron {
+    inset-inline-end: 14px;
+    inline-size: 16px;
+    block-size: 16px;
+    color: #155137;
+}
+
+.select:disabled ~ :is(.icon, .chevron) {
+    opacity: 0.62;
+}
+
+.menu {
+    padding: 4px;
+    border: 0;
+    border-radius: var(--dropdown-menu-radius);
+    background: var(--dropdown-menu-background);
+    color: var(--dropdown-menu-color);
+    font: var(--type-control)/1.4 var(--font-sans);
+    box-shadow: var(--dropdown-menu-shadow);
+}
+
+.menuItem {
+    gap: 8px;
+    min-block-size: 44px;
+    padding: 8px 12px;
+    border-radius: var(--dropdown-option-radius);
+}
+
+.menuItem:not(:disabled):is(:hover, :focus-visible) {
+    background: var(--dropdown-option-hover);
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+    .select,
+    .select::picker(select) {
+        appearance: base-select;
+    }
+
+    .select::picker-icon {
+        display: none;
+    }
+
+    .select::picker(select) {
+        margin-block: 6px;
+        padding: 4px;
+        border: 0;
+        border-radius: var(--dropdown-menu-radius);
+        background: var(--dropdown-menu-background);
+        color: var(--dropdown-menu-color);
+        font: var(--type-control)/1.4 var(--font-sans);
+        box-shadow: var(--dropdown-menu-shadow);
+    }
+
+    .select option {
+        gap: 8px;
+        min-block-size: 44px;
+        padding: 8px 12px;
+        border-radius: var(--dropdown-option-radius);
+        white-space: normal;
+    }
+
+    .select option:checked {
+        background: #edf1e6;
+        font-weight: 500;
+    }
+
+    .select option:enabled:is(:hover, :focus-visible) {
+        background: var(--dropdown-option-hover);
+    }
+
+    .select option:focus-visible {
+        outline: 2px solid #75894f;
+        outline-offset: -2px;
+    }
+
+    .select option::checkmark {
+        content: '✓';
+        flex: 0 0 1em;
+    }
+
+    .select option:not(:checked)::checkmark {
+        visibility: hidden;
+    }
+}
